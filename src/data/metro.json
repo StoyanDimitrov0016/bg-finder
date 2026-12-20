@@ -1,0 +1,1229 @@
+{
+  "lines": [
+    {
+      "id": "M1",
+      "color": "#CC0000",
+      "segments": [
+        {
+          "from": "metro-akademik-aleksandar-teodorov-balan",
+          "to": "metro-aleksandar-malinov",
+          "shape": [
+            [23.3728, 42.6403],
+            [23.3734, 42.64228],
+            [23.3764, 42.6472]
+          ]
+        },
+        {
+          "from": "metro-aleksandar-malinov",
+          "to": "metro-mladost-1",
+          "shape": [
+            [23.3764, 42.6472],
+            [23.3771, 42.64903],
+            [23.37705, 42.64953],
+            [23.37683, 42.65024],
+            [23.37639, 42.65079],
+            [23.37605, 42.65105],
+            [23.37194, 42.65389]
+          ]
+        },
+        {
+          "from": "metro-akademik-aleksandar-teodorov-balan",
+          "to": "metro-business-park-sofia",
+          "shape": [
+            [23.3728, 42.6403],
+            [23.37295, 42.6387],
+            [23.37314, 42.63082],
+            [23.3731, 42.6292]
+          ]
+        },
+        {
+          "from": "metro-g-m-dimitrov",
+          "to": "metro-musagenitsa",
+          "shape": [
+            [23.35778, 42.66278],
+            [23.36104, 42.66096],
+            [23.36228, 42.65994],
+            [23.36444, 42.65861]
+          ]
+        },
+        {
+          "from": "metro-mladost-1",
+          "to": "metro-musagenitsa",
+          "shape": [
+            [23.37194, 42.65389],
+            [23.36974, 42.65549],
+            [23.36595, 42.65763],
+            [23.36444, 42.65861]
+          ]
+        },
+        {
+          "from": "metro-konstantin-velichkov",
+          "to": "metro-vardar",
+          "shape": [
+            [23.29833, 42.70194],
+            [23.29556, 42.70273],
+            [23.29388, 42.70377],
+            [23.29312, 42.70405],
+            [23.28833, 42.70505],
+            [23.285, 42.70583]
+          ]
+        },
+        {
+          "from": "metro-vardar",
+          "to": "metro-zapaden-park",
+          "shape": [
+            [23.285, 42.70583],
+            [23.2827, 42.70661],
+            [23.28214, 42.7067],
+            [23.27942, 42.70738],
+            [23.27592, 42.70836],
+            [23.27301, 42.70985],
+            [23.27083, 42.71111]
+          ]
+        },
+        {
+          "from": "metro-konstantin-velichkov",
+          "to": "metro-opalchenska",
+          "shape": [
+            [23.29833, 42.70194],
+            [23.31, 42.7]
+          ]
+        },
+        {
+          "from": "metro-lyulin",
+          "to": "metro-zapaden-park",
+          "shape": [
+            [23.25778, 42.71806],
+            [23.2594, 42.71741],
+            [23.26703, 42.71312],
+            [23.2682, 42.7126],
+            [23.27083, 42.71111]
+          ]
+        },
+        {
+          "from": "metro-g-m-dimitrov",
+          "to": "metro-joliot-curie",
+          "shape": [
+            [23.35778, 42.66278],
+            [23.35366, 42.6666],
+            [23.35301, 42.66762],
+            [23.35218, 42.66958],
+            [23.35083, 42.67139]
+          ]
+        },
+        {
+          "from": "metro-joliot-curie",
+          "to": "metro-vasil-levski-stadium",
+          "shape": [
+            [23.35083, 42.67139],
+            [23.34754, 42.67293],
+            [23.34683, 42.67338],
+            [23.33334, 42.68447],
+            [23.3325, 42.68583]
+          ]
+        },
+        {
+          "from": "metro-serdika",
+          "to": "metro-sofia-university",
+          "shape": [
+            [23.32035, 42.69803],
+            [23.32405, 42.69725],
+            [23.33279, 42.69376],
+            [23.33472, 42.69222]
+          ]
+        },
+        {
+          "from": "metro-opalchenska",
+          "to": "metro-serdika",
+          "shape": [
+            [23.31, 42.7],
+            [23.32035, 42.69803]
+          ]
+        },
+        {
+          "from": "metro-lyulin",
+          "to": "metro-slivnitsa",
+          "shape": [
+            [23.25778, 42.71806],
+            [23.25584, 42.71956],
+            [23.25556, 42.71992],
+            [23.25531, 42.72046],
+            [23.25524, 42.72097],
+            [23.2553, 42.72164],
+            [23.25543, 42.72199],
+            [23.25559, 42.72224],
+            [23.25588, 42.72248],
+            [23.25849, 42.72388],
+            [23.25914, 42.72433],
+            [23.26167, 42.72667]
+          ]
+        },
+        {
+          "from": "metro-sofia-university",
+          "to": "metro-vasil-levski-stadium",
+          "shape": [
+            [23.33472, 42.69222],
+            [23.33521, 42.69021],
+            [23.33506, 42.68982],
+            [23.33489, 42.68961],
+            [23.33279, 42.68783],
+            [23.3325, 42.68583]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "color": "#0066CC",
+      "segments": [
+        {
+          "from": "metro-james-bourchier",
+          "to": "metro-vitosha",
+          "shape": [
+            [23.32014, 42.67014],
+            [23.31779, 42.66576],
+            [23.31676, 42.66023],
+            [23.31611, 42.65806]
+          ]
+        },
+        {
+          "from": "metro-lomsko-shose",
+          "to": "metro-obelya",
+          "shape": [
+            [23.28732, 42.74047],
+            [23.2853, 42.74201],
+            [23.28407, 42.74246],
+            [23.28268, 42.74264],
+            [23.28159, 42.74257],
+            [23.27834, 42.74181],
+            [23.27639, 42.74083]
+          ]
+        },
+        {
+          "from": "metro-european-union",
+          "to": "metro-national-palace-of-culture",
+          "shape": [
+            [23.32154, 42.67956],
+            [23.32097, 42.68173],
+            [23.32048, 42.68311],
+            [23.31943, 42.68543],
+            [23.31921, 42.68627],
+            [23.31903, 42.68821]
+          ]
+        },
+        {
+          "from": "metro-national-palace-of-culture",
+          "to": "metro-serdika-ii",
+          "shape": [
+            [23.31903, 42.68821],
+            [23.31908, 42.68906],
+            [23.32191, 42.69837]
+          ]
+        },
+        {
+          "from": "metro-han-kubrat",
+          "to": "metro-nadezhda",
+          "shape": [
+            [23.30654, 42.72283],
+            [23.30088, 42.72807]
+          ]
+        },
+        {
+          "from": "metro-beli-dunav",
+          "to": "metro-nadezhda",
+          "shape": [
+            [23.29289, 42.73542],
+            [23.29634, 42.73234],
+            [23.30088, 42.72807]
+          ]
+        },
+        {
+          "from": "metro-central-railway",
+          "to": "metro-knyaginya-maria-luiza",
+          "shape": [
+            [23.32114, 42.71054],
+            [23.31954, 42.71117],
+            [23.31543, 42.71319],
+            [23.31309, 42.71414]
+          ]
+        },
+        {
+          "from": "metro-central-railway",
+          "to": "metro-lavov-most",
+          "shape": [
+            [23.32114, 42.71054],
+            [23.32297, 42.70902],
+            [23.32338, 42.70758],
+            [23.32377, 42.70562]
+          ]
+        },
+        {
+          "from": "metro-beli-dunav",
+          "to": "metro-lomsko-shose",
+          "shape": [
+            [23.29289, 42.73542],
+            [23.28732, 42.74047]
+          ]
+        },
+        {
+          "from": "metro-han-kubrat",
+          "to": "metro-knyaginya-maria-luiza",
+          "shape": [
+            [23.30654, 42.72283],
+            [23.30869, 42.72124],
+            [23.30929, 42.72043],
+            [23.30953, 42.71954],
+            [23.3096, 42.71665],
+            [23.30971, 42.71626],
+            [23.30999, 42.71579],
+            [23.31058, 42.71524],
+            [23.31309, 42.71414]
+          ]
+        },
+        {
+          "from": "metro-european-union",
+          "to": "metro-james-bourchier",
+          "shape": [
+            [23.32154, 42.67956],
+            [23.32201, 42.6766],
+            [23.32217, 42.67468],
+            [23.32208, 42.67431],
+            [23.321, 42.67171],
+            [23.32014, 42.67014]
+          ]
+        },
+        {
+          "from": "metro-lavov-most",
+          "to": "metro-serdika-ii",
+          "shape": [
+            [23.32377, 42.70562],
+            [23.32377, 42.70461],
+            [23.32191, 42.69837]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "color": "#41B24B",
+      "segments": [
+        {
+          "from": "metro-moesia",
+          "to": "metro-ovcha-kupel",
+          "shape": [
+            [23.25703, 42.6839],
+            [23.25977, 42.68461],
+            [23.26262, 42.68662],
+            [23.26338, 42.68685],
+            [23.26403, 42.68691],
+            [23.26472, 42.68687],
+            [23.26531, 42.68676],
+            [23.26582, 42.68656],
+            [23.26645, 42.68617],
+            [23.26763, 42.6853],
+            [23.26875, 42.68419],
+            [23.27094, 42.68277]
+          ]
+        },
+        {
+          "from": "metro-krasno-selo",
+          "to": "metro-ovcha-kupel",
+          "shape": [
+            [23.28477, 42.67893],
+            [23.28259, 42.67993],
+            [23.27934, 42.68174],
+            [23.27859, 42.68201],
+            [23.27772, 42.68217],
+            [23.27688, 42.68218],
+            [23.2744, 42.68175],
+            [23.27345, 42.68173],
+            [23.27094, 42.68277]
+          ]
+        },
+        {
+          "from": "metro-moesia",
+          "to": "metro-ovcha-kupel-ii",
+          "shape": [
+            [23.25703, 42.6839],
+            [23.25292, 42.68328],
+            [23.25173, 42.68324],
+            [23.25087, 42.68337],
+            [23.24991, 42.68373],
+            [23.24782, 42.68474]
+          ]
+        },
+        {
+          "from": "metro-gorna-banya",
+          "to": "metro-ovcha-kupel-ii",
+          "shape": [
+            [23.24267, 42.68411],
+            [23.2449, 42.68529],
+            [23.24782, 42.68474]
+          ]
+        },
+        {
+          "from": "metro-hadzhi-dimitar",
+          "to": "metro-teatralna",
+          "shape": [
+            [23.3516, 42.70209],
+            [23.34893, 42.70109],
+            [23.34821, 42.70054],
+            [23.34778, 42.70001],
+            [23.3475, 42.69946],
+            [23.34689, 42.69744]
+          ]
+        },
+        {
+          "from": "metro-orlov-most",
+          "to": "metro-teatralna",
+          "shape": [
+            [23.33618, 42.69057],
+            [23.33915, 42.691],
+            [23.34133, 42.69158],
+            [23.34376, 42.69213],
+            [23.34468, 42.69242],
+            [23.34524, 42.6927],
+            [23.34598, 42.69331],
+            [23.34642, 42.69402],
+            [23.34659, 42.69476],
+            [23.34689, 42.69744]
+          ]
+        },
+        {
+          "from": "metro-orlov-most",
+          "to": "metro-st-patriarch-evtimiy",
+          "shape": [
+            [23.33618, 42.69057],
+            [23.33306, 42.69046],
+            [23.33217, 42.6903],
+            [23.33137, 42.69003],
+            [23.33104, 42.68986],
+            [23.32973, 42.68884],
+            [23.32759, 42.6882]
+          ]
+        },
+        {
+          "from": "metro-ndk-ii",
+          "to": "metro-st-patriarch-evtimiy",
+          "shape": [
+            [23.31877, 42.68901],
+            [23.32759, 42.6882]
+          ]
+        },
+        {
+          "from": "metro-medical-university",
+          "to": "metro-ndk-ii",
+          "shape": [
+            [23.30898, 42.68644],
+            [23.31043, 42.68696],
+            [23.31325, 42.68888],
+            [23.31384, 42.6892],
+            [23.31455, 42.68935],
+            [23.31877, 42.68901]
+          ]
+        },
+        {
+          "from": "metro-bulgaria",
+          "to": "metro-medical-university",
+          "shape": [
+            [23.30174, 42.67939],
+            [23.30441, 42.68044],
+            [23.30505, 42.68124],
+            [23.30567, 42.68381],
+            [23.30617, 42.68488],
+            [23.30679, 42.68545],
+            [23.30898, 42.68644]
+          ]
+        },
+        {
+          "from": "metro-bulgaria",
+          "to": "metro-krasno-selo",
+          "shape": [
+            [23.30174, 42.67939],
+            [23.29905, 42.67872],
+            [23.29746, 42.67817],
+            [23.29676, 42.67797],
+            [23.29643, 42.67794],
+            [23.2958, 42.678],
+            [23.29167, 42.67894],
+            [23.29019, 42.6792],
+            [23.28851, 42.67909],
+            [23.28775, 42.67891],
+            [23.28477, 42.67893]
+          ]
+        },
+        {
+          "from": "metro-georgi-asparuhov-stadium",
+          "to": "metro-hadzhi-dimitar",
+          "shape": [
+            [23.35971, 42.70529],
+            [23.35365, 42.70315],
+            [23.3516, 42.70209]
+          ]
+        },
+        {
+          "from": "metro-besarabia",
+          "to": "metro-georgi-asparuhov-stadium",
+          "shape": [
+            [23.37111, 42.70853],
+            [23.3676, 42.70865],
+            [23.36681, 42.70858],
+            [23.36612, 42.70843],
+            [23.36546, 42.70821],
+            [23.36464, 42.70781],
+            [23.36197, 42.70612],
+            [23.35971, 42.70529]
+          ]
+        },
+        {
+          "from": "metro-besarabia",
+          "to": "metro-general-vladimir-vazov",
+          "shape": [
+            [23.37111, 42.70853],
+            [23.37379, 42.7089],
+            [23.37736, 42.70952],
+            [23.37783, 42.70964],
+            [23.37985, 42.71039],
+            [23.38137, 42.71068],
+            [23.38167, 42.71073],
+            [23.38458, 42.71067]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "color": "#FDD304",
+      "segments": [
+        {
+          "from": "metro-vardar",
+          "to": "metro-zapaden-park",
+          "shape": [
+            [23.285, 42.70583],
+            [23.2827, 42.70661],
+            [23.28214, 42.7067],
+            [23.27942, 42.70738],
+            [23.27592, 42.70836],
+            [23.27301, 42.70985],
+            [23.27083, 42.71111]
+          ]
+        },
+        {
+          "from": "metro-lyulin",
+          "to": "metro-zapaden-park",
+          "shape": [
+            [23.25778, 42.71806],
+            [23.2594, 42.71741],
+            [23.26703, 42.71312],
+            [23.2682, 42.7126],
+            [23.27083, 42.71111]
+          ]
+        },
+        {
+          "from": "metro-g-m-dimitrov",
+          "to": "metro-joliot-curie",
+          "shape": [
+            [23.35778, 42.66278],
+            [23.35366, 42.6666],
+            [23.35301, 42.66762],
+            [23.35218, 42.66958],
+            [23.35083, 42.67139]
+          ]
+        },
+        {
+          "from": "metro-joliot-curie",
+          "to": "metro-vasil-levski-stadium",
+          "shape": [
+            [23.35083, 42.67139],
+            [23.34754, 42.67293],
+            [23.34683, 42.67338],
+            [23.33334, 42.68447],
+            [23.3325, 42.68583]
+          ]
+        },
+        {
+          "from": "metro-opalchenska",
+          "to": "metro-serdika",
+          "shape": [
+            [23.31, 42.7],
+            [23.32035, 42.69803]
+          ]
+        },
+        {
+          "from": "metro-serdika",
+          "to": "metro-sofia-university",
+          "shape": [
+            [23.32035, 42.69803],
+            [23.32405, 42.69725],
+            [23.33279, 42.69376],
+            [23.33472, 42.69222]
+          ]
+        },
+        {
+          "from": "metro-lyulin",
+          "to": "metro-slivnitsa",
+          "shape": [
+            [23.25778, 42.71806],
+            [23.25584, 42.71956],
+            [23.25556, 42.71992],
+            [23.25531, 42.72046],
+            [23.25524, 42.72097],
+            [23.2553, 42.72164],
+            [23.25543, 42.72199],
+            [23.25559, 42.72224],
+            [23.25588, 42.72248],
+            [23.25849, 42.72388],
+            [23.25914, 42.72433],
+            [23.26167, 42.72667]
+          ]
+        },
+        {
+          "from": "metro-sofia-university",
+          "to": "metro-vasil-levski-stadium",
+          "shape": [
+            [23.33472, 42.69222],
+            [23.33521, 42.69021],
+            [23.33506, 42.68982],
+            [23.33489, 42.68961],
+            [23.33279, 42.68783],
+            [23.3325, 42.68583]
+          ]
+        },
+        {
+          "from": "metro-konstantin-velichkov",
+          "to": "metro-opalchenska",
+          "shape": [
+            [23.29833, 42.70194],
+            [23.31, 42.7]
+          ]
+        },
+        {
+          "from": "metro-obelya",
+          "to": "metro-slivnitsa",
+          "shape": [
+            [23.27639, 42.74083],
+            [23.26167, 42.72667]
+          ]
+        },
+        {
+          "from": "metro-mladost-1",
+          "to": "metro-mladost-3",
+          "shape": [
+            [23.37194, 42.65389],
+            [23.37454, 42.65218],
+            [23.37493, 42.652],
+            [23.37552, 42.65162],
+            [23.37657, 42.65087],
+            [23.37755, 42.65003],
+            [23.38103, 42.64756],
+            [23.38373, 42.64653]
+          ]
+        },
+        {
+          "from": "metro-mladost-1",
+          "to": "metro-musagenitsa",
+          "shape": [
+            [23.37194, 42.65389],
+            [23.36974, 42.65549],
+            [23.36595, 42.65763],
+            [23.36444, 42.65861]
+          ]
+        },
+        {
+          "from": "metro-inter-expo-center-tsarigradsko-shose",
+          "to": "metro-mladost-3",
+          "shape": [
+            [23.39361, 42.64962],
+            [23.39163, 42.64699],
+            [23.39126, 42.64664],
+            [23.39072, 42.64628],
+            [23.39015, 42.646],
+            [23.38954, 42.64578],
+            [23.38869, 42.64563],
+            [23.38815, 42.64561],
+            [23.38373, 42.64653]
+          ]
+        },
+        {
+          "from": "metro-druzhba",
+          "to": "metro-inter-expo-center-tsarigradsko-shose",
+          "shape": [
+            [23.3944, 42.6583],
+            [23.39393, 42.65614],
+            [23.39389, 42.65548],
+            [23.39412, 42.65467],
+            [23.39492, 42.65333],
+            [23.39507, 42.6528],
+            [23.3951, 42.65229],
+            [23.39493, 42.6517],
+            [23.39361, 42.64962]
+          ]
+        },
+        {
+          "from": "metro-g-m-dimitrov",
+          "to": "metro-musagenitsa",
+          "shape": [
+            [23.35778, 42.66278],
+            [23.36104, 42.66096],
+            [23.36228, 42.65994],
+            [23.36444, 42.65861]
+          ]
+        },
+        {
+          "from": "metro-sofia-airport",
+          "to": "metro-sofiyska-sveta-gora",
+          "shape": [
+            [23.4161, 42.6878],
+            [23.41575, 42.6856],
+            [23.41477, 42.68389],
+            [23.41428, 42.68288],
+            [23.41358, 42.68089],
+            [23.41175, 42.67807],
+            [23.4103, 42.6764]
+          ]
+        },
+        {
+          "from": "metro-iskarsko-shose",
+          "to": "metro-sofiyska-sveta-gora",
+          "shape": [
+            [23.4022, 42.6683],
+            [23.40323, 42.67005],
+            [23.40588, 42.67289],
+            [23.40971, 42.67599],
+            [23.4103, 42.6764]
+          ]
+        },
+        {
+          "from": "metro-druzhba",
+          "to": "metro-iskarsko-shose",
+          "shape": [
+            [23.3944, 42.6583],
+            [23.39508, 42.65999],
+            [23.3973, 42.66238],
+            [23.39835, 42.66378],
+            [23.40108, 42.66664],
+            [23.4022, 42.6683]
+          ]
+        },
+        {
+          "from": "metro-konstantin-velichkov",
+          "to": "metro-vardar",
+          "shape": [
+            [23.29833, 42.70194],
+            [23.29556, 42.70273],
+            [23.29388, 42.70377],
+            [23.29312, 42.70405],
+            [23.28833, 42.70505],
+            [23.285, 42.70583]
+          ]
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "metro-akademik-aleksandar-teodorov-balan",
+      "nameBg": "Академик Александър Теодоров-Балан",
+      "nameEn": "Akademik Aleksandar Teodorov-Balan",
+      "aliases": ["Балан", "Академик Балан", "Teodorov-Balan", "Balan"],
+      "lonLat": [23.3728, 42.6403],
+      "lines": ["M1"],
+      "neighbors": ["metro-aleksandar-malinov", "metro-business-park-sofia"],
+      "transfers": []
+    },
+    {
+      "id": "metro-aleksandar-malinov",
+      "nameBg": "Александър Малинов",
+      "nameEn": "Aleksandar Malinov",
+      "aliases": ["Малинов", "Malinov"],
+      "lonLat": [23.3764, 42.6472],
+      "lines": ["M1"],
+      "neighbors": ["metro-akademik-aleksandar-teodorov-balan", "metro-mladost-1"],
+      "transfers": []
+    },
+    {
+      "id": "metro-beli-dunav",
+      "nameBg": "Бели Дунав",
+      "nameEn": "Beli Dunav",
+      "aliases": [],
+      "lonLat": [23.29289, 42.73542],
+      "lines": ["M2"],
+      "neighbors": ["metro-lomsko-shose", "metro-nadezhda"],
+      "transfers": []
+    },
+    {
+      "id": "metro-besarabia",
+      "nameBg": "Бесарабия",
+      "nameEn": "Besarabia",
+      "aliases": [],
+      "lonLat": [23.37111, 42.70853],
+      "lines": ["M3"],
+      "neighbors": ["metro-general-vladimir-vazov", "metro-georgi-asparuhov-stadium"],
+      "transfers": []
+    },
+    {
+      "id": "metro-bulgaria",
+      "nameBg": "България",
+      "nameEn": "Bulgaria",
+      "aliases": [],
+      "lonLat": [23.30174, 42.67939],
+      "lines": ["M3"],
+      "neighbors": ["metro-krasno-selo", "metro-medical-university"],
+      "transfers": []
+    },
+    {
+      "id": "metro-business-park-sofia",
+      "nameBg": "Бизнес парк София",
+      "nameEn": "Business Park Sofia",
+      "aliases": ["Бизнес парк", "Business Park"],
+      "lonLat": [23.3731, 42.6292],
+      "lines": ["M1"],
+      "neighbors": ["metro-akademik-aleksandar-teodorov-balan"],
+      "transfers": []
+    },
+    {
+      "id": "metro-central-railway",
+      "nameBg": "Централна жп гара",
+      "nameEn": "Central Railway",
+      "aliases": ["Централна гара", "Central Station", "Central Railway Station"],
+      "lonLat": [23.32114, 42.71054],
+      "lines": ["M2"],
+      "neighbors": ["metro-knyaginya-maria-luiza", "metro-lavov-most"],
+      "transfers": []
+    },
+    {
+      "id": "metro-druzhba",
+      "nameBg": "Дружба",
+      "nameEn": "Druzhba",
+      "aliases": [],
+      "lonLat": [23.3944, 42.6583],
+      "lines": ["M4"],
+      "neighbors": ["metro-inter-expo-center-tsarigradsko-shose", "metro-iskarsko-shose"],
+      "transfers": []
+    },
+    {
+      "id": "metro-european-union",
+      "nameBg": "Европейски съюз",
+      "nameEn": "European Union",
+      "aliases": [],
+      "lonLat": [23.32154, 42.67956],
+      "lines": ["M2"],
+      "neighbors": ["metro-james-bourchier", "metro-national-palace-of-culture"],
+      "transfers": []
+    },
+    {
+      "id": "metro-g-m-dimitrov",
+      "nameBg": "Г. М. Димитров",
+      "nameEn": "G. M. Dimitrov",
+      "aliases": ["ГМ Димитров", "GM Dimitrov"],
+      "lonLat": [23.35778, 42.66278],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-joliot-curie", "metro-musagenitsa"],
+      "transfers": []
+    },
+    {
+      "id": "metro-general-vladimir-vazov",
+      "nameBg": "Генерал Владимир Вазов",
+      "nameEn": "General Vladimir Vazov",
+      "aliases": ["Ген. Владимир Вазов", "Владимир Вазов", "Vladimir Vazov"],
+      "lonLat": [23.38458, 42.71067],
+      "lines": ["M3"],
+      "neighbors": ["metro-besarabia"],
+      "transfers": []
+    },
+    {
+      "id": "metro-georgi-asparuhov-stadium",
+      "nameBg": "Стадион Георги Аспарухов",
+      "nameEn": "Georgi Asparuhov Stadium",
+      "aliases": ["Георги Аспарухов", "Georgi Asparuhov"],
+      "lonLat": [23.35971, 42.70529],
+      "lines": ["M3"],
+      "neighbors": ["metro-besarabia", "metro-hadzhi-dimitar"],
+      "transfers": []
+    },
+    {
+      "id": "metro-gorna-banya",
+      "nameBg": "Горна баня",
+      "nameEn": "Gorna banya",
+      "aliases": [],
+      "lonLat": [23.24267, 42.68411],
+      "lines": ["M3"],
+      "neighbors": ["metro-ovcha-kupel-ii"],
+      "transfers": []
+    },
+    {
+      "id": "metro-hadzhi-dimitar",
+      "nameBg": "Хаджи Димитър",
+      "nameEn": "Hadzhi Dimitar",
+      "aliases": [],
+      "lonLat": [23.3516, 42.70209],
+      "lines": ["M3"],
+      "neighbors": ["metro-georgi-asparuhov-stadium", "metro-teatralna"],
+      "transfers": []
+    },
+    {
+      "id": "metro-han-kubrat",
+      "nameBg": "Хан Кубрат",
+      "nameEn": "Han Kubrat",
+      "aliases": [],
+      "lonLat": [23.30654, 42.72283],
+      "lines": ["M2"],
+      "neighbors": ["metro-knyaginya-maria-luiza", "metro-nadezhda"],
+      "transfers": []
+    },
+    {
+      "id": "metro-inter-expo-center-tsarigradsko-shose",
+      "nameBg": "Интер Експо Център - Цариградско шосе",
+      "nameEn": "Inter Expo Center – Tsarigradsko Shose",
+      "aliases": ["Цариградско шосе", "Интер Експо", "Tsarigradsko shose", "Inter Expo"],
+      "lonLat": [23.39361, 42.64962],
+      "lines": ["M4"],
+      "neighbors": ["metro-druzhba", "metro-mladost-3"],
+      "transfers": []
+    },
+    {
+      "id": "metro-iskarsko-shose",
+      "nameBg": "Искърско шосе",
+      "nameEn": "Iskarsko shose",
+      "aliases": [],
+      "lonLat": [23.4022, 42.6683],
+      "lines": ["M4"],
+      "neighbors": ["metro-druzhba", "metro-sofiyska-sveta-gora"],
+      "transfers": []
+    },
+    {
+      "id": "metro-james-bourchier",
+      "nameBg": "Джеймс Баучер",
+      "nameEn": "James Bourchier",
+      "aliases": [],
+      "lonLat": [23.32014, 42.67014],
+      "lines": ["M2"],
+      "neighbors": ["metro-european-union", "metro-vitosha"],
+      "transfers": []
+    },
+    {
+      "id": "metro-joliot-curie",
+      "nameBg": "Жолио Кюри",
+      "nameEn": "Joliot-Curie",
+      "aliases": [],
+      "lonLat": [23.35083, 42.67139],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-g-m-dimitrov", "metro-vasil-levski-stadium"],
+      "transfers": []
+    },
+    {
+      "id": "metro-knyaginya-maria-luiza",
+      "nameBg": "Княгиня Мария Луиза",
+      "nameEn": "Knyaginya Maria Luiza",
+      "aliases": ["Мария Луиза", "Maria Luiza"],
+      "lonLat": [23.31309, 42.71414],
+      "lines": ["M2"],
+      "neighbors": ["metro-central-railway", "metro-han-kubrat"],
+      "transfers": []
+    },
+    {
+      "id": "metro-konstantin-velichkov",
+      "nameBg": "Константин Величков",
+      "nameEn": "Konstantin Velichkov",
+      "aliases": ["Величков", "Velichkov"],
+      "lonLat": [23.29833, 42.70194],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-opalchenska", "metro-vardar"],
+      "transfers": []
+    },
+    {
+      "id": "metro-krasno-selo",
+      "nameBg": "Красно село",
+      "nameEn": "Krasno Selo",
+      "aliases": ["Цар Борис III", "Tsar Boris III"],
+      "lonLat": [23.28477, 42.67893],
+      "lines": ["M3"],
+      "neighbors": ["metro-bulgaria", "metro-ovcha-kupel"],
+      "transfers": []
+    },
+    {
+      "id": "metro-lavov-most",
+      "nameBg": "Лъвов мост",
+      "nameEn": "Lavov most",
+      "aliases": [],
+      "lonLat": [23.32377, 42.70562],
+      "lines": ["M2"],
+      "neighbors": ["metro-central-railway", "metro-serdika-ii"],
+      "transfers": []
+    },
+    {
+      "id": "metro-lomsko-shose",
+      "nameBg": "Ломско шосе",
+      "nameEn": "Lomsko shose",
+      "aliases": [],
+      "lonLat": [23.28732, 42.74047],
+      "lines": ["M2"],
+      "neighbors": ["metro-beli-dunav", "metro-obelya"],
+      "transfers": []
+    },
+    {
+      "id": "metro-lyulin",
+      "nameBg": "Люлин",
+      "nameEn": "Lyulin",
+      "aliases": [],
+      "lonLat": [23.25778, 42.71806],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-slivnitsa", "metro-zapaden-park"],
+      "transfers": []
+    },
+    {
+      "id": "metro-medical-university",
+      "nameBg": "Медицински университет",
+      "nameEn": "Medical University",
+      "aliases": [],
+      "lonLat": [23.30898, 42.68644],
+      "lines": ["M3"],
+      "neighbors": ["metro-bulgaria", "metro-ndk-ii"],
+      "transfers": []
+    },
+    {
+      "id": "metro-mladost-1",
+      "nameBg": "Младост 1",
+      "nameEn": "Mladost 1",
+      "aliases": [],
+      "lonLat": [23.37194, 42.65389],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-aleksandar-malinov", "metro-mladost-3", "metro-musagenitsa"],
+      "transfers": []
+    },
+    {
+      "id": "metro-mladost-3",
+      "nameBg": "Младост 3",
+      "nameEn": "Mladost 3",
+      "aliases": [],
+      "lonLat": [23.38373, 42.64653],
+      "lines": ["M4"],
+      "neighbors": ["metro-inter-expo-center-tsarigradsko-shose", "metro-mladost-1"],
+      "transfers": []
+    },
+    {
+      "id": "metro-moesia",
+      "nameBg": "Мизия",
+      "nameEn": "Moesia",
+      "aliases": [],
+      "lonLat": [23.25703, 42.6839],
+      "lines": ["M3"],
+      "neighbors": ["metro-ovcha-kupel", "metro-ovcha-kupel-ii"],
+      "transfers": []
+    },
+    {
+      "id": "metro-musagenitsa",
+      "nameBg": "Мусагеница",
+      "nameEn": "Musagenitsa",
+      "aliases": [],
+      "lonLat": [23.36444, 42.65861],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-g-m-dimitrov", "metro-mladost-1"],
+      "transfers": []
+    },
+    {
+      "id": "metro-nadezhda",
+      "nameBg": "Надежда",
+      "nameEn": "Nadezhda",
+      "aliases": [],
+      "lonLat": [23.30088, 42.72807],
+      "lines": ["M2"],
+      "neighbors": ["metro-beli-dunav", "metro-han-kubrat"],
+      "transfers": []
+    },
+    {
+      "id": "metro-national-palace-of-culture",
+      "nameBg": "Национален дворец на културата",
+      "nameEn": "National Palace of Culture",
+      "aliases": ["НДК", "NDK"],
+      "lonLat": [23.31903, 42.68821],
+      "lines": ["M2"],
+      "neighbors": ["metro-european-union", "metro-serdika-ii"],
+      "transfers": ["metro-ndk-ii"]
+    },
+    {
+      "id": "metro-ndk-ii",
+      "nameBg": "НДК II",
+      "nameEn": "NDK II",
+      "aliases": [],
+      "lonLat": [23.31877, 42.68901],
+      "lines": ["M3"],
+      "neighbors": ["metro-medical-university", "metro-st-patriarch-evtimiy"],
+      "transfers": ["metro-national-palace-of-culture"]
+    },
+    {
+      "id": "metro-obelya",
+      "nameBg": "Обеля",
+      "nameEn": "Obelya",
+      "aliases": [],
+      "lonLat": [23.27639, 42.74083],
+      "lines": ["M2", "M4"],
+      "neighbors": ["metro-lomsko-shose", "metro-slivnitsa"],
+      "transfers": []
+    },
+    {
+      "id": "metro-opalchenska",
+      "nameBg": "Опълченска",
+      "nameEn": "Opalchenska",
+      "aliases": [],
+      "lonLat": [23.31, 42.7],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-konstantin-velichkov", "metro-serdika"],
+      "transfers": []
+    },
+    {
+      "id": "metro-orlov-most",
+      "nameBg": "Орлов мост",
+      "nameEn": "Orlov Most",
+      "aliases": [],
+      "lonLat": [23.33618, 42.69057],
+      "lines": ["M3"],
+      "neighbors": ["metro-st-patriarch-evtimiy", "metro-teatralna"],
+      "transfers": ["metro-sofia-university"]
+    },
+    {
+      "id": "metro-ovcha-kupel",
+      "nameBg": "Овча купел",
+      "nameEn": "Ovcha kupel",
+      "aliases": [],
+      "lonLat": [23.27094, 42.68277],
+      "lines": ["M3"],
+      "neighbors": ["metro-krasno-selo", "metro-moesia"],
+      "transfers": []
+    },
+    {
+      "id": "metro-ovcha-kupel-ii",
+      "nameBg": "Овча купел II",
+      "nameEn": "Ovcha kupel II",
+      "aliases": [],
+      "lonLat": [23.24782, 42.68474],
+      "lines": ["M3"],
+      "neighbors": ["metro-gorna-banya", "metro-moesia"],
+      "transfers": []
+    },
+    {
+      "id": "metro-serdika",
+      "nameBg": "Сердика",
+      "nameEn": "Serdika",
+      "aliases": [],
+      "lonLat": [23.32035, 42.69803],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-opalchenska", "metro-sofia-university"],
+      "transfers": ["metro-serdika-ii"]
+    },
+    {
+      "id": "metro-serdika-ii",
+      "nameBg": "Сердика II",
+      "nameEn": "Serdika II",
+      "aliases": [],
+      "lonLat": [23.32191, 42.69837],
+      "lines": ["M2"],
+      "neighbors": ["metro-lavov-most", "metro-national-palace-of-culture"],
+      "transfers": ["metro-serdika"]
+    },
+    {
+      "id": "metro-slivnitsa",
+      "nameBg": "Сливница",
+      "nameEn": "Slivnitsa",
+      "aliases": [],
+      "lonLat": [23.26167, 42.72667],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-lyulin", "metro-obelya"],
+      "transfers": []
+    },
+    {
+      "id": "metro-sofia-airport",
+      "nameBg": "Летище София",
+      "nameEn": "Sofia Airport",
+      "aliases": ["Летище", "Airport"],
+      "lonLat": [23.4161, 42.6878],
+      "lines": ["M4"],
+      "neighbors": ["metro-sofiyska-sveta-gora"],
+      "transfers": []
+    },
+    {
+      "id": "metro-sofia-university",
+      "nameBg": "Софийски университет",
+      "nameEn": "Sofia University",
+      "aliases": [
+        "СУ",
+        "Софийски университет Св. Климент Охридски",
+        "Sofia University St. Kliment Ohridski"
+      ],
+      "lonLat": [23.33472, 42.69222],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-serdika", "metro-vasil-levski-stadium"],
+      "transfers": ["metro-orlov-most"]
+    },
+    {
+      "id": "metro-sofiyska-sveta-gora",
+      "nameBg": "Софийска Света гора",
+      "nameEn": "Sofiyska Sveta gora",
+      "aliases": ["Света гора", "Sveta gora"],
+      "lonLat": [23.4103, 42.6764],
+      "lines": ["M4"],
+      "neighbors": ["metro-iskarsko-shose", "metro-sofia-airport"],
+      "transfers": []
+    },
+    {
+      "id": "metro-st-patriarch-evtimiy",
+      "nameBg": "Св. Патриарх Евтимий",
+      "nameEn": "St. Patriarch Evtimiy",
+      "aliases": ["Патриарх Евтимий", "Patriarch Evtimiy"],
+      "lonLat": [23.32759, 42.6882],
+      "lines": ["M3"],
+      "neighbors": ["metro-ndk-ii", "metro-orlov-most"],
+      "transfers": []
+    },
+    {
+      "id": "metro-teatralna",
+      "nameBg": "Театрална",
+      "nameEn": "Teatralna",
+      "aliases": [],
+      "lonLat": [23.34689, 42.69744],
+      "lines": ["M3"],
+      "neighbors": ["metro-hadzhi-dimitar", "metro-orlov-most"],
+      "transfers": []
+    },
+    {
+      "id": "metro-vardar",
+      "nameBg": "Вардар",
+      "nameEn": "Vardar",
+      "aliases": [],
+      "lonLat": [23.285, 42.70583],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-konstantin-velichkov", "metro-zapaden-park"],
+      "transfers": []
+    },
+    {
+      "id": "metro-vasil-levski-stadium",
+      "nameBg": "Стадион Васил Левски",
+      "nameEn": "Vasil Levski Stadium",
+      "aliases": ["Васил Левски", "Vasil Levski"],
+      "lonLat": [23.3325, 42.68583],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-joliot-curie", "metro-sofia-university"],
+      "transfers": []
+    },
+    {
+      "id": "metro-vitosha",
+      "nameBg": "Витоша",
+      "nameEn": "Vitosha",
+      "aliases": [],
+      "lonLat": [23.31611, 42.65806],
+      "lines": ["M2"],
+      "neighbors": ["metro-james-bourchier"],
+      "transfers": []
+    },
+    {
+      "id": "metro-zapaden-park",
+      "nameBg": "Западен парк",
+      "nameEn": "Zapaden Park",
+      "aliases": [],
+      "lonLat": [23.27083, 42.71111],
+      "lines": ["M1", "M4"],
+      "neighbors": ["metro-lyulin", "metro-vardar"],
+      "transfers": []
+    }
+  ]
+}
