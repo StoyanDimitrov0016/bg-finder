@@ -1,0 +1,118 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "jsx-a11y", "promise"],
+  "jsPlugins": [
+    {
+      "name": "quiz-tailwind",
+      "specifier": "eslint-plugin-better-tailwindcss"
+    },
+    {
+      "name": "quiz-react-compiler",
+      "specifier": "eslint-plugin-react-hooks"
+    }
+  ],
+  "settings": {
+    "better-tailwindcss": {
+      "entryPoint": "src/styles/app.css"
+    }
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "ignorePatterns": ["dist", "src/data/bulgaria.json"],
+  "rules": {
+    "curly": ["error", "all"],
+    "eqeqeq": ["error", "always"],
+    "no-else-return": "error",
+    "no-nested-ternary": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/array-type": [
+      "error",
+      {
+        "default": "array-simple"
+      }
+    ],
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/self-closing-comp": "error",
+    "react/react-in-jsx-scope": "off",
+    "import/no-cycle": "off",
+    "import/no-default-export": "off",
+    "unicorn/no-null": "off",
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ],
+    "unicorn/prefer-add-event-listener": "error",
+    "unicorn/no-useless-undefined": "error",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "quiz-tailwind/no-unknown-classes": [
+      "error",
+      {
+        "ignore": ["^map-"]
+      }
+    ],
+    "quiz-tailwind/no-conflicting-classes": "error",
+    "quiz-tailwind/no-duplicate-classes": "error",
+    "quiz-tailwind/no-deprecated-classes": "error",
+    "quiz-tailwind/no-unnecessary-whitespace": "error",
+    "quiz-tailwind/enforce-canonical-classes": "error",
+    "quiz-tailwind/enforce-shorthand-classes": "error",
+    "quiz-react-compiler/static-components": "error",
+    "quiz-react-compiler/use-memo": "error",
+    "quiz-react-compiler/void-use-memo": "error",
+    "quiz-react-compiler/preserve-manual-memoization": "error",
+    "quiz-react-compiler/incompatible-library": "error",
+    "quiz-react-compiler/immutability": "error",
+    "quiz-react-compiler/globals": "error",
+    "quiz-react-compiler/refs": "error",
+    "quiz-react-compiler/set-state-in-effect": "error",
+    "quiz-react-compiler/error-boundaries": "error",
+    "quiz-react-compiler/purity": "error",
+    "quiz-react-compiler/set-state-in-render": "error",
+    "quiz-react-compiler/unsupported-syntax": "error",
+    "quiz-react-compiler/config": "error",
+    "quiz-react-compiler/gating": "error",
+    "unicorn/prefer-at": "error",
+    "unicorn/prefer-string-replace-all": "error",
+    "unicorn/no-array-for-each": "error",
+    "unicorn/prefer-spread": "error",
+    "unicorn/no-lonely-if": "error",
+    "unicorn/throw-new-error": "error",
+    "unicorn/prefer-type-error": "error",
+    "unicorn/no-useless-spread": "error",
+    "unicorn/prefer-includes": "error",
+    "unicorn/prefer-array-find": "error",
+    "unicorn/prefer-array-some": "error",
+    "unicorn/prefer-optional-catch-binding": "error",
+    "unicorn/no-useless-promise-resolve-reject": "error",
+    "unicorn/prefer-number-properties": "error",
+    "unicorn/no-typeof-undefined": "error",
+    "unicorn/prefer-structured-clone": "error",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "d3-transition"]
+      }
+    ]
+  }
+}

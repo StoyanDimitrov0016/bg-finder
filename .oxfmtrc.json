@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "semi": true,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "sortTailwindcss": {},
+  "ignorePatterns": [
+    "dist",
+    "src/data/bulgaria.json",
+    "src/data/plate-series.json",
+    "data/raw",
+    "pnpm-lock.yaml"
+  ]
+}
