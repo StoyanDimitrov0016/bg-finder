@@ -1,0 +1,97 @@
+/* Cities and pins. */
+
+.map-svg[data-pinning] {
+  cursor: crosshair;
+}
+
+.map-pin-line {
+  stroke: #fbbf24;
+  stroke-width: 1.6px;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+  animation: map-line-in 0.5s ease-out;
+}
+
+.map-pin path {
+  fill: #fbbf24;
+  stroke: #78350f;
+  stroke-width: 1px;
+}
+
+.map-pin circle {
+  fill: #451a03;
+}
+
+.map-pin-drop {
+  animation: map-pin-drop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.map-city-dot {
+  fill: #94a3b8;
+  stroke: var(--color-ink);
+  stroke-width: 1.5px;
+}
+
+.map-city[data-kind="city"] .map-city-dot {
+  fill: #64748b;
+}
+
+.map-city[data-kind="found"] .map-city-dot {
+  fill: #34d399;
+}
+
+.map-city[data-kind="missed"] .map-city-dot {
+  fill: #fb7185;
+}
+
+.map-city[data-kind="answer"] .map-city-dot {
+  fill: #fff;
+}
+
+.map-city-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2px;
+  animation: map-ring 1.2s ease-out infinite;
+}
+
+.map-city-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #e2e8f0;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgb(11 18 32 / 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  animation: map-label-in 0.4s ease-out;
+}
+
+.map-city[data-kind="answer"] .map-city-label {
+  font-size: 13px;
+  fill: #fff;
+}
+
+@keyframes map-pin-drop {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+@keyframes map-ring {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes map-line-in {
+  from {
+    opacity: 0;
+  }
+}

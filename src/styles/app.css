@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+/* The SVG country map, its pins and cities, and the two Leaflet maps (satellite and metro). */
+@import "./map.css";
+@import "./map-pins.css";
+@import "./leaflet.css";
+
+@theme {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Close to the DIN-style lettering on Bulgarian plates. */
+  --font-plate: "Barlow Condensed", "Arial Narrow", sans-serif;
+  /* The app's ground: the page, the header's fade, the dots' outlines, the map's sea. */
+  --color-ink: #0b1220;
+  /*
+   * A route's two ends. Green and red mean right and wrong everywhere else (found, missed, on
+   * the path), so the ends take colours of their own. ui/palette.ts repeats them for Leaflet.
+   */
+  --color-route-start: #38bdf8;
+  --color-route-end: #a78bfa;
+}
+
+/* A phone held sideways: too short for the dock below the map, so it sits on the right. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 520px));
+
+/* The main action of a panel or page (start, again, confirm, enter); padding stays with it. */
+@utility btn-primary {
+  @apply rounded-xl bg-emerald-500 font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98];
+}
+
+/* Frosted controls floating over the map: the score, the language switch, the zoom buttons. */
+@utility glass {
+  @apply border border-white/10 bg-slate-900/70 backdrop-blur-md;
+}
+
+@layer base {
+  :root {
+    /* The dock's width where it sits beside the map (see the short variant). */
+    --dock-w: min(24rem, 50vw);
+  }
+
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    @apply font-sans antialiased;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(52 211 153 / 0.7);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    @apply pointer-events-none opacity-40;
+  }
+}

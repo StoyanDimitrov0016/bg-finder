@@ -1,0 +1,303 @@
+/* The map. Colors live here rather than in Tailwind classes because SVG paths are styled by
+   their data-state, and every border keeps one screen width at any zoom. */
+
+.map-svg {
+  --k: 1;
+  --s: 1;
+  overflow: visible;
+  cursor: grab;
+}
+
+.map-svg:active {
+  cursor: grabbing;
+}
+
+.map-svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.map-land {
+  fill: url(#land-glow);
+}
+
+.map-region {
+  --slot: #34d399;
+  fill: color-mix(in oklab, var(--slot) 5%, #1d2a42);
+  stroke: #334563;
+  stroke-width: 0.8px;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.35s ease,
+    stroke 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.map-region[data-color="1"] {
+  --slot: #22d3ee;
+}
+.map-region[data-color="2"] {
+  --slot: #818cf8;
+}
+.map-region[data-color="3"] {
+  --slot: #fbbf24;
+}
+.map-region[data-color="4"] {
+  --slot: #f472b6;
+}
+
+@media (hover: hover) {
+  .map-region:is([data-state="idle"], [data-state="selected"]):hover {
+    fill: color-mix(in oklab, var(--slot) 22%, #22314a);
+    stroke: #6f86ad;
+  }
+}
+
+.map-region[data-state="muted"] {
+  fill: #0e1522;
+  stroke: #1a2436;
+  pointer-events: none;
+}
+
+.map-region[data-state="selected"] {
+  fill: color-mix(in oklab, #34d399 30%, #172234);
+  stroke: #6ee7b7;
+}
+
+.map-region[data-state="found"] {
+  fill: color-mix(in oklab, var(--slot) 72%, var(--color-ink));
+  stroke: color-mix(in oklab, var(--slot) 40%, var(--color-ink));
+  animation: map-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.map-region[data-state="missed"] {
+  fill: url(#missed-hatch);
+  stroke: #7f2a3a;
+}
+
+/* Route mode. Hidden regions keep their shape for clicks but show nothing, not even borders. */
+.map-region[data-state="hidden"] {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: none;
+}
+
+.map-region[data-state="start"] {
+  fill: var(--color-route-start);
+  stroke: #e0f2fe;
+}
+
+.map-region[data-state="end"] {
+  fill: var(--color-route-end);
+  stroke: #ede9fe;
+}
+
+.map-region:is([data-state="onPath"], [data-state="near"], [data-state="off"]) {
+  pointer-events: none;
+  animation: map-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.map-region[data-state="onPath"] {
+  fill: #34d399;
+  fill-opacity: 0.75;
+  stroke: #064e3b;
+}
+
+.map-region[data-state="near"] {
+  fill: #fbbf24;
+  fill-opacity: 0.75;
+  stroke: #78350f;
+}
+
+.map-region[data-state="off"] {
+  fill: #64748b;
+  fill-opacity: 0.8;
+  stroke: #1e293b;
+}
+
+.map-region[data-state="solution"] {
+  fill: color-mix(in oklab, #34d399 18%, #1d2a42);
+  stroke: #34d399;
+  stroke-dasharray: 4 3;
+}
+
+.map-region[data-state="target"] {
+  stroke: #fff;
+  animation: map-target 1.6s ease-in-out infinite;
+}
+
+.map-region[data-flash="wrong-0"] {
+  animation: map-wrong-0 0.7s ease-out;
+}
+.map-region[data-flash="wrong-1"] {
+  animation: map-wrong-1 0.7s ease-out;
+}
+
+.map-region[data-flash="reveal-0"] {
+  animation: map-reveal-0 0.55s ease-in-out 3;
+}
+.map-region[data-flash="reveal-1"] {
+  animation: map-reveal-1 0.55s ease-in-out 3;
+}
+
+@keyframes map-reveal-0 {
+  50% {
+    fill: #fca5a5;
+    stroke: #fff;
+  }
+}
+@keyframes map-reveal-1 {
+  50% {
+    fill: #fca5a5;
+    stroke: #fff;
+  }
+}
+
+@keyframes map-pop {
+  0% {
+    transform: scale(1);
+    filter: brightness(1.9);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes map-target {
+  0%,
+  100% {
+    fill: #64748b;
+  }
+  50% {
+    fill: #e2e8f0;
+  }
+}
+
+@keyframes map-wrong-0 {
+  0%,
+  40% {
+    fill: #ef4444;
+  }
+}
+@keyframes map-wrong-1 {
+  0%,
+  40% {
+    fill: #ef4444;
+  }
+}
+
+.map-province-lines path,
+.map-inner-lines path {
+  fill: none;
+  pointer-events: none;
+}
+
+.map-province-lines path {
+  stroke: #6a7fa6;
+  stroke-width: 1.3px;
+  stroke-opacity: 0.85;
+}
+
+.map-inner-lines path {
+  stroke: #94a3b8;
+  stroke-width: 0.5px;
+  stroke-opacity: 0.16;
+}
+
+.map-outline {
+  fill: none;
+  stroke: #8194b8;
+  stroke-width: 1.6px;
+  pointer-events: none;
+}
+
+.map-sea {
+  fill: #60a5fa;
+  fill-opacity: 0.35;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.4em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-labels {
+  pointer-events: none;
+}
+
+.map-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #f8fafc;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgb(11 18 32 / 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  animation: map-label-in 0.4s ease-out;
+}
+
+.map-label[data-state="missed"] {
+  fill: #fecaca;
+}
+
+.map-hover-label > rect {
+  fill: rgb(15 23 42 / 0.92);
+  stroke: rgb(255 255 255 / 0.18);
+}
+
+.map-hover-label > text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+@keyframes map-label-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-region,
+  .map-label {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+.map-catch {
+  fill: transparent;
+}
+
+/* While pinning, regions don't light up or take clicks: the pin is a point, not a region. */
+.map-svg[data-pinning] .map-region {
+  pointer-events: none;
+}
+
+.map-city-area {
+  fill: rgb(255 255 255 / 0.12);
+  stroke: rgb(255 255 255 / 0.6);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+  animation: map-line-in 0.5s ease-out;
+}
+
+/* Plates drawn on the map, in plates rounds. */
+.map-plate {
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+  animation: map-label-in 0.4s ease-out;
+}
+
+.map-plate[data-state="missed"] {
+  opacity: 0.55;
+}
