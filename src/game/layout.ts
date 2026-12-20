@@ -1,0 +1,19 @@
+import { cityById } from "~/data/cities";
+import { currentTarget } from "./engine";
+import type { GameState } from "./state";
+
+/** What the screen shows besides the dock: the country map, the satellite image, or both. */
+export function screenLayout(state: GameState) {
+  const { level, mode } = state.settings;
+  const target = currentTarget(state);
+  const city = level === "cities" && target ? cityById(target) : null;
+
+  return {
+    /** The city whose satellite image is on screen, if any. */
+    city,
+    // Naming a city from the image needs no map; pinning one needs both, side by side.
+    mapHidden: city !== null && mode === "name",
+    /** Two panes, or the metro's own framed map: inset from the screen's edges. */
+    framed: city !== null || level === "metro",
+  };
+}

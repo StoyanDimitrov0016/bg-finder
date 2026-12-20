@@ -1,0 +1,146 @@
+import type { CityTier } from "~/data/cities";
+import type { Level } from "~/data/regions";
+import type { BestRecord, BestResult } from "./records";
+
+/*
+ * The game's domain model: its settings, its state and the rules' fixed numbers. The rules that
+ * change the state live in engine.ts.
+ */
+
+/**
+ * "route": link two regions across a map with no inner borders, in as few guesses as you can.
+ * "both" (cities only): pin the city on the map and type its name.
+ */
+export type Mode = "find" | "name" | "all" | "route" | "both";
+
+export type Point = [number, number];
+
+/** The metro's map: "drawn" (a plain dark map with the main roads) or dimmed satellite imagery. */
+export type MetroStyle = "drawn" | "satellite";
+
+export interface Settings {
+  level: Level;
+  /** A province id to play only its municipalities, or null for the whole country. */
+  scope: string | null;
+  mode: Mode;
+  /** Seconds, for "name all" mode; null plays without a clock. */
+  timeLimit: number | null;
+  /** Smallest town a city game includes. */
+  minPopulation: CityTier;
+  /** City rounds: pan and zoom the satellite image anywhere, instead of near the city. */
+  freeView: boolean;
+  /** The metro level's map style. */
+  metroStyle: MetroStyle;
+}
+
+export interface Result {
+  correct: boolean;
+  /** Attempts it took, counting the right one. */
+  tries: number;
+  /** Pinned city rounds: how far the pin landed, and the points it scored. */
+  distanceKm?: number;
+  points?: number;
+}
+
+export type FeedbackKind =
+  | "right"
+  | "wrong"
+  | "unknown"
+  | "already"
+  | "reveal"
+  | "pinned"
+  // "Both" mode: a name was sent before the pin was placed.
+  | "needPin";
+
+export interface Feedback {
+  kind: FeedbackKind;
+  /** The region the feedback is about: the one clicked, named or revealed. */
+  regionId: string | null;
+  /** Changes on every feedback, so the same kind twice in a row still animates. */
+  nonce: number;
+}
+
+export interface Route {
+  start: string;
+  end: string;
+  /** One shortest path, both ends included. */
+  path: string[];
+  maxGuesses: number;
+  /** Regions named so far, in order. */
+  guesses: string[];
+  /**
+   * Hops from each end to every place in play, measured once when the route is dealt: the pool
+   * doesn't change during a game, and the map and the feedback read them on every tick.
+   */
+  fromStart: ReadonlyMap<string, number>;
+  fromEnd: ReadonlyMap<string, number>;
+}
+
+export interface GameState {
+  phase: "setup" | "playing" | "done";
+  settings: Settings;
+  regionIds: string[];
+  /** Order the regions are asked in ("find" and "name" modes). */
+  queue: string[];
+  index: number;
+  /** Wrong attempts on the current region. */
+  tries: number;
+  /** True while the answer is shown after a miss; input is ignored until `next`. */
+  revealing: boolean;
+  results: Record<string, Result>;
+  feedback: Feedback | null;
+  startedAt: number;
+  /**
+   * Timed "name all": a 3-2-1 countdown runs from `startedAt` before the clock starts, so
+   * reading the prompt costs no time. Answers wait for it too.
+   */
+  clockPending: boolean;
+  endedAt: number | null;
+  endReason: "complete" | "timeUp" | "gaveUp" | "outOfGuesses" | null;
+  /** Fixes the random parts of a game (which plate is shown) across renders. */
+  seed: number;
+  route: Route | null;
+  /** City rounds: where the player's pin is, in map units. */
+  pin: Point | null;
+  /** The time of the last action or clock tick: what the clock shows. */
+  now: number;
+  /** While an answer is shown: when the game moves on to the next question. */
+  revealEndsAt: number | null;
+  /** Quiz games: the best played the same way before this game, read when it starts. */
+  previousBest: BestRecord | null;
+  /** Once a quiz ends: how it compares with `previousBest`. */
+  best: BestResult | null;
+}
+
+export const MAX_TRIES = 3;
+/** The countdown before a timed "name all" clock starts. */
+export const COUNTDOWN_MS = 3000;
+/** Cities asked in one game (except "name all", which asks for every one). */
+export const CITY_ROUND = 10;
+/** A pin this close to the city counts as found. */
+export const PIN_RADIUS_KM = 15;
+
+export function initialState(settings: Settings): GameState {
+  return {
+    phase: "setup",
+    settings,
+    regionIds: [],
+    queue: [],
+    index: 0,
+    tries: 0,
+    revealing: false,
+    results: {},
+    feedback: null,
+    startedAt: 0,
+    clockPending: false,
+    endedAt: null,
+    endReason: null,
+    seed: 0,
+    route: null,
+    pin: null,
+    now: 0,
+    revealEndsAt: null,
+    previousBest: null,
+    best: null,
+  };
+}

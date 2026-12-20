@@ -1,0 +1,343 @@
+import { connects } from "./graph";
+import {
+  type Point,
+  type Settings,
+  type Result,
+  type FeedbackKind,
+  type Feedback,
+  type Route,
+  type GameState,
+  MAX_TRIES,
+  COUNTDOWN_MS,
+  PIN_RADIUS_KM,
+  initialState,
+} from "./state";
+
+/** Points for a pin on the spot; they halve about every 20 km. */
+const PIN_POINTS = 1000;
+const PIN_FALLOFF_KM = 30;
+/** Points for the right name in "both" mode. */
+const NAME_POINTS = 500;
+/** Share of the points each satellite zoom-out costs. */
+const HINT_COST = 0.2;
+
+export function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const a = copy[i];
+    const b = copy[j];
+    if (a !== undefined && b !== undefined) {
+      copy[i] = b;
+      copy[j] = a;
+    }
+  }
+
+  return copy;
+}
+
+interface StartOptions {
+  settings: Settings;
+  regionIds: string[];
+  queue: string[];
+  now: number;
+  seed: number;
+  route: Route | null;
+}
+
+export function start(state: GameState, options: StartOptions): GameState {
+  return {
+    ...initialState(options.settings),
+    phase: "playing",
+    regionIds: options.regionIds,
+    queue: options.queue,
+    startedAt: options.now,
+    clockPending: options.settings.mode === "all" && options.settings.timeLimit !== null,
+    feedback: state.feedback,
+    seed: options.seed,
+    route: options.route,
+  };
+}
+
+/** Extra guesses allowed beyond the shortest route. */
+export function routeAllowance(interior: number) {
+  return interior + Math.max(3, Math.ceil(interior * 0.6));
+}
+
+export function currentTarget(state: GameState): string | null {
+  const mode = state.settings.mode;
+  if (state.phase !== "playing" || mode === "all" || mode === "route") {
+    return null;
+  }
+
+  return state.queue[state.index] ?? null;
+}
+
+function feedback(state: GameState, kind: FeedbackKind, regionId: string | null): Feedback {
+  return { kind, regionId, nonce: (state.feedback?.nonce ?? 0) + 1 };
+}
+
+/** Feedback that changes nothing else, such as an unknown name. */
+export function notify(state: GameState, kind: "unknown" | "needPin"): GameState {
+  return { ...state, feedback: feedback(state, kind, null) };
+}
+
+function finish(state: GameState, now: number, reason: GameState["endReason"]): GameState {
+  // Ending during the countdown took no time at all.
+  const startedAt = state.clockPending ? now : state.startedAt;
+  return {
+    ...state,
+    phase: "done",
+    startedAt,
+    clockPending: false,
+    endedAt: now,
+    endReason: reason,
+    revealing: false,
+  };
+}
+
+/** Ends the countdown once it has run (see `clockPending`); the clock starts from that moment. */
+export function tickCountdown(state: GameState, now: number): GameState {
+  const ends = state.startedAt + COUNTDOWN_MS;
+  if (!state.clockPending || state.phase !== "playing" || now < ends) {
+    return state;
+  }
+
+  return { ...state, startedAt: ends, clockPending: false };
+}
+
+/** Moves to the next region, or ends the game after the last one. */
+export function next(state: GameState, now: number): GameState {
+  const index = state.index + 1;
+  if (index >= state.queue.length) {
+    return finish({ ...state, index }, now, "complete");
+  }
+
+  return { ...state, index, tries: 0, revealing: false, pin: null };
+}
+
+function answerRight(state: GameState, target: string, now: number): GameState {
+  const results = { ...state.results, [target]: { correct: true, tries: state.tries + 1 } };
+  const answered = { ...state, results, feedback: feedback(state, "right", target) };
+
+  return next(answered, now);
+}
+
+function answerWrong(state: GameState, target: string, regionId: string | null): GameState {
+  const tries = state.tries + 1;
+  const kind = regionId ? "wrong" : "unknown";
+  if (tries < MAX_TRIES) {
+    return { ...state, tries, feedback: feedback(state, kind, regionId) };
+  }
+
+  return reveal({ ...state, tries }, target);
+}
+
+function reveal(state: GameState, target: string): GameState {
+  const results = { ...state.results, [target]: { correct: false, tries: state.tries } };
+  return { ...state, results, revealing: true, feedback: feedback(state, "reveal", target) };
+}
+
+/** "Find" mode: the player clicked a region. */
+export function clickRegion(state: GameState, regionId: string, now: number): GameState {
+  const target = currentTarget(state);
+  if (!target || state.revealing || state.settings.mode !== "find") {
+    return state;
+  }
+
+  if (regionId === target) {
+    return answerRight(state, target, now);
+  }
+
+  return answerWrong(state, target, regionId);
+}
+
+/** "Name" mode: the player typed an answer; `matches` are the regions it names. */
+export function nameCurrent(state: GameState, matches: string[], now: number): GameState {
+  const target = currentTarget(state);
+  if (!target || state.revealing || state.settings.mode !== "name") {
+    return state;
+  }
+
+  if (matches.includes(target)) {
+    return answerRight(state, target, now);
+  }
+
+  return answerWrong(state, target, matches[0] ?? null);
+}
+
+export function skip(state: GameState): GameState {
+  const target = currentTarget(state);
+  if (!target || state.revealing) {
+    return state;
+  }
+
+  return reveal(state, target);
+}
+
+/** Satellite hint: zooms the image out, at the cost of a try. The last try can't be spent. */
+export function widen(state: GameState): GameState {
+  if (!currentTarget(state) || state.revealing || state.tries >= MAX_TRIES - 1) {
+    return state;
+  }
+
+  return { ...state, tries: state.tries + 1 };
+}
+
+/** Pinned city rounds: puts the pin down, or moves it; nothing counts until it's confirmed. */
+export function placePin(state: GameState, point: Point): GameState {
+  const pinning = state.settings.mode === "find" || state.settings.mode === "both";
+  if (!currentTarget(state) || state.revealing || !pinning) {
+    return state;
+  }
+
+  return { ...state, pin: point };
+}
+
+function pinPoints(distanceKm: number) {
+  return Math.round(PIN_POINTS * Math.exp(-distanceKm / PIN_FALLOFF_KM));
+}
+
+interface CityAnswer {
+  pin: Point;
+  distanceKm: number;
+  /** "Both" mode: the cities the typed name matches; null when only pinning. */
+  matches: string[] | null;
+}
+
+/** A pinned city round ("find" or "both"): scores it and shows the answer. */
+export function answerCity(state: GameState, answer: CityAnswer): GameState {
+  const target = currentTarget(state);
+  if (!target || state.revealing) {
+    return state;
+  }
+
+  const nameRight = answer.matches?.includes(target) ?? false;
+  const correct = answer.matches ? nameRight : answer.distanceKm <= PIN_RADIUS_KM;
+  const earned = pinPoints(answer.distanceKm) + (nameRight ? NAME_POINTS : 0);
+  const points = Math.round(earned * (1 - HINT_COST * state.tries));
+  const result: Result = {
+    correct,
+    tries: state.tries + 1,
+    distanceKm: answer.distanceKm,
+    points,
+  };
+
+  return {
+    ...state,
+    pin: answer.pin,
+    results: { ...state.results, [target]: result },
+    revealing: true,
+    feedback: feedback(state, "pinned", target),
+  };
+}
+
+/** "Name all" mode: marks the first not-yet-found region the answer names. */
+export function nameAny(state: GameState, matches: string[], now: number): GameState {
+  if (state.phase !== "playing" || state.settings.mode !== "all" || state.clockPending) {
+    return state;
+  }
+
+  if (matches.length === 0) {
+    return { ...state, feedback: feedback(state, "unknown", null) };
+  }
+
+  // Cities match by name across every size, so a smaller town can name one outside the game.
+  const inGame = matches.filter((id) => state.regionIds.includes(id));
+  if (inGame.length === 0) {
+    return { ...state, feedback: feedback(state, "wrong", matches[0] ?? null) };
+  }
+
+  const fresh = inGame.find((id) => !state.results[id]);
+  if (!fresh) {
+    return { ...state, feedback: feedback(state, "already", inGame[0] ?? null) };
+  }
+
+  const results = { ...state.results, [fresh]: { correct: true, tries: 1 } };
+  const found = { ...state, results, feedback: feedback(state, "right", fresh) };
+  if (Object.keys(results).length >= state.regionIds.length) {
+    return finish(found, now, "complete");
+  }
+
+  return found;
+}
+
+/** "Route" mode: reveals the region the answer names; wins once start and end connect. */
+export function guessRoute(state: GameState, matches: string[], now: number): GameState {
+  const route = state.route;
+  if (state.phase !== "playing" || !route) {
+    return state;
+  }
+
+  if (matches.length === 0) {
+    return { ...state, feedback: feedback(state, "unknown", null) };
+  }
+
+  const taken = new Set([route.start, route.end, ...route.guesses]);
+  const fresh = matches.find((id) => !taken.has(id));
+  if (!fresh) {
+    return { ...state, feedback: feedback(state, "already", matches[0] ?? null) };
+  }
+
+  const guesses = [...route.guesses, fresh];
+  const guessed = {
+    ...state,
+    route: { ...route, guesses },
+    feedback: feedback(state, "right", fresh),
+  };
+  if (connects(route.start, route.end, new Set(guesses))) {
+    return finish(guessed, now, "complete");
+  }
+
+  if (guesses.length >= route.maxGuesses) {
+    return finish(guessed, now, "outOfGuesses");
+  }
+
+  return guessed;
+}
+
+/** Ends the game early; everything not yet answered counts as missed. */
+export function end(state: GameState, now: number, reason: "timeUp" | "gaveUp"): GameState {
+  if (state.phase !== "playing") {
+    return state;
+  }
+
+  const results = { ...state.results };
+  for (const id of state.regionIds) {
+    results[id] ??= { correct: false, tries: 0 };
+  }
+
+  return finish({ ...state, results }, now, reason);
+}
+
+export function toSetup(state: GameState): GameState {
+  return initialState(state.settings);
+}
+
+export interface Summary {
+  correct: number;
+  firstTry: number;
+  total: number;
+  elapsedMs: number;
+  missed: string[];
+  /** Pinned city rounds only. */
+  points: number;
+  averageKm: number | null;
+}
+
+export function summarize(state: GameState, now: number): Summary {
+  const results = Object.entries(state.results);
+  const distances = results.flatMap(([, r]) => (r.distanceKm === undefined ? [] : [r.distanceKm]));
+
+  return {
+    correct: results.filter(([, r]) => r.correct).length,
+    firstTry: results.filter(([, r]) => r.correct && r.tries === 1).length,
+    total: state.regionIds.length,
+    elapsedMs: (state.endedAt ?? now) - state.startedAt,
+    missed: state.regionIds.filter((id) => !state.results[id]?.correct),
+    points: results.reduce((sum, [, r]) => sum + (r.points ?? 0), 0),
+    averageKm: distances.length
+      ? distances.reduce((sum, km) => sum + km, 0) / distances.length
+      : null,
+  };
+}
