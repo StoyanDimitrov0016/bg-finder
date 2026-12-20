@@ -1,0 +1,167 @@
+<!-- intent-skills:start -->
+
+## TanStack Intent skills
+
+The TanStack packages here (Router) ship agent skills inside their npm packages, matched to the
+installed version. They are newer than most training data, so before writing or changing code
+that uses one of them, find and read its skill:
+
+```sh
+pnpm exec intent list                    # every package's skills, with "use when"
+pnpm exec intent load <package>#<skill>  # print one skill
+```
+
+<!-- intent-skills:end -->
+
+# BG Finder
+
+The folder and package are `bg-finder`. A geography game on a vector map of Bulgaria: its 28 provinces (области) and 265
+municipalities (общини). Modes: find a named region on the map, name a highlighted region, name
+them all from memory (optionally timed), and route: link two regions on a map with no inner
+borders in as few guesses as possible. A game can cover the whole country or one province's
+municipalities. A third level, plates, plays the provinces by registration plate codes
+(`src/data/plates.ts`; electric "ЕА"/"ЕМ" plates carry no province and are left out). A fourth,
+cities, shows towns from satellite images (Esri World Imagery through Leaflet, lazy-loaded):
+pin the city on the map (scored by kilometres off), name it, do both, or name them all. Towns
+come in population tiers (100k, 50k, 20k, 10k). A fifth, metro, plays Sofia's 50 metro stations
+on their own map (dimmed satellite imagery with the four lines): find a named station, name a
+pulsing one, name them all, or route: type every station between two, transfers included.
+Ideas for later live in `docs/future-plans.md`.
+
+## Stack
+
+Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router,
+Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. No server yet. Lint, format and code style follow `../react-internals`
+(`docs/code-style.md` there). Run `pnpm check` after changes. The lint plugins are aliased
+(`quiz-tailwind`, `quiz-react-compiler`) because an editor opened on the whole playground loads
+every project's config in one process, and two projects can't register the same plugin name.
+
+## The map
+
+`src/data/bulgaria.json` is generated; don't edit it. `pnpm map` rebuilds it from `data/raw/`
+with `scripts/build-map.ts`, whose header lists every source and its license. The build:
+
+- patches the 2019 source (joins Zlatitsa's two pieces, cuts Sarnitsa out of Velingrad);
+- simplifies with shared topology, so neighbors keep identical borders;
+- dissolves the provinces from the municipalities, so both layers line up exactly;
+- adds the cities (`data/raw/wikidata-cities.json`) with their province and map point, centred
+  on OpenStreetMap's town centre (`data/raw/osm-city-centers.json`, refreshed by
+  `scripts/fetch-city-centers.ts`) because Wikidata's point can be a kilometre or two off;
+- projects to SVG paths and stores label points, boxes, neighbors and a color slot per region.
+  Neighbors must share at least ~0.8 km of border, so the route game never crosses a corner.
+
+## Plate series
+
+`src/data/plate-series.json` lists, per plate code, the two-letter series already issued (oldest
+first, from each block's "Ред/Order" rows) and the one running now. Question plates pick a series
+weighted by age (1, 2, 3... so newer is likelier); hover plates show each code's newest series. `pnpm plates`
+(`scripts/fetch-plate-series.ts`) builds it from plate spotters' public Google Sheet. The CSV
+export drops the cell colours that mark a series free, used up or running, so the script reads
+the sheet's HTML view, takes the colours from the sheet's own legend, and names each series by
+its row and column (cell text has typos). The "Order" label cell spans its rows, so the rows below it start straight with series. A run that finds fewer than 28
+codes or an empty one writes nothing. `.github/workflows/bg-finder-plate-series.yml` (at the
+repository root) runs it daily and commits only when the file changed, after `pnpm check`.
+
+## The metro
+
+`src/data/metro.json` and `src/data/metro-background.json` are generated too: `pnpm metro` builds
+them with `scripts/build-metro.ts` from two raw files. `node scripts/fetch-metro.ts` refreshes
+`data/raw/wikidata-metro.json` (stations, opening dates, per-line neighbours, transfers, line
+colours); `node scripts/fetch-metro-osm.ts` refreshes `data/raw/osm-metro.json` from Overpass
+(the track of every subway route, the city's border, and the main roads down to secondary). It
+prints the data's date: mirrors can lag months behind and miss newer track, so rerun if it is
+old, trying several servers because
+Overpass is often at capacity. Only stations already open are kept. Wikidata gives no line
+names, so they come from the colours (M1 red, M2 blue, M3 green, M4 yellow). The build also
+holds the operator's names where Wikidata differs (it calls Krasno selo "Tsar Boris III") and
+short forms people type ("NDK", "Balan").
+
+Each station-to-station segment is shaped along OpenStreetMap's rails: a shortest path from
+every track node near one station to every node near the next, because each direction runs on
+its own rails, joined only at the termini, so starting from one nearest node can loop out to the
+end of the line. A path far longer than the gap falls back to a straight line (today only
+Obelya to Slivnitsa, which OSM's M4 doesn't cover).
+
+The map has two styles, switched on the map and remembered: "drawn" (the default: dark ground,
+main roads on one canvas, the land outside the city darkened) and "satellite" (dimmed Esri
+imagery). Both draw the city's border: OpenStreetMap's boundary of Sofia itself (about the ring
+road, out to the districts under Vitosha), not Stolichna municipality with its villages and the
+mountain; panning stops just past it. In "find" rounds a
+click snaps to the nearest station within a few dozen pixels, with a ring showing which before
+the click: there is no free pin.
+
+## Code map
+
+- `src/game/state.ts`: the domain model (settings, state, the rules' numbers);
+  `src/game/engine.ts`: the rules, as pure functions over it.
+- `src/game/view.ts`: what the map shows for a state (region states, labels, camera), with
+  `city-view.ts`, `route-view.ts` and the shared `view-parts.ts`. A route's distances from
+  both ends are measured once when it's dealt (`Route.fromStart`, `fromEnd`).
+- `src/game/graph.ts`: shortest paths over neighbors (regions, or stations with their transfers),
+  for the route game.
+- `src/game/metro-view.ts` and `src/features/metro/`: the metro map (Leaflet, split into
+  geometry, station looks, layers, the snap picker and the camera;
+  lazy-loaded with the satellite view; both share `src/features/satellite/map-parts.tsx`: the
+  imagery and a resize watcher). Both are react-leaflet components: what changes with the game
+  is a prop, and only the camera moves are effects.
+- Game state: `src/game/reducer.ts` is one pure reducer over the engine's functions. Actions
+  carry the time and anything random (`new-game.ts` deals a game in the event handler), so the
+  same state and action always give the same next state. It also runs the clock's work on
+  "ticked": the countdown, the time limit, and moving on from a shown answer. `game-context.tsx`
+  follows React's "Scaling Up with Reducer and Context": a GameProvider with a state context and
+  a dispatch context (`useGame`, `useGameDispatch`), plus `useStartGame` and
+  `useChangeSettings` for the menu, the result panel and the restart button. Its dispatch runs
+  the reducer once itself (as React's docs suggest for acting on the next state) to save
+  settings, update the address and keep a beaten best score, so it changes with every state.
+  One interval drives "ticked" while a game is on.
+- The `/` route's `beforeLoad` redirects to the full link for a visit's settings.
+- Rules the components used to compute live in plain helpers: `setup.ts` (modes per level,
+  time limits, level switching), `scoreboard.ts` (top bar, countdown, result titles),
+  `prompts.ts` (string keys for placeholders and captions), `layout.ts` (which panes show).
+- Language: `src/lib/lang-context.tsx` (`useLang` gives `lang`, `t` and `setLang`).
+- Tests (`pnpm test`, Vitest): only where state is orchestrated, the reducer's transitions,
+  metro routes and answer matching. Components aren't tested.
+- `src/data/places.ts`: one name lookup across regions, cities and stations, for the dock.
+- Routing is TanStack Router with code-based routes (`src/router.tsx`, `src/routes/`); no
+  generated route tree. The game is the `/` route; its settings live in typed search params
+  (`src/game/search.ts`, a Zod schema: `?level=cities&mode=find&pop=100000&view=near`,
+  `?level=metro&mode=name&map=satellite`), so each tab keeps its own and a link opens the same
+  game. Anything a link should reproduce belongs in `Settings` and this schema (the metro map
+  style too); only the game in progress (random, changing every tick) stays in memory. `validateSearch` must name every field (undefined when
+  invalid), because the router spreads it over the raw params. The browser's saved settings
+  only seed a visit without params, and are checked field by field when read.
+- `src/lib/storage.ts` is the one place that reads and writes localStorage (keys keep the old
+  `bgq:` prefix, so saved records survive the rename). Every read takes a schema; every entry
+  carries `createdAt` and `updatedAt`, and `storedEntries()` lists them for a cleanup. Guest
+  progress will live there too.
+- Plans for rooms, progression, accounts and leaderboards: `docs/future-plans.md`.
+- `src/lib/names.ts`: answer matching (Cyrillic, Latin, chat Latin, small typos through
+  `fastest-levenshtein`, aliases). A number
+  standing alone stays part of the name, and II or III count as 2 or 3, so "Mladost 1" and
+  "Mladost 3" differ and "Serdika 2" means Serdika II.
+- `src/data/cities.ts`: city list, tiers, and pin distances (one km-per-unit factor fits the
+  whole conformal map to within a percent).
+- `src/features/game/`: the page, which only arranges panes (`map-pane.tsx` wires the level's
+  map to the game; `src/features/satellite/city-pane.tsx` the satellite image).
+- `src/features/map/`: the SVG map and its camera; `src/features/dock/`: the bottom panel (the
+  menu is `setup-panel.tsx` with `mode-cards.tsx` and `setup-options.tsx`); the dock's panel is
+  keyed by phase only, so changing a setting never re-enters it;
+  `src/features/satellite/`: the Leaflet satellite view. "Near the city" keeps panning and
+  zoom close to the town (Zoom out widens it for a try); "free view" lifts both.
+- Timed "name all" rounds open with a 3-2-1 countdown (`clockPending` in the engine); the input
+  is focused during it, and the clock and answers start when it ends.
+- Pins are scored from the city's edge (a radius estimated from population), not its centre.
+- Pin rounds: a click places a pin that can be moved; nothing counts until Confirm (or Enter
+  with a name, in "both"). Regions take no hover or clicks while pinning.
+- The setup panel keeps the same four rows in every level and mode, so it never shifts.
+- Errors: anything thrown on purpose is an `AppError` (`src/lib/app-error.ts`) with a code, an
+  English message and a player's description in both languages. Each domain keeps its own in a
+  `*.errors.ts` file (`src/data/data.errors.ts` for missing or empty generated data,
+  `src/game/game.errors.ts` for broken game state); `MissingProviderError` sits with the base
+  class because both providers use it. Our own data and state are trusted: code throws one of
+  these instead of quietly falling back. `describeError` is what the error page shows; the
+  error and 404 pages share `features/shell/status-page.tsx` (header, language, one card).
+- Styles: `src/styles/app.css` holds the theme (`--color-ink`), the shared utilities
+  (`btn-primary`, `glass`) and the `short:` variant (a phone held sideways: the dock moves to
+  the right of the map); the map styles are in the files it imports. Colours for Leaflet come
+  from `src/ui/palette.ts`. The dock is a size container, so its contents follow its width.
