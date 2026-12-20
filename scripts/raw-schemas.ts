@@ -1,0 +1,49 @@
+/**
+ * The raw files in data/raw that one script writes and another reads, so both check against
+ * the same shape.
+ */
+import { z } from "zod";
+
+const LatLonSchema = z.object({ lat: z.number(), lon: z.number() });
+
+/** What Overpass answers for scripts/fetch-metro-osm.ts, as far as scripts/build-metro.ts reads. */
+export const OsmResponseSchema = z.object({
+  osm3s: z.object({ timestamp_osm_base: z.string() }).partial().optional(),
+  elements: z.array(
+    z.object({
+      type: z.enum(["node", "way", "relation"]),
+      id: z.number(),
+      lat: z.number().optional(),
+      lon: z.number().optional(),
+      nodes: z.array(z.number()).optional(),
+      geometry: z.array(LatLonSchema).optional(),
+      tags: z.record(z.string(), z.string()).optional(),
+      members: z
+        .array(
+          z.object({
+            type: z.string(),
+            role: z.string(),
+            geometry: z.array(LatLonSchema).optional(),
+          }),
+        )
+        .optional(),
+    }),
+  ),
+});
+
+/** data/raw/wikidata-metro.json, from scripts/fetch-metro.ts. */
+export const WikidataMetroSchema = z.object({
+  lines: z.array(z.object({ id: z.string(), rgb: z.string() })),
+  stations: z.record(
+    z.string(),
+    z.object({
+      bg: z.string().nullable(),
+      en: z.string().nullable(),
+      coord: z.string().nullable(),
+      opened: z.string().nullable(),
+      lines: z.array(z.string()),
+    }),
+  ),
+  adjacent: z.array(z.object({ station: z.string(), next: z.string(), line: z.string() })),
+  transfers: z.array(z.tuple([z.string(), z.string()])),
+});
