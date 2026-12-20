@@ -1,0 +1,4 @@
+allowBuilds:
+  # mapshaper pulls these in for formats we never read (GeoPackage, msgpack).
+  better-sqlite3: false
+  msgpackr-extract: false
