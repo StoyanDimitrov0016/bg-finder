@@ -1,0 +1,241 @@
+import { cities, cityById, pinDistanceKm } from "~/data/cities";
+import { stations } from "~/data/metro";
+import { matchPlate } from "~/data/plates";
+import { regionsFor } from "~/data/regions";
+import { matchRegions } from "~/lib/names";
+import {
+  answerCity,
+  clickRegion,
+  currentTarget,
+  end,
+  guessRoute,
+  nameAny,
+  nameCurrent,
+  next,
+  notify,
+  placePin,
+  skip,
+  start,
+  tickCountdown,
+  toSetup,
+  widen,
+} from "./engine";
+import type { GameState, Point, Route, Settings } from "./state";
+import { type BestRecord, compareBest } from "./records";
+
+/** How long a missed answer stays on screen before the next question. */
+export const REVEAL_MS = 1600;
+/** A pinned city stays longer: the pin, the city and the distance between them are worth a look. */
+const PIN_REVEAL_MS = 2600;
+
+/** Everything a new game needs that isn't pure: its shuffled questions, route and seed. */
+export interface NewGame {
+  regionIds: string[];
+  queue: string[];
+  route: Route | null;
+  seed: number;
+  now: number;
+  /** The best played the same way so far, from this browser's storage. */
+  previousBest: BestRecord | null;
+}
+
+/**
+ * Everything that can happen to a game. Actions carry the time and anything random, so the
+ * reducer stays pure: the same state and action always give the same next state.
+ */
+export type GameAction =
+  | { type: "settingsChanged"; change: Partial<Settings> }
+  | { type: "started"; game: NewGame }
+  | { type: "regionClicked"; regionId: string; now: number }
+  /** A region clicked on the country map, in the menu or during a game. */
+  | { type: "mapSelected"; regionId: string; now: number }
+  | { type: "pinPlaced"; point: Point }
+  | { type: "pinConfirmed"; now: number }
+  | { type: "answered"; text: string; now: number }
+  | { type: "hintUsed" }
+  | { type: "skipped"; now: number }
+  | { type: "gaveUp"; now: number }
+  | { type: "quit" }
+  | { type: "ticked"; now: number };
+
+/** The places a typed answer names, among what the game's level plays with. */
+function matchesFor(settings: Settings, text: string) {
+  const { level, scope } = settings;
+  if (level === "cities") {
+    // Every city counts, so naming one outside the game's tier still says which it was.
+    return matchRegions(text, cities).map((c) => c.id);
+  }
+
+  if (level === "metro") {
+    return matchRegions(text, stations).map((s) => s.id);
+  }
+
+  if (level === "plates") {
+    return matchPlate(
+      text,
+      regionsFor(level, scope).map((r) => r.id),
+    );
+  }
+
+  return matchRegions(text, regionsFor(level, scope)).map((r) => r.id);
+}
+
+/** "Both" mode: a name counts only together with a pin. */
+function answerBoth(state: GameState, matches: string[]) {
+  const target = currentTarget(state);
+  const city = target ? cityById(target) : null;
+  if (matches.length === 0) {
+    return notify(state, "unknown");
+  }
+
+  if (!state.pin || !city) {
+    return notify(state, "needPin");
+  }
+
+  return answerCity(state, { pin: state.pin, distanceKm: pinDistanceKm(state.pin, city), matches });
+}
+
+function answer(state: GameState, text: string, now: number) {
+  const matches = matchesFor(state.settings, text);
+  const { mode } = state.settings;
+  if (mode === "both") {
+    return answerBoth(state, matches);
+  }
+
+  if (mode === "all") {
+    return nameAny(state, matches, now);
+  }
+
+  if (mode === "route") {
+    return guessRoute(state, matches, now);
+  }
+
+  return nameCurrent(state, matches, now);
+}
+
+/** "Find" with cities: locks in the pin where it stands. */
+function confirmPin(state: GameState) {
+  const target = currentTarget(state);
+  const city = target ? cityById(target) : null;
+  if (!city || !state.pin) {
+    return state;
+  }
+
+  return answerCity(state, {
+    pin: state.pin,
+    distanceKm: pinDistanceKm(state.pin, city),
+    matches: null,
+  });
+}
+
+/** The menu picks a province to play its municipalities; a game takes the click as an answer. */
+function selectOnMap(state: GameState, regionId: string, now: number) {
+  const { level, scope } = state.settings;
+  if (level === "cities") {
+    return state;
+  }
+
+  if (state.phase === "setup" && level === "municipalities") {
+    const change = { scope: scope === regionId ? null : regionId };
+    return { ...state, settings: { ...state.settings, ...change } };
+  }
+
+  return clickRegion(state, regionId, now);
+}
+
+/** The clock: ends the countdown, ends a timed game, and moves on from a shown answer. */
+function tick(state: GameState, now: number) {
+  if (state.phase !== "playing") {
+    return state;
+  }
+
+  if (state.clockPending) {
+    return tickCountdown(state, now);
+  }
+
+  const { timeLimit } = state.settings;
+  if (timeLimit && now - state.startedAt >= timeLimit * 1000) {
+    return end(state, now, "timeUp");
+  }
+
+  if (state.revealEndsAt !== null && now >= state.revealEndsAt) {
+    return next(state, now);
+  }
+
+  return state;
+}
+
+function transition(state: GameState, action: GameAction): GameState {
+  switch (action.type) {
+    case "settingsChanged": {
+      return { ...state, settings: { ...state.settings, ...action.change } };
+    }
+    case "started": {
+      const { game } = action;
+      const started = start(state, { ...game, settings: state.settings });
+      return { ...started, previousBest: game.previousBest };
+    }
+    case "regionClicked": {
+      return clickRegion(state, action.regionId, action.now);
+    }
+    case "mapSelected": {
+      return selectOnMap(state, action.regionId, action.now);
+    }
+    case "pinPlaced": {
+      return placePin(state, action.point);
+    }
+    case "pinConfirmed": {
+      return confirmPin(state);
+    }
+    case "answered": {
+      return answer(state, action.text, action.now);
+    }
+    case "hintUsed": {
+      return widen(state);
+    }
+    case "skipped": {
+      return skip(state);
+    }
+    case "gaveUp": {
+      return end(state, action.now, "gaveUp");
+    }
+    case "quit": {
+      return toSetup(state);
+    }
+    case "ticked": {
+      return tick(state, action.now);
+    }
+  }
+}
+
+function timeOf(action: GameAction) {
+  if (action.type === "started") {
+    return action.game.now;
+  }
+
+  return "now" in action ? action.now : null;
+}
+
+/**
+ * The game's reducer. After each transition it keeps the clock's time, schedules the move on
+ * from a newly shown answer, and compares a finished quiz with the best before it.
+ */
+export function gameReducer(state: GameState, action: GameAction): GameState {
+  const changed = transition(state, action);
+  const now = timeOf(action) ?? changed.now;
+  let revealEndsAt = changed.revealing ? changed.revealEndsAt : null;
+  if (changed.revealing && !state.revealing) {
+    revealEndsAt = now + (changed.feedback?.kind === "pinned" ? PIN_REVEAL_MS : REVEAL_MS);
+  }
+
+  let best = changed.best;
+  if (changed.phase === "done" && state.phase !== "done" && !changed.route) {
+    best = compareBest(changed, changed.previousBest);
+  }
+
+  if (changed === state && now === state.now) {
+    return state;
+  }
+
+  return { ...changed, now, revealEndsAt, best };
+}
