@@ -1,0 +1,605 @@
+[
+ {
+  "wikidata": "Q472",
+  "bg": "София",
+  "en": "Sofia",
+  "population": 1213134,
+  "year": 2025,
+  "lon": 23.321726,
+  "lat": 42.697886
+ },
+ {
+  "wikidata": "Q459",
+  "bg": "Пловдив",
+  "en": "Plovdiv",
+  "population": 333994,
+  "year": 2025,
+  "lon": 24.741454,
+  "lat": 42.142086
+ },
+ {
+  "wikidata": "Q6506",
+  "bg": "Варна",
+  "en": "Varna",
+  "population": 322683,
+  "year": 2025,
+  "lon": 27.91108,
+  "lat": 43.211375
+ },
+ {
+  "wikidata": "Q6509",
+  "bg": "Бургас",
+  "en": "Burgas",
+  "population": 189086,
+  "year": 2025,
+  "lon": 27.470179,
+  "lat": 42.502965
+ },
+ {
+  "wikidata": "Q170415",
+  "bg": "Стара Загора",
+  "en": "Stara Zagora",
+  "population": 120976,
+  "year": 2025,
+  "lon": 25.634595,
+  "lat": 42.425668
+ },
+ {
+  "wikidata": "Q160173",
+  "bg": "Русе",
+  "en": "Ruse",
+  "population": 120282,
+  "year": 2025,
+  "lon": 25.953907,
+  "lat": 43.844532
+ },
+ {
+  "wikidata": "Q165420",
+  "bg": "Плевен",
+  "en": "Pleven",
+  "population": 88058,
+  "year": 2025,
+  "lon": 24.616916,
+  "lat": 43.413188
+ },
+ {
+  "wikidata": "Q178385",
+  "bg": "Сливен",
+  "en": "Sliven",
+  "population": 77832,
+  "year": 2025,
+  "lon": 26.325963,
+  "lat": 42.678146
+ },
+ {
+  "wikidata": "Q168668",
+  "bg": "Добрич",
+  "en": "Dobrich",
+  "population": 68573,
+  "year": 2025,
+  "lon": 27.833333333,
+  "lat": 43.566666666
+ },
+ {
+  "wikidata": "Q181830",
+  "bg": "Шумен",
+  "en": "Shumen",
+  "population": 66399,
+  "year": 2025,
+  "lon": 26.93486,
+  "lat": 43.274585
+ },
+ {
+  "wikidata": "Q185289",
+  "bg": "Перник",
+  "en": "Pernik",
+  "population": 65317,
+  "year": 2025,
+  "lon": 23.030805,
+  "lat": 42.599828
+ },
+ {
+  "wikidata": "Q173277",
+  "bg": "Благоевград",
+  "en": "Blagoevgrad",
+  "population": 64171,
+  "year": 2025,
+  "lon": 23.089722222,
+  "lat": 42.011944444
+ },
+ {
+  "wikidata": "Q186254",
+  "bg": "Хасково",
+  "en": "Haskovo",
+  "population": 62923,
+  "year": 2025,
+  "lon": 25.55556,
+  "lat": 41.93465
+ },
+ {
+  "wikidata": "Q173474",
+  "bg": "Велико Търново",
+  "en": "Veliko Tarnovo",
+  "population": 60067,
+  "year": 2025,
+  "lon": 25.628291,
+  "lat": 43.078652
+ },
+ {
+  "wikidata": "Q186569",
+  "bg": "Ямбол",
+  "en": "Yambol",
+  "population": 58997,
+  "year": 2025,
+  "lon": 26.503753,
+  "lat": 42.482419
+ },
+ {
+  "wikidata": "Q186576",
+  "bg": "Пазарджик",
+  "en": "Pazardzhik",
+  "population": 53693,
+  "year": 2025,
+  "lon": 24.332755,
+  "lat": 42.193477
+ },
+ {
+  "wikidata": "Q189502",
+  "bg": "Враца",
+  "en": "Vratsa",
+  "population": 47874,
+  "year": 2025,
+  "lon": 23.544412,
+  "lat": 43.212108
+ },
+ {
+  "wikidata": "Q191871",
+  "bg": "Асеновград",
+  "en": "Asenovgrad",
+  "population": 45271,
+  "year": 2025,
+  "lon": 24.877295,
+  "lat": 42.008187
+ },
+ {
+  "wikidata": "Q180131",
+  "bg": "Габрово",
+  "en": "Gabrovo",
+  "population": 43229,
+  "year": 2025,
+  "lon": 25.31784,
+  "lat": 42.874242
+ },
+ {
+  "wikidata": "Q192875",
+  "bg": "Кърджали",
+  "en": "Kardzhali",
+  "population": 42250,
+  "year": 2025,
+  "lon": 25.374966,
+  "lat": 41.644721
+ },
+ {
+  "wikidata": "Q192926",
+  "bg": "Казанлък",
+  "en": "Kazanlak",
+  "population": 41260,
+  "year": 2025,
+  "lon": 25.393238,
+  "lat": 42.618748
+ },
+ {
+  "wikidata": "Q220121",
+  "bg": "Монтана",
+  "en": "Montana",
+  "population": 34614,
+  "year": 2025,
+  "lon": 23.224242,
+  "lat": 43.405487
+ },
+ {
+  "wikidata": "Q189305",
+  "bg": "Кюстендил",
+  "en": "Kyustendil",
+  "population": 34063,
+  "year": 2025,
+  "lon": 22.687015,
+  "lat": 42.279668
+ },
+ {
+  "wikidata": "Q178531",
+  "bg": "Видин",
+  "en": "Vidin",
+  "population": 33127,
+  "year": 2025,
+  "lon": 22.874058,
+  "lat": 43.98869
+ },
+ {
+  "wikidata": "Q185114",
+  "bg": "Търговище",
+  "en": "Targovishte",
+  "population": 32524,
+  "year": 2025,
+  "lon": 26.571855,
+  "lat": 43.241447
+ },
+ {
+  "wikidata": "Q331048",
+  "bg": "Димитровград",
+  "en": "Dimitrovgrad",
+  "population": 29835,
+  "year": 2025,
+  "lon": 25.586168,
+  "lat": 42.057407
+ },
+ {
+  "wikidata": "Q189650",
+  "bg": "Разград",
+  "en": "Razgrad",
+  "population": 27517,
+  "year": 2025,
+  "lon": 26.528818,
+  "lat": 43.540895
+ },
+ {
+  "wikidata": "Q189328",
+  "bg": "Ловеч",
+  "en": "Lovech",
+  "population": 26693,
+  "year": 2025,
+  "lon": 24.711535,
+  "lat": 43.134777
+ },
+ {
+  "wikidata": "Q182428",
+  "bg": "Силистра",
+  "en": "Silistra",
+  "population": 26470,
+  "year": 2025,
+  "lon": 27.265381,
+  "lat": 44.109238
+ },
+ {
+  "wikidata": "Q405279",
+  "bg": "Дупница",
+  "en": "Dupnitsa",
+  "population": 26108,
+  "year": 2025,
+  "lon": 23.118525,
+  "lat": 42.264965
+ },
+ {
+  "wikidata": "Q191099",
+  "bg": "Петрич",
+  "en": "Petrich",
+  "population": 25888,
+  "year": 2025,
+  "lon": 23.206857,
+  "lat": 41.398129
+ },
+ {
+  "wikidata": "Q115998",
+  "bg": "Горна Оряховица",
+  "en": "Gorna Oryahovitsa",
+  "population": 24768,
+  "year": 2025,
+  "lon": 25.704082,
+  "lat": 43.130393
+ },
+ {
+  "wikidata": "Q192888",
+  "bg": "Смолян",
+  "en": "Smolyan",
+  "population": 24028,
+  "year": 2025,
+  "lon": 24.712777777,
+  "lat": 41.575277777
+ },
+ {
+  "wikidata": "Q388070",
+  "bg": "Самоков",
+  "en": "Samokov",
+  "population": 23741,
+  "year": 2025,
+  "lon": 23.555411,
+  "lat": 42.337139
+ },
+ {
+  "wikidata": "Q331566",
+  "bg": "Сандански",
+  "en": "Sandanski",
+  "population": 23334,
+  "year": 2025,
+  "lon": 23.282287,
+  "lat": 41.568098
+ },
+ {
+  "wikidata": "Q405114",
+  "bg": "Велинград",
+  "en": "Velingrad",
+  "population": 19843,
+  "year": 2025,
+  "lon": 23.991263,
+  "lat": 42.027559
+ },
+ {
+  "wikidata": "Q316841",
+  "bg": "Карлово",
+  "en": "Karlovo",
+  "population": 18590,
+  "year": 2025,
+  "lon": 24.80821,
+  "lat": 42.642034
+ },
+ {
+  "wikidata": "Q405426",
+  "bg": "Ботевград",
+  "en": "Botevgrad",
+  "population": 18497,
+  "year": 2025,
+  "lon": 23.793661,
+  "lat": 42.907278
+ },
+ {
+  "wikidata": "Q193241",
+  "bg": "Несебър",
+  "en": "Nesebar",
+  "population": 18384,
+  "year": 2025,
+  "lon": 27.724724,
+  "lat": 42.659507
+ },
+ {
+  "wikidata": "Q457141",
+  "bg": "Гоце Делчев",
+  "en": "Gotse Delchev",
+  "population": 17672,
+  "year": 2025,
+  "lon": 23.729077,
+  "lat": 41.573684
+ },
+ {
+  "wikidata": "Q406239",
+  "bg": "Харманли",
+  "en": "Harmanli",
+  "population": 17223,
+  "year": 2025,
+  "lon": 25.901944444,
+  "lat": 41.929722222
+ },
+ {
+  "wikidata": "Q275178",
+  "bg": "Айтос",
+  "en": "Aytos",
+  "population": 17119,
+  "year": 2025,
+  "lon": 27.248972,
+  "lat": 42.698961
+ },
+ {
+  "wikidata": "Q193082",
+  "bg": "Свищов",
+  "en": "Svishtov",
+  "population": 17115,
+  "year": 2025,
+  "lon": 25.356901,
+  "lat": 43.611301
+ },
+ {
+  "wikidata": "Q326312",
+  "bg": "Севлиево",
+  "en": "Sevlievo",
+  "population": 16935,
+  "year": 2025,
+  "lon": 25.09447,
+  "lat": 43.020739
+ },
+ {
+  "wikidata": "Q851855",
+  "bg": "Троян",
+  "en": "Troyan",
+  "population": 16501,
+  "year": 2025,
+  "lon": 24.710508,
+  "lat": 42.891494
+ },
+ {
+  "wikidata": "Q405789",
+  "bg": "Свиленград",
+  "en": "Svilengrad",
+  "population": 16302,
+  "year": 2025,
+  "lon": 26.202976,
+  "lat": 41.765243
+ },
+ {
+  "wikidata": "Q405317",
+  "bg": "Нова Загора",
+  "en": "Nova Zagora",
+  "population": 16298,
+  "year": 2025,
+  "lon": 26.015992,
+  "lat": 42.486009
+ },
+ {
+  "wikidata": "Q405784",
+  "bg": "Момчилград",
+  "en": "Momchilgrad",
+  "population": 16277,
+  "year": 2001,
+  "lon": 25.406391,
+  "lat": 41.529703
+ },
+ {
+  "wikidata": "Q237254",
+  "bg": "Лом",
+  "en": "Lom",
+  "population": 15429,
+  "year": 2025,
+  "lon": 23.237443,
+  "lat": 43.825404
+ },
+ {
+  "wikidata": "Q406222",
+  "bg": "Панагюрище",
+  "en": "Panagyurishte",
+  "population": 14754,
+  "year": 2025,
+  "lon": 24.180243,
+  "lat": 42.502624
+ },
+ {
+  "wikidata": "Q167953",
+  "bg": "Раковски",
+  "en": "Rakovski",
+  "population": 14670,
+  "year": 2025,
+  "lon": 24.965482,
+  "lat": 42.288388
+ },
+ {
+  "wikidata": "Q407372",
+  "bg": "Поморие",
+  "en": "Pomorie",
+  "population": 14195,
+  "year": 2025,
+  "lon": 27.640546,
+  "lat": 42.556907
+ },
+ {
+  "wikidata": "Q406227",
+  "bg": "Карнобат",
+  "en": "Karnobat",
+  "population": 14176,
+  "year": 2025,
+  "lon": 26.985538,
+  "lat": 42.651326
+ },
+ {
+  "wikidata": "Q2670226",
+  "bg": "Нови Искър",
+  "en": "Novi Iskar",
+  "population": 13307,
+  "year": 2025,
+  "lon": 23.353764,
+  "lat": 42.822574
+ },
+ {
+  "wikidata": "Q405712",
+  "bg": "Ихтиман",
+  "en": "Ihtiman",
+  "population": 12537,
+  "year": 2025,
+  "lon": 23.815,
+  "lat": 42.44
+ },
+ {
+  "wikidata": "Q407570",
+  "bg": "Пещера",
+  "en": "Peshtera",
+  "population": 12452,
+  "year": 2025,
+  "lon": 24.302525,
+  "lat": 42.033977
+ },
+ {
+  "wikidata": "Q407340",
+  "bg": "Чирпан",
+  "en": "Chirpan",
+  "population": 12375,
+  "year": 2025,
+  "lon": 25.33043,
+  "lat": 42.19813
+ },
+ {
+  "wikidata": "Q406068",
+  "bg": "Попово",
+  "en": "Popovo",
+  "population": 12161,
+  "year": 2025,
+  "lon": 26.226984,
+  "lat": 43.349572
+ },
+ {
+  "wikidata": "Q671522",
+  "bg": "Костинброд",
+  "en": "Kostinbrod",
+  "population": 11665,
+  "year": 2025,
+  "lon": 23.215,
+  "lat": 42.813
+ },
+ {
+  "wikidata": "Q806817",
+  "bg": "Банкя",
+  "en": "Bankya",
+  "population": 11642,
+  "year": 2025,
+  "lon": 23.147239,
+  "lat": 42.706945
+ },
+ {
+  "wikidata": "Q406545",
+  "bg": "Кубрат",
+  "en": "Kubrat",
+  "population": 11532,
+  "year": 2001,
+  "lon": 26.500061,
+  "lat": 43.79649
+ },
+ {
+  "wikidata": "Q405742",
+  "bg": "Радомир",
+  "en": "Radomir",
+  "population": 11486,
+  "year": 2025,
+  "lon": 22.962288,
+  "lat": 42.545716
+ },
+ {
+  "wikidata": "Q929605",
+  "bg": "Разлог",
+  "en": "Razlog",
+  "population": 11025,
+  "year": 2025,
+  "lon": 23.468033,
+  "lat": 41.886515
+ },
+ {
+  "wikidata": "Q405991",
+  "bg": "Първомай",
+  "en": "Parvomay",
+  "population": 10862,
+  "year": 2025,
+  "lon": 25.218861,
+  "lat": 42.095599
+ },
+ {
+  "wikidata": "Q405157",
+  "bg": "Козлодуй",
+  "en": "Kozloduy",
+  "population": 10652,
+  "year": 2025,
+  "lon": 23.729379,
+  "lat": 43.776443
+ },
+ {
+  "wikidata": "Q391159",
+  "bg": "Банско",
+  "en": "Bansko",
+  "population": 10189,
+  "year": 2025,
+  "lon": 23.488801,
+  "lat": 41.838469
+ },
+ {
+  "wikidata": "Q407330",
+  "bg": "Червен бряг",
+  "en": "Cherven bryag",
+  "population": 10041,
+  "year": 2025,
+  "lon": 24.1,
+  "lat": 43.26667
+ }
+]
