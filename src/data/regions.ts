@@ -1,0 +1,89 @@
+import data from "./bulgaria.json";
+
+/**
+ * "plates" plays the provinces by their registration plate codes; "cities" plays towns from
+ * satellite images, on the province map; "metro" plays Sofia's metro stations, on its own map.
+ */
+export type Level = "provinces" | "municipalities" | "plates" | "cities" | "metro";
+
+export interface Region {
+  id: string;
+  nameBg: string;
+  nameEn: string;
+  /** SVG path in map coordinates. */
+  path: string;
+  /** Where a label fits best inside the shape. */
+  label: [number, number];
+  /** Bounding box: minX, minY, maxX, maxY. */
+  box: [number, number, number, number];
+  areaKm2: number;
+  /** Color slot 0–4; neighbors never share one. */
+  color: number;
+  neighbors: string[];
+  /** The province a municipality belongs to; null for provinces. */
+  province: string | null;
+}
+
+interface RawRegion {
+  id: string;
+  nameBg: string;
+  nameEn: string;
+  path: string;
+  label: number[];
+  box: number[];
+  areaKm2: number;
+  color: number;
+  neighbors: string[];
+  province?: string;
+}
+
+function toRegion(raw: RawRegion): Region {
+  return {
+    id: raw.id,
+    nameBg: raw.nameBg,
+    nameEn: raw.nameEn,
+    path: raw.path,
+    label: [raw.label[0] ?? 0, raw.label[1] ?? 0],
+    box: [raw.box[0] ?? 0, raw.box[1] ?? 0, raw.box[2] ?? 0, raw.box[3] ?? 0],
+    areaKm2: raw.areaKm2,
+    color: raw.color,
+    neighbors: raw.neighbors,
+    province: raw.province ?? null,
+  };
+}
+
+export const MAP_WIDTH = data.width;
+export const MAP_HEIGHT = data.height;
+export const OUTLINE_PATH = data.outline;
+
+export const provinces: Region[] = data.provinces.map(toRegion);
+export const municipalities: Region[] = data.municipalities.map(toRegion);
+
+const byId = new Map<string, Region>();
+for (const region of [...provinces, ...municipalities]) {
+  byId.set(region.id, region);
+}
+
+/** Each province's municipalities: the menu counts them and a scoped game plays them. */
+const municipalitiesOf = Map.groupBy(municipalities, (m) => m.province ?? "");
+
+export function regionById(id: string): Region | null {
+  return byId.get(id) ?? null;
+}
+
+/** The regions one game is played on: all provinces, all municipalities, or one province's. */
+export function regionsFor(level: Level, scope: string | null): Region[] {
+  if (level !== "municipalities") {
+    return provinces;
+  }
+
+  if (!scope) {
+    return municipalities;
+  }
+
+  return municipalitiesOf.get(scope) ?? [];
+}
+
+export function regionName(region: Region, lang: "bg" | "en") {
+  return lang === "bg" ? region.nameBg : region.nameEn;
+}
