@@ -1,0 +1,145 @@
+import { type Plate, plateFor } from "~/data/plates";
+import { regionById, regionsFor } from "~/data/regions";
+import { cityView } from "./city-view";
+import { currentTarget } from "./engine";
+import type { GameState, Point } from "./state";
+import { routeView } from "./route-view";
+import { NO_POINTS, contextBox, flashOf, quizState, scopeBox } from "./view-parts";
+
+export type RegionState =
+  | "idle"
+  | "muted"
+  | "selected"
+  | "target"
+  | "found"
+  | "missed"
+  // Route mode:
+  | "hidden"
+  | "start"
+  | "end"
+  | "onPath"
+  | "near"
+  | "off"
+  | "solution";
+
+export type Box = [number, number, number, number];
+
+/** A dot on the map: a city, or the player's pin. */
+export interface MapPoint {
+  id: string;
+  point: Point;
+  kind: "city" | "found" | "missed" | "answer" | "pin";
+  /** The city whose name is written beside the dot, if any. */
+  labelOf: string | null;
+}
+
+export interface MapView {
+  /** Which layer takes clicks and hovers. */
+  interactive: "provinces" | "municipalities";
+  states: Record<string, RegionState>;
+  /** Regions whose name is written on the map. */
+  labels: string[];
+  /** Written even where the name does not fit (the answer after a miss, a route's ends). */
+  forcedLabels: string[];
+  /** Write plate codes instead of names. */
+  labelKind: "name" | "plate";
+  /** Hide every inner border (route mode, while playing). */
+  blank: boolean;
+  /** What the camera should frame; null shows the whole country. */
+  focus: Box | null;
+  /** A region that just got feedback, and which flash to play on it. */
+  flash: { regionId: string; kind: "right" | "wrong" | "reveal"; nonce: number } | null;
+  points: MapPoint[];
+  /** From the player's pin to the city, once a pinned round is answered. */
+  line: [Point, Point] | null;
+  /** The answered city's rough extent, in map units. */
+  area: { point: Point; radius: number } | null;
+  /** Clicks drop a pin instead of choosing a region. */
+  pinning: boolean;
+  /** Plates rounds: the plate each answered province was asked with, drawn in its place. */
+  plates: Record<string, Plate>;
+}
+
+function setupView(state: GameState): MapView {
+  const { settings } = state;
+  const states: Record<string, RegionState> = {};
+  if (settings.scope && settings.level === "municipalities") {
+    states[settings.scope] = "selected";
+  }
+
+  return {
+    interactive: "provinces",
+    states,
+    labels: [],
+    forcedLabels: [],
+    labelKind: settings.level === "plates" ? "plate" : "name",
+    blank: false,
+    focus: settings.level === "municipalities" ? scopeBox(settings.scope) : null,
+    flash: null,
+    points: [],
+    line: null,
+    area: null,
+    pinning: false,
+    plates: {},
+  };
+}
+
+export function mapView(state: GameState): MapView {
+  const { settings } = state;
+  if (settings.level === "cities") {
+    return cityView(state);
+  }
+
+  if (state.phase === "setup") {
+    return setupView(state);
+  }
+
+  const inPlay = new Set(state.regionIds);
+  const all = regionsFor(settings.level, null);
+  if (settings.mode === "route") {
+    return routeView(state, all, inPlay);
+  }
+
+  const states: Record<string, RegionState> = {};
+  for (const region of all) {
+    states[region.id] = quizState(state, region.id, inPlay);
+  }
+
+  const target = currentTarget(state);
+  let focus = settings.level === "municipalities" ? scopeBox(settings.scope) : null;
+  const targetRegion = target ? regionById(target) : null;
+  if (targetRegion && settings.mode === "name" && settings.level === "municipalities") {
+    focus = contextBox([targetRegion.box]);
+  }
+
+  return {
+    interactive: settings.level === "municipalities" ? "municipalities" : "provinces",
+    states,
+    labels: Object.keys(state.results),
+    forcedLabels: state.revealing && target ? [target] : [],
+    labelKind: settings.level === "plates" ? "plate" : "name",
+    blank: false,
+    focus,
+    flash: flashOf(state),
+    ...NO_POINTS,
+    plates: answeredPlates(state),
+  };
+}
+
+/** The plate each answered round showed; the same seed rebuilds exactly the same plate. */
+function answeredPlates(state: GameState): Record<string, Plate> {
+  const { level, mode } = state.settings;
+  if (level !== "plates" || (mode !== "find" && mode !== "name")) {
+    return {};
+  }
+
+  const plates: Record<string, Plate> = {};
+  // Each plate was dealt from the seed plus its place in the queue.
+  for (const [index, id] of state.queue.entries()) {
+    if (state.results[id]) {
+      plates[id] = plateFor(id, state.seed + index);
+    }
+  }
+
+  return plates;
+}
