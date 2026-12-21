@@ -1,0 +1,81 @@
+import { motion } from "motion/react";
+import { Check, RotateCcw, X } from "lucide-react";
+import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
+import { scoreboard } from "~/game/scoreboard";
+import { formatTime } from "~/lib/i18n";
+import { useLang } from "~/lib/lang-context";
+import { Brand, HEADER_ROW, LangSwitch } from "./brand";
+
+/** The header: the name, the score and clock while playing, and the language switch. */
+export function TopBar() {
+  const state = useGame();
+  const dispatch = useGameDispatch();
+  const { t } = useLang();
+  const playing = state.phase === "playing";
+  const route = state.route;
+  const { answered, total, correct, progress, clockMs, lowTime } = scoreboard(state);
+  const iconButton =
+    "grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white";
+
+  const restart = useStartGame();
+
+  return (
+    <header className="absolute inset-x-0 top-0 z-10">
+      {playing && (
+        <div className="h-0.5 bg-white/5">
+          <motion.div
+            className="h-full bg-emerald-400"
+            animate={{ width: `${progress * 100}%` }}
+            transition={{ type: "spring", stiffness: 120, damping: 20 }}
+          />
+        </div>
+      )}
+
+      <div className={HEADER_ROW}>
+        {/* On a phone, the score needs the room while playing: the pin alone stands in. */}
+        <Brand compact={playing} />
+
+        {playing && (
+          <div className="glass flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-sm">
+            {!route && (
+              <span className="flex items-center gap-1 text-emerald-300 tabular-nums">
+                <Check className="size-3.5" />
+                {correct}
+              </span>
+            )}
+            <span className="text-slate-500 tabular-nums">
+              {route ? "" : " · "}
+              {answered}/{total} ·
+            </span>
+            <span
+              className="w-12 text-center text-slate-200 tabular-nums data-low:animate-pulse data-low:text-rose-300"
+              data-low={lowTime ? "" : null}
+            >
+              {formatTime(clockMs)}
+            </span>
+            <button
+              type="button"
+              onClick={restart}
+              aria-label={t.restart}
+              title={t.restart}
+              className={iconButton}
+            >
+              <RotateCcw className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => dispatch({ type: "quit" })}
+              aria-label={t.quit}
+              title={t.quit}
+              className={iconButton}
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+        )}
+
+        <LangSwitch />
+      </div>
+    </header>
+  );
+}
