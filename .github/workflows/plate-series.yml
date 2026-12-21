@@ -1,0 +1,52 @@
+# Once a day, refreshes BG Finder's plate series from plate spotters' sheet and commits the file
+# only if the sheet changed. Every check runs first, so a bad sheet never lands; a deploy that
+# watches main picks up the commit.
+name: plate series
+
+on:
+  schedule:
+    # 04:17 UTC, off the hour when scheduled runs pile up.
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plate-series
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Fetch the sheet
+        run: pnpm plates
+
+      - name: Check
+        run: pnpm check
+
+      - name: Commit if the series changed
+        run: |
+          if git diff --quiet -- src/data/plate-series.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add src/data/plate-series.json
+          git commit -m "chore(data): refresh plate series"
+          git push
