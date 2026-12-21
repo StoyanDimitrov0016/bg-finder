@@ -1,0 +1,58 @@
+import { Suspense, lazy } from "react";
+import { BulgariaMap } from "~/features/map/bulgaria-map";
+import { useGame, useGameDispatch } from "~/game/game-context";
+import { metroView } from "~/game/metro-view";
+import { mapView } from "~/game/view";
+import { useLang } from "~/lib/lang-context";
+
+// Leaflet only loads once the metro level needs it.
+const MetroMap = lazy(async () => {
+  const module = await import("~/features/metro/metro-map");
+  return { default: module.MetroMap };
+});
+
+interface MapPaneProps {
+  /** Naming a city from its image needs no map. */
+  hidden: boolean;
+}
+
+/** The level's map, wired to the game: the country, or Sofia's metro. */
+export function MapPane({ hidden }: MapPaneProps) {
+  const state = useGame();
+  const dispatch = useGameDispatch();
+  const { lang, t } = useLang();
+  const { level } = state.settings;
+
+  return (
+    <div
+      className="relative min-h-0 min-w-0 flex-1 data-hidden:hidden"
+      data-hidden={hidden ? "" : null}
+    >
+      {level === "metro" ? (
+        <Suspense
+          fallback={<div className="size-full animate-pulse rounded-2xl bg-slate-800/60" />}
+        >
+          <MetroMap
+            view={metroView(state)}
+            lang={lang}
+            style={state.settings.metroStyle}
+            onStyleChange={(metroStyle) =>
+              dispatch({ type: "settingsChanged", change: { metroStyle } })
+            }
+            onPick={(regionId) => dispatch({ type: "regionClicked", regionId, now: Date.now() })}
+          />
+        </Suspense>
+      ) : (
+        <BulgariaMap
+          view={mapView(state)}
+          showMunicipalities={level === "municipalities"}
+          lang={lang}
+          revealHover={state.phase !== "playing"}
+          seaLabel={t.blackSea}
+          onSelect={(regionId) => dispatch({ type: "mapSelected", regionId, now: Date.now() })}
+          onPin={(point) => dispatch({ type: "pinPlaced", point })}
+        />
+      )}
+    </div>
+  );
+}
