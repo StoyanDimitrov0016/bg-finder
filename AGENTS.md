@@ -31,7 +31,15 @@ Ideas for later live in `docs/future-plans.md`.
 ## Stack
 
 Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router,
-Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. No server yet. Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
+Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. No server code yet. Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
+
+## Deploy
+
+Cloudflare Workers, static assets only, on the free plan (asset requests are free and
+unlimited). When interacting with Cloudflare, use the `cf` CLI, not Wrangler; Cloudflare's
+official skills are at github.com/cloudflare/skills. `cloudflare.config.ts` is the config (no
+Wrangler file); `cf init` can't set up TanStack Router projects, so it was written by hand.
+`pnpm deploy` runs the checks, then `cf deploy`.
 
 ## The map
 

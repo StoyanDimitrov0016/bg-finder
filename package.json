@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --port 3100",
     "build": "vite build",
-    "preview": "vite preview --port 3100",
+    "preview": "vite build && vite preview --port 3100",
+    "deploy": "pnpm check && cf deploy",
     "map": "node scripts/build-map.ts && oxfmt src/data",
     "metro": "node scripts/build-metro.ts && oxfmt src/data",
     "plates": "node scripts/fetch-plate-series.ts",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.9",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/intent": "^0.5.7",
@@ -51,6 +53,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "cf": "^1.2.0",
     "d3-geo": "^3.1.2",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-react-hooks": "^7.1.1",

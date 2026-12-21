@@ -1,3 +1,4 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
@@ -21,5 +22,11 @@ export default defineConfig({
       },
     },
   },
-  plugins: [tailwindcss(), viteReact(), babel({ presets: [reactCompilerPreset()] })],
+  plugins: [
+    tailwindcss(),
+    viteReact(),
+    babel({ presets: [reactCompilerPreset()] }),
+    // Reads cloudflare.config.ts; runs dev and preview in the Workers runtime.
+    cloudflare(),
+  ],
 });
