@@ -1,0 +1,31 @@
+import type { Mode, Settings } from "~/game/state";
+import type { Strings } from "~/lib/i18n";
+
+type Level = Settings["level"];
+
+const REGION_HINTS = {
+  find: "modeFindHint",
+  name: "modeNameHint",
+  all: "modeAllHint",
+  route: "modeRouteHint",
+} as const;
+
+/** Each mode's one-line hint, as it reads on each level. */
+const MODE_HINTS: Record<Level, Partial<Record<Mode, keyof Strings>>> = {
+  provinces: REGION_HINTS,
+  municipalities: REGION_HINTS,
+  plates: { find: "plateFindHint", name: "plateNameHint", all: "plateAllHint" },
+  cities: { find: "cityFindHint", name: "cityNameHint", both: "cityBothHint", all: "cityAllHint" },
+  metro: {
+    find: "stationFindHint",
+    name: "stationNameHint",
+    all: "stationAllHint",
+    route: "stationRouteHint",
+  },
+};
+
+/** The hint for a mode on a level, as the menu writes it under the cards. */
+export function modeHint(level: Level, mode: Mode, t: Strings) {
+  const key = MODE_HINTS[level][mode];
+  return key ? t[key] : "";
+}
