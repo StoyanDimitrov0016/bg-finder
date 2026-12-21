@@ -1,0 +1,115 @@
+import { CircleMarker, LayerGroup, Polygon, Polyline, Tooltip } from "react-leaflet";
+import { useState } from "react";
+import L from "leaflet";
+import { stationName, stations } from "~/data/metro";
+import type { MetroView } from "~/game/metro-view";
+import type { Lang } from "~/lib/i18n";
+import { PALETTE } from "~/ui/palette";
+import { OUTLINE, OUTSIDE, ROADS, TRACK, latLng } from "./metro-geometry";
+import { lookOf } from "./station-looks";
+
+/**
+ * The drawn style's ground: the roads on one canvas (long lines draw faster there), and the
+ * land outside the city darkened.
+ */
+export function DrawnBackground() {
+  const [renderer] = useState(() => L.canvas({ padding: 0.5 }));
+  return (
+    <>
+      {ROADS.map((look) => (
+        <Polyline
+          key={look.kind}
+          positions={look.ways}
+          pathOptions={{ color: look.color, weight: look.weight, lineCap: "round" }}
+          renderer={renderer}
+          interactive={false}
+        />
+      ))}
+      <Polygon
+        positions={OUTSIDE}
+        pathOptions={{ stroke: false, fillColor: PALETTE.inkDeep, fillOpacity: 0.85 }}
+        renderer={renderer}
+        interactive={false}
+      />
+    </>
+  );
+}
+
+/** The city's border, in both styles, like Bulgaria's on the country map. */
+export function SofiaOutline() {
+  return (
+    <Polyline
+      positions={OUTLINE}
+      pathOptions={{ color: PALETTE.slate400, weight: 1.5, opacity: 0.7, lineJoin: "round" }}
+      interactive={false}
+    />
+  );
+}
+
+/** The four lines' track, from OpenStreetMap (whose license asks for the credit). */
+export function TrackLines() {
+  return (
+    <LayerGroup attribution="© OpenStreetMap contributors">
+      {TRACK.map((stroke) => (
+        <Polyline
+          key={stroke.key}
+          positions={stroke.ways}
+          pathOptions={{
+            color: stroke.color,
+            weight: stroke.weight,
+            opacity: 0.95,
+            lineCap: "round",
+          }}
+          interactive={false}
+        />
+      ))}
+    </LayerGroup>
+  );
+}
+
+interface StationDotsProps {
+  view: MetroView;
+  lang: Lang;
+}
+
+/** Every station as a dot in its state's look, named where the round shows names. */
+export function StationDots({ view, lang }: StationDotsProps) {
+  const flash = view.flash;
+  const labels = new Set(view.labels);
+
+  return stations.map((station) => {
+    const stationState = view.states[station.id] ?? "idle";
+    const hidden = stationState === "hidden";
+    const look = lookOf(stationState);
+    const flashing = flash?.regionId === station.id ? flash : null;
+    let flashClass = "";
+    if (flashing) {
+      flashClass = flashing.kind === "wrong" ? "map-metro-flash-wrong" : "map-metro-flash-right";
+    }
+    const className = [look.className, flashClass].filter(Boolean).join(" ");
+    return (
+      // Leaflet sets a path's class only when it is made: a new class means a new dot,
+      // which also plays a flash's animation from the start.
+      <CircleMarker
+        key={`${station.id} ${className} ${flashing?.nonce ?? ""}`}
+        center={latLng(station)}
+        radius={look.radius}
+        className={className}
+        pathOptions={{
+          fillColor: look.fill,
+          color: stationState === "solution" ? PALETTE.slate200 : PALETTE.ink,
+          weight: 2,
+          opacity: hidden ? 0 : 1,
+          fillOpacity: hidden ? 0 : 1,
+        }}
+        interactive={false}
+      >
+        {labels.has(station.id) && (
+          <Tooltip permanent direction="right" offset={[8, 0]} className="map-metro-label">
+            {stationName(station, lang)}
+          </Tooltip>
+        )}
+      </CircleMarker>
+    );
+  });
+}
