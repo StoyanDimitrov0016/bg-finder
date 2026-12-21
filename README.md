@@ -1,0 +1,54 @@
+# BG Finder
+
+**Play it: [bg-finder.stoyandim.workers.dev](https://bg-finder.stoyandim.workers.dev)**
+
+A geography game about Bulgaria: its provinces and municipalities, its car plates, its towns
+seen from above, and the Sofia metro. It runs in the browser, in Bulgarian or English, with
+nothing to install and no account.
+
+![The menu over the map of Bulgaria](docs/screenshots/menu.jpg)
+
+## What you can play
+
+There are five levels: provinces, municipalities, plates, cities and the metro. Each has a few
+ways to play.
+
+- **Provinces and municipalities.** The 28 provinces and 265 municipalities on a map of
+  Bulgaria. Find a named one on the map, name a highlighted one, or name them all from memory,
+  with or without a time limit. Municipalities can cover the whole country or one province.
+- **Plates.** Every province has its own letters on car plates, like CB for Sofia or PB for
+  Plovdiv. See a plate and find where the car is from, or the other way round. The plates use
+  the real, current series.
+- **Cities.** A town seen on a satellite image. Pin it on the map, where you score by how
+  close you got, name it, or do both. Choose how big the towns are, from 100,000 people down to
+  10,000.
+- **Metro.** Sofia's 50 metro stations on their own map, drawn or on satellite imagery. Find a
+  station, name one, or name them all.
+
+The regions and the metro also have **routes**: you get a start and a finish, and you name what
+lies in between, the regions or the stations, in as few guesses as you can.
+
+![A city round: the town from above, and the map to pin it on](docs/screenshots/cities-satellite.jpg)
+
+![A metro route: from one station to another, naming the stops on the way](docs/screenshots/metro-route.jpg)
+
+![A plate round: where is this car from?](docs/screenshots/plates.jpg)
+
+## Also
+
+- **Your best results** are kept in your browser, one for each way of playing.
+- **Every game has its own link.** The address holds the level, the mode and the options, so
+  you can bookmark a game or send it to someone.
+- **Answers are forgiving.** Type in Cyrillic or Latin letters, and small typos still count.
+- **It works on a phone**, though a big screen is nicer for the map.
+
+<img src="docs/screenshots/phone.jpg" alt="A city round on a phone" width="300">
+
+## Where the data comes from
+
+- Borders: [geoBoundaries](https://www.geoboundaries.org) (public domain), with fixes from
+  [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
+- Names, towns and populations, metro stations: [Wikidata](https://www.wikidata.org) (CC0).
+- Town centres, metro tracks and Sofia's roads: OpenStreetMap contributors (ODbL).
+- Satellite images: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
+- Plate series: a public spreadsheet kept by plate spotters.

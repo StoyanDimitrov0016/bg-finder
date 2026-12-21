@@ -64,8 +64,7 @@ weighted by age (1, 2, 3... so newer is likelier); hover plates show each code's
 export drops the cell colours that mark a series free, used up or running, so the script reads
 the sheet's HTML view, takes the colours from the sheet's own legend, and names each series by
 its row and column (cell text has typos). The "Order" label cell spans its rows, so the rows below it start straight with series. A run that finds fewer than 28
-codes or an empty one writes nothing. `.github/workflows/bg-finder-plate-series.yml` (at the
-repository root) runs it daily and commits only when the file changed, after `pnpm check`.
+codes or an empty one writes nothing. `.github/workflows/plate-series.yml` runs it daily and commits only when the file changed, after `pnpm check`.
 
 ## The metro
 
