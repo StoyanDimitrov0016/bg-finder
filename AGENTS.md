@@ -31,10 +31,7 @@ Ideas for later live in `docs/future-plans.md`.
 ## Stack
 
 Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router,
-Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. No server yet. Lint, format and code style follow `../react-internals`
-(`docs/code-style.md` there). Run `pnpm check` after changes. The lint plugins are aliased
-(`quiz-tailwind`, `quiz-react-compiler`) because an editor opened on the whole playground loads
-every project's config in one process, and two projects can't register the same plugin name.
+Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. No server yet. Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
 
 ## The map
 
