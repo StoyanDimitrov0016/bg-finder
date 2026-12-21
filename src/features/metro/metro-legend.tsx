@@ -9,7 +9,7 @@ export function MetroLegend({ label }: MetroLegendProps) {
   return (
     <ul
       aria-label={label}
-      className="glass pointer-events-none absolute bottom-3 left-3 z-1000 flex items-center gap-2.5 rounded-full py-1 pr-3 pl-1 text-xs font-semibold text-slate-100"
+      className="glass pointer-events-none absolute top-3 right-3 z-1000 flex items-center gap-2.5 rounded-full py-1 pr-3 pl-1 text-xs font-semibold text-slate-100"
     >
       <span
         aria-hidden="true"
