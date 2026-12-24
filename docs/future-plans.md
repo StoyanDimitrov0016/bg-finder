@@ -16,7 +16,7 @@ moved onto the account. Accounts also put players on leaderboards.
 2. **Done:** the app on Cloudflare, with a small Worker, Durable Objects and TanStack Start for
    server functions.
 3. **Done:** rooms for guests (see "Rooms" in `AGENTS.md`).
-4. Progression for guests, kept in the browser (below).
+4. **Done:** progression for guests, kept in the browser, and the daily challenge (see `AGENTS.md`).
 5. Accounts with Google sign-in, which take over the guest's progress.
 6. Leaderboards.
 
@@ -30,15 +30,11 @@ Each step works on its own, so the app can ship after any of them.
   compute per answer.
 - **Rounds in step**, where everyone sees each question at the same moment and speed scores.
 
-## Progression
+## Progression, next
 
-- **XP** for every game, from the points or right answers it scored, with a bonus for a first
-  try and a small one for playing at all.
-- **Levels** from total XP, on a curve that slows down: early levels come quickly.
-- **Streaks** for playing on consecutive days.
-- **Badges** for milestones: every province found, a perfect plates round, a city within 1 km.
-- A guest's progress lives in the browser (`src/lib/storage.ts` is the one place that reads and
-  writes it). Signing in sends it to the account once, and the account keeps it from then on.
+- Signing in sends the browser's progress (`src/progress/`) to the account once, and the account
+  keeps it from then on.
+- A daily leaderboard: everyone already plays the same questions.
 
 ## Leaderboards
 

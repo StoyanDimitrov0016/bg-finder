@@ -35,6 +35,17 @@ lies in between, the regions or the stations, in as few guesses as you can.
 
 ![A plate round: where is this car from?](docs/screenshots/plates.jpg)
 
+**Short or whole.** Rounds of 10 or 20 questions, or everything at once. Leave in the middle and
+the game goes on where you left it.
+
+## Every day
+
+A **daily challenge** of ten questions, the same for everyone, with a streak to keep and a result
+to send to friends.
+
+Every answer counts towards your **level**, twelve **badges**, and a map that fills in with what you
+know. One button practises the places you miss.
+
 ## With friends
 
 Open a room, send its link or read out its five-letter code, and race up to seven friends. No
@@ -48,7 +59,8 @@ closes the round. A room with nobody else in it closes after three minutes.
 - **Every game has its own link.** The address holds the level, the mode and the options, so
   you can bookmark a game or send it to someone.
 - **Answers are forgiving.** Type in Cyrillic or Latin letters, and small typos still count.
-- **It works on a phone**, though a big screen is nicer for the map.
+- **It works on a phone**, though a big screen is nicer for the map. Install it from the browser's
+  menu to have it as an app.
 
 <img src="docs/screenshots/phone.jpg" alt="A city round on a phone" width="300">
 

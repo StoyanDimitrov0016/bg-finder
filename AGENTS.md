@@ -32,7 +32,7 @@ Ideas for later live in `docs/future-plans.md`.
 ## Stack
 
 Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router and TanStack Start (SPA mode),
-Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. The server is one small Worker for rooms (`src/server/`). Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
+Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. The server is one small Worker for rooms (`src/server/`). Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests), and `pnpm e2e` after changing a flow (`e2e/`, Playwright on the production build; it uses the Edge already installed, or `E2E_CHANNEL=chrome`). GitHub runs both on every push. The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
 
 ## Deploy
 
@@ -139,6 +139,25 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
 - Dev and preview run the real Worker and Durable Objects locally; open a second browser profile
   for a second player (two tabs of one profile are the same guest).
 
+## Practice, the daily challenge and progress
+
+- `GameState.kind` says what a game is: "free", "practice" (picked places, `practiceAction` and
+  `weakSpotsAction` in `new-game.ts`) or "daily". Only free games keep a best result. A practice's
+  settings are not the menu's: `menuSettings(state)` is what the address, the saved settings and
+  the menu go by.
+- `regionIds` is every place in play, `queue` the ones asked: a short round (`roundSize`) keeps the
+  whole map clickable. Totals and misses count the queue.
+- `solo-run.ts` keeps an unfinished solo game, `daily-run.ts` the day's. Neither saves the deal:
+  settings and seed deal it again, and `runFits` drops a run when the data changed what they deal.
+- The daily challenge (`src/game/daily.ts`, route `/daily`) needs no server: the date in Sofia
+  picks the game and the seed. Changing `LINEUP`, `dailySeed`, `shuffle` or the order of the data
+  changes the questions, so players on the old and the new version differ that day.
+- `src/progress/`: `progress.ts` and `badges.ts` are pure rules; `progress-store.ts` keeps the value
+  in the browser and shares it (`useProgress`). `game-context.tsx` calls `recordProgress` after
+  every action, solo, daily or in a room. `knowledge-view.ts` draws it on the maps.
+- `public/`: the icons, `manifest.webmanifest` (the game installs as an app; there is no service
+  worker, so it needs a connection) and `og.jpg`, the picture chats show for a link.
+
 ## Code map
 
 - `src/game/state.ts`: the domain model (settings, state, the rules' numbers);
@@ -169,7 +188,9 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   `prompts.ts` (string keys for placeholders and captions), `layout.ts` (which panes show).
 - Language: `src/lib/lang-context.tsx` (`useLang` gives `lang`, `t` and `setLang`).
 - Tests (`pnpm test`, Vitest): only where state is orchestrated, the reducer's transitions,
-  dealing and resuming, the rooms' rules, links, metro routes and answer matching. Components aren't tested.
+  dealing and resuming, the rooms' rules, the daily streak, progress, links, metro routes and answer
+  matching. Components aren't tested; `e2e/` plays the main journeys in a browser. Its tests move
+  the game's time through `controlTime`, not Playwright's clock, which holds back animations.
 - `src/data/places.ts`: one name lookup across regions, cities and stations, for the dock.
 - Routing is TanStack Router with file-based routes in `src/routes/`; TanStack Start generates
   `src/route-tree.gen.ts` from them in dev and build (never edit it). The game is the `/` route; its settings live in typed search params
@@ -181,8 +202,7 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   only seed a visit without params, and are checked field by field when read.
 - `src/lib/storage.ts` is the one place that reads and writes localStorage (keys keep the old
   `bgq:` prefix, so saved records survive the rename). Every read takes a schema; every entry
-  carries `createdAt` and `updatedAt`, and `storedEntries()` lists them for a cleanup. Guest
-  progress will live there too.
+  carries `createdAt` and `updatedAt`, and `storedEntries()` lists them for a cleanup.
 - Plans for progression, accounts and leaderboards: `docs/future-plans.md`.
 - `src/lib/names.ts`: answer matching (Cyrillic, Latin, chat Latin, small typos through
   `fastest-levenshtein`, aliases). A number
