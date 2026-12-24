@@ -2,6 +2,7 @@ import "leaflet/dist/leaflet.css";
 import { Map as MapIcon, Satellite } from "lucide-react";
 import { useState } from "react";
 import { AttributionControl, MapContainer, ZoomControl } from "react-leaflet";
+import { stations } from "~/data/metro";
 import { Imagery } from "~/features/satellite/map-parts";
 import type { MetroStyle } from "~/game/state";
 import type { MetroView } from "~/game/metro-view";
@@ -53,13 +54,20 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
         <ZoomControl position="bottomright" />
         {style === "satellite" ? <Imagery className="map-metro-tiles" /> : <DrawnBackground />}
         <SofiaOutline />
-        <TrackLines />
+        <TrackLines lines={view.lines} />
         <StationDots view={view} lang={lang} />
-        {view.picking && <SnapPicker snapped={snapped} onSnap={setSnapped} onPick={onPick} />}
+        {view.picking && (
+          <SnapPicker
+            stations={stations.filter((station) => view.states[station.id] !== "muted")}
+            snapped={snapped}
+            onSnap={setSnapped}
+            onPick={onPick}
+          />
+        )}
         <MetroCamera focus={view.focus} frameKey={view.frameKey} />
       </MapContainer>
 
-      <MetroLegend label={t.metroLines} />
+      <MetroLegend label={t.metroLines} playing={view.lines} />
       <MapChip
         icon={other === "satellite" ? <Satellite /> : <MapIcon />}
         onClick={() => onStyleChange(other)}

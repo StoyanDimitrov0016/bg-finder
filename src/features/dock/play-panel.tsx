@@ -83,6 +83,7 @@ export function PlayPanel() {
             type="button"
             className={`${secondary} w-auto`}
             onClick={() => dispatch({ type: "gaveUp", now: Date.now() })}
+            disabled={state.clockPending}
           >
             <Flag className="size-4" />
             {t.giveUp}

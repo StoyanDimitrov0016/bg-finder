@@ -12,7 +12,8 @@ const IDLE: Look = { fill: PALETTE.slate200, radius: 4.5 };
 
 const LOOKS: Partial<Record<RegionState, Look>> = {
   idle: IDLE,
-  muted: IDLE,
+  // On a line that is not in play.
+  muted: { fill: PALETTE.slate700, radius: 3 },
   target: { fill: PALETTE.amber400, radius: 7.5, className: "map-metro-target" },
   found: { fill: PALETTE.emerald400, radius: 6 },
   missed: { fill: PALETTE.rose400, radius: 6 },

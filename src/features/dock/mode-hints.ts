@@ -24,6 +24,15 @@ const MODE_HINTS: Record<Level, Partial<Record<Mode, keyof Strings>>> = {
   },
 };
 
+/** Each mode's name, as a key of the interface strings. */
+export const MODE_TITLES = {
+  find: "modeFind",
+  name: "modeName",
+  all: "modeAll",
+  route: "modeRoute",
+  both: "modeBoth",
+} as const satisfies Record<Mode, keyof Strings>;
+
 /** The hint for a mode on a level, as the menu writes it under the cards. */
 export function modeHint(level: Level, mode: Mode, t: Strings) {
   const key = MODE_HINTS[level][mode];

@@ -1,19 +1,23 @@
 import { z } from "zod";
 import { summarize } from "./engine";
-import type { GameState, Settings } from "./state";
+import type { BestRecord, BestResult, GameState, Settings } from "./state";
 import { readStored, writeStored } from "~/lib/storage";
 
-const BestRecordSchema = z.object({
-  /** Right answers, or points in pinned city games. */
+const BestRecordSchema: z.ZodType<BestRecord> = z.object({
   correct: z.number().int().nonnegative(),
   ms: z.number().nonnegative(),
 });
 
-export type BestRecord = z.infer<typeof BestRecordSchema>;
-
-/** One best result per way of playing: level, province, mode and time limit. */
+/** One best result per way of playing: level, provinces or lines, mode and time limit. */
 export function recordKey(settings: Settings) {
-  let scope = settings.level === "municipalities" ? (settings.scope ?? "all") : "all";
+  // One province alone gives the key it had when a game took only one, so old bests still count.
+  let scope = "all";
+  if (settings.level === "municipalities" && settings.provinces.length > 0) {
+    scope = settings.provinces.join(".");
+  }
+  if (settings.level === "metro" && settings.lines.length > 0) {
+    scope = settings.lines.join(".");
+  }
   if (settings.level === "cities") {
     scope = `${settings.minPopulation}:${settings.freeView ? "free" : "locked"}`;
   }
@@ -32,14 +36,6 @@ export function saveBest(key: string, record: BestRecord) {
 /** Pinned city games are scored in points; the rest count right answers. */
 export function isScored(settings: Settings) {
   return settings.level === "cities" && (settings.mode === "find" || settings.mode === "both");
-}
-
-export interface BestResult {
-  /** This game's own result. */
-  record: BestRecord;
-  /** The best before this game. */
-  previous: BestRecord | null;
-  improved: boolean;
 }
 
 /** How a finished quiz compares with `previous`, the best played the same way before it. */

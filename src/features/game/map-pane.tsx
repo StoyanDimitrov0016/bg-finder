@@ -14,10 +14,12 @@ const MetroMap = lazy(async () => {
 interface MapPaneProps {
   /** Naming a city from its image needs no map. */
   hidden: boolean;
+  /** A room's guests see the host's choice of provinces but can't change it. */
+  locked: boolean;
 }
 
 /** The level's map, wired to the game: the country, or Sofia's metro. */
-export function MapPane({ hidden }: MapPaneProps) {
+export function MapPane({ hidden, locked }: MapPaneProps) {
   const state = useGame();
   const dispatch = useGameDispatch();
   const { lang, t } = useLang();
@@ -49,7 +51,11 @@ export function MapPane({ hidden }: MapPaneProps) {
           lang={lang}
           revealHover={state.phase !== "playing"}
           seaLabel={t.blackSea}
-          onSelect={(regionId) => dispatch({ type: "mapSelected", regionId, now: Date.now() })}
+          onSelect={(regionId) => {
+            if (!locked || state.phase !== "setup") {
+              dispatch({ type: "mapSelected", regionId, now: Date.now() });
+            }
+          }}
           onPin={(point) => dispatch({ type: "pinPlaced", point })}
         />
       )}

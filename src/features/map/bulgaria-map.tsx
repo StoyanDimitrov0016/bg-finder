@@ -34,6 +34,15 @@ function seaLabelY() {
   return (burgas.box[1] + burgas.box[3]) / 2 - 40;
 }
 
+/**
+ * Municipalities take their province's colour, so a found one always shows which side of a
+ * province border it lies on; their own slot only shades it (neighbours never share one).
+ */
+function hueOf(region: Region) {
+  const province = region.province ? regionById(region.province) : null;
+  return province ? province.color : region.color;
+}
+
 interface BulgariaMapProps {
   view: MapView;
   /** Draw municipality borders even when provinces take the clicks. */
@@ -163,7 +172,8 @@ export function BulgariaMap({
                 d={region.path}
                 data-id={region.id}
                 data-state={view.states[region.id] ?? "idle"}
-                data-color={region.color}
+                data-color={hueOf(region)}
+                data-shade={region.province ? region.color : null}
                 data-flash={flashOf(region)}
                 onPointerEnter={() => setHovered(region.id)}
                 onClick={() => onSelect(region.id)}
@@ -179,11 +189,19 @@ export function BulgariaMap({
             </g>
           )}
           {!view.blank && view.interactive === "municipalities" && (
-            <g className="map-province-lines">
-              {provinces.map((region) => (
-                <path key={region.id} d={region.path} />
-              ))}
-            </g>
+            <>
+              {/* A dark band under a light line: it stands out over any colour beside it. */}
+              <g className="map-province-casing">
+                {provinces.map((region) => (
+                  <path key={region.id} d={region.path} />
+                ))}
+              </g>
+              <g className="map-province-lines">
+                {provinces.map((region) => (
+                  <path key={region.id} d={region.path} />
+                ))}
+              </g>
+            </>
           )}
           <path className="map-outline" d={OUTLINE_PATH} />
 

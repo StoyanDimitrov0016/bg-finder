@@ -1,5 +1,6 @@
 import { stationById } from "~/data/metro";
 import { regionById } from "~/data/regions";
+import { shuffle } from "~/lib/random";
 import type { Route } from "./state";
 
 /** Regions border each other; metro stations link along the track and through passages. */
@@ -65,7 +66,7 @@ interface PickRouteOptions {
 /** A start and end that are `hops` apart, or as far apart as the pool allows. */
 export function pickRoute({ pool, hops, random }: PickRouteOptions): RoutePick | null {
   const poolSet = new Set(pool);
-  const starts = [...pool].toSorted(() => random() - 0.5);
+  const starts = shuffle(pool, random);
   let farthest: RoutePick | null = null;
   let farthestHops = 0;
 

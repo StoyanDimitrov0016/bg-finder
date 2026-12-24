@@ -23,7 +23,7 @@ export function ResultPanel() {
         <button
           type="button"
           onClick={() => dispatch({ type: "quit" })}
-          className="flex items-center justify-center gap-2 rounded-xl border border-white/10 py-3 font-medium text-slate-200 transition hover:bg-white/8"
+          className="btn-quiet flex items-center justify-center gap-2 py-3"
         >
           <SlidersHorizontal className="size-4" />
           {t.menu}
@@ -42,7 +42,7 @@ export function ResultPanel() {
 }
 
 /** Score, accuracy and time of a quiz round, against the best one played the same way. */
-function QuizResult() {
+export function QuizResult() {
   const state = useGame();
   const { t } = useLang();
   const { summary, scored, percent, title } = quizOutcome(state);

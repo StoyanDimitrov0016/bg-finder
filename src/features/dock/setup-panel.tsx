@@ -2,23 +2,47 @@ import { Play } from "lucide-react";
 import { stations } from "~/data/metro";
 import { municipalities, provinces } from "~/data/regions";
 import { useChangeSettings, useGame, useStartGame } from "~/game/game-context";
-import { canRoute, cityRoundSize, levelChange } from "~/game/setup";
+import { canStart, levelChange } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { ModeCards } from "./mode-cards";
 import { SetupOptions } from "./setup-options";
 
-/**
- * The menu. Every level and mode keeps the same four rows at the same height (level, modes, one
- * line of options, start), so switching between them never moves anything.
- */
+/** The menu: what to play, then start it. */
 export function SetupPanel() {
+  const { settings } = useGame();
+  const startGame = useStartGame();
+  const { t } = useLang();
+
+  return (
+    <div className="flex flex-col gap-3">
+      <GamePicker />
+      <div className="grid gap-2">
+        <button
+          type="button"
+          onClick={startGame}
+          disabled={!canStart(settings)}
+          className="btn-primary flex items-center justify-center gap-2 py-3 text-base"
+        >
+          <Play className="size-4 fill-current" />
+          {t.start}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * What to play: the level, the mode, and two lines of options. Every level and mode keeps the
+ * same rows at the same height, so switching between them never moves anything. The solo menu
+ * and a room's host share it.
+ */
+export function GamePicker() {
   return (
     <div className="flex flex-col gap-3">
       <LevelPicker />
       <ModeCards />
       <SetupOptions />
-      <StartButton />
     </div>
   );
 }
@@ -41,28 +65,5 @@ function LevelPicker() {
         { value: "metro", label: t.metro, detail: String(stations.length) },
       ]}
     />
-  );
-}
-
-function StartButton() {
-  const { settings } = useGame();
-  const startGame = useStartGame();
-  const { t } = useLang();
-
-  return (
-    <button
-      type="button"
-      onClick={startGame}
-      disabled={settings.mode === "route" && !canRoute(settings)}
-      className="btn-primary flex items-center justify-center gap-2 py-3 text-base"
-    >
-      <Play className="size-4 fill-current" />
-      {t.start}
-      {settings.level === "cities" && (
-        <span className="text-sm font-medium text-emerald-900/70 tabular-nums">
-          · {cityRoundSize(settings)}
-        </span>
-      )}
-    </button>
   );
 }

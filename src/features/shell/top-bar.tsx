@@ -1,23 +1,27 @@
 import { motion } from "motion/react";
 import { Check, RotateCcw, X } from "lucide-react";
-import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
+import { useGame } from "~/game/game-context";
 import { scoreboard } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import { Brand, HEADER_ROW, LangSwitch } from "./brand";
 
+interface TopBarProps {
+  /** Null in a room, where nobody restarts alone. */
+  onRestart: (() => void) | null;
+  onQuit: () => void;
+  quitLabel: string;
+}
+
 /** The header: the name, the score and clock while playing, and the language switch. */
-export function TopBar() {
+export function TopBar({ onRestart, onQuit, quitLabel }: TopBarProps) {
   const state = useGame();
-  const dispatch = useGameDispatch();
   const { t } = useLang();
   const playing = state.phase === "playing";
   const route = state.route;
   const { answered, total, correct, progress, clockMs, lowTime } = scoreboard(state);
   const iconButton =
     "grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white";
-
-  const restart = useStartGame();
 
   return (
     <header className="absolute inset-x-0 top-0 z-10">
@@ -53,20 +57,22 @@ export function TopBar() {
             >
               {formatTime(clockMs)}
             </span>
+            {onRestart && (
+              <button
+                type="button"
+                onClick={onRestart}
+                aria-label={t.restart}
+                title={t.restart}
+                className={iconButton}
+              >
+                <RotateCcw className="size-3.5" />
+              </button>
+            )}
             <button
               type="button"
-              onClick={restart}
-              aria-label={t.restart}
-              title={t.restart}
-              className={iconButton}
-            >
-              <RotateCcw className="size-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "quit" })}
-              aria-label={t.quit}
-              title={t.quit}
+              onClick={onQuit}
+              aria-label={quitLabel}
+              title={quitLabel}
               className={iconButton}
             >
               <X className="size-4" />

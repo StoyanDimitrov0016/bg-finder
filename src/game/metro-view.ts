@@ -1,4 +1,4 @@
-import { stations } from "~/data/metro";
+import { type MetroLine, lines, stations, stationsFor } from "~/data/metro";
 import { currentTarget } from "./engine";
 import type { GameState } from "./state";
 import { routeStates } from "./route-view";
@@ -8,6 +8,8 @@ import { flashOf, quizState } from "./view-parts";
 /** What the metro map shows: each station's state, which names are written, and what clicks do. */
 export interface MetroView {
   states: Record<string, RegionState>;
+  /** The lines in play; the others are drawn faint. */
+  lines: MetroLine[];
   /** Stations whose name is written beside them. */
   labels: string[];
   flash: MapView["flash"];
@@ -23,14 +25,18 @@ export function metroView(state: GameState): MetroView {
   const { phase, settings } = state;
   const ids = stations.map((station) => station.id);
   const inPlay = new Set(state.regionIds);
+  const chosen = settings.lines;
   const base = {
+    lines: chosen.length > 0 ? chosen : lines.map((line) => line.id),
     flash: flashOf(state),
     frameKey: `${phase === "setup"}:${state.seed}`,
     focus: settings.mode === "name" ? currentTarget(state) : null,
   };
 
   if (phase === "setup") {
-    return { ...base, states: {}, labels: [], picking: false };
+    const played = new Set(stationsFor(chosen).map((station) => station.id));
+    const muted = ids.filter((id) => !played.has(id)).map((id) => [id, "muted"] as const);
+    return { ...base, states: Object.fromEntries(muted), labels: [], picking: false };
   }
 
   if (settings.mode === "route" && state.route) {

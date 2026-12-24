@@ -63,8 +63,10 @@ export interface MapView {
 function setupView(state: GameState): MapView {
   const { settings } = state;
   const states: Record<string, RegionState> = {};
-  if (settings.scope && settings.level === "municipalities") {
-    states[settings.scope] = "selected";
+  if (settings.level === "municipalities") {
+    for (const id of settings.provinces) {
+      states[id] = "selected";
+    }
   }
 
   return {
@@ -74,7 +76,8 @@ function setupView(state: GameState): MapView {
     forcedLabels: [],
     labelKind: settings.level === "plates" ? "plate" : "name",
     blank: false,
-    focus: settings.level === "municipalities" ? scopeBox(settings.scope) : null,
+    // Always the whole country: any number of provinces can be picked on it.
+    focus: null,
     flash: null,
     points: [],
     line: null,
@@ -95,7 +98,7 @@ export function mapView(state: GameState): MapView {
   }
 
   const inPlay = new Set(state.regionIds);
-  const all = regionsFor(settings.level, null);
+  const all = regionsFor(settings.level, []);
   if (settings.mode === "route") {
     return routeView(state, all, inPlay);
   }
@@ -106,7 +109,7 @@ export function mapView(state: GameState): MapView {
   }
 
   const target = currentTarget(state);
-  let focus = settings.level === "municipalities" ? scopeBox(settings.scope) : null;
+  let focus = settings.level === "municipalities" ? scopeBox(settings.provinces) : null;
   const targetRegion = target ? regionById(target) : null;
   if (targetRegion && settings.mode === "name" && settings.level === "municipalities") {
     focus = contextBox([targetRegion.box]);

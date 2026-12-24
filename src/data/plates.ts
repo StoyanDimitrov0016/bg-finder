@@ -1,3 +1,4 @@
+import { seededRandom } from "~/lib/random";
 import { EmptyDataError } from "./data.errors";
 import plateSeries from "./plate-series.json";
 
@@ -102,18 +103,6 @@ export function plateLabel(provinceId: string) {
   return plateCodes(provinceId).join(" · ");
 }
 
-/** A small deterministic generator, so a question's plate stays the same on every render. */
-function random(seed: number) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 function pick<T>(items: T[], next: () => number, what: string): T {
   const item = items[Math.floor(next() * items.length)];
   if (item === undefined) {
@@ -159,7 +148,7 @@ function plateWith(code: string, next: () => number): Plate {
 
 /** A believable plate from a province, the same for the same seed. */
 export function plateFor(provinceId: string, seed: number): Plate {
-  const next = random(seed);
+  const next = seededRandom(seed);
   return plateWith(
     pick(SHOWN_CODES[provinceId] ?? plateCodes(provinceId), next, `${provinceId} plate codes`),
     next,
@@ -201,7 +190,7 @@ export function matchPlate(input: string, provinceIds: string[]) {
  */
 export function hoverPlates(provinceId: string): Plate[] {
   const seed = [...provinceId].reduce((sum, ch) => sum * 31 + (ch.codePointAt(0) ?? 0), 7);
-  const next = random(seed);
+  const next = seededRandom(seed);
   const codes = SHOWN_CODES[provinceId]
     ? plateCodes(provinceId).toReversed()
     : plateCodes(provinceId);

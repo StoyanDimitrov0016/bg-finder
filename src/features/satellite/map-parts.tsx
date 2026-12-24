@@ -44,6 +44,12 @@ export function Imagery({ className = "" }: { className?: string }) {
 export function ResizeWatcher({ onResize }: { onResize?: (map: L.Map) => void }) {
   const map = useMap();
   const resized = useEffectEvent(() => {
+    // A map being taken off the page shrinks to nothing first, and there is no framing that.
+    const { offsetWidth, offsetHeight } = map.getContainer();
+    if (offsetWidth === 0 || offsetHeight === 0) {
+      return;
+    }
+
     map.invalidateSize();
     onResize?.(map);
   });

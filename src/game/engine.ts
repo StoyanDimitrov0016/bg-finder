@@ -1,4 +1,5 @@
 import { connects } from "./graph";
+import type { SavedRun } from "./saved-run";
 import {
   type Point,
   type Settings,
@@ -21,21 +22,6 @@ const NAME_POINTS = 500;
 /** Share of the points each satellite zoom-out costs. */
 const HINT_COST = 0.2;
 
-export function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const a = copy[i];
-    const b = copy[j];
-    if (a !== undefined && b !== undefined) {
-      copy[i] = b;
-      copy[j] = a;
-    }
-  }
-
-  return copy;
-}
-
 interface StartOptions {
   settings: Settings;
   regionIds: string[];
@@ -43,6 +29,8 @@ interface StartOptions {
   now: number;
   seed: number;
   route: Route | null;
+  /** Count down 3-2-1 first, as a room does so that everyone starts together. */
+  countdown: boolean;
 }
 
 export function start(state: GameState, options: StartOptions): GameState {
@@ -52,11 +40,28 @@ export function start(state: GameState, options: StartOptions): GameState {
     regionIds: options.regionIds,
     queue: options.queue,
     startedAt: options.now,
-    clockPending: options.settings.mode === "all" && options.settings.timeLimit !== null,
+    clockPending:
+      options.countdown || (options.settings.mode === "all" && options.settings.timeLimit !== null),
     feedback: state.feedback,
     seed: options.seed,
     route: options.route,
   };
+}
+
+/** Goes on with a run of this same deal, from before a reload; `now` is when it's resumed. */
+export function resume(state: GameState, run: SavedRun, now: number): GameState {
+  const route = state.route ? { ...state.route, guesses: run.guesses } : null;
+  const { index, tries, results } = run;
+  const resumed = { ...state, index, tries, results, route };
+  const asks = state.settings.mode !== "all" && state.settings.mode !== "route";
+  if (!asks || index < state.queue.length) {
+    return resumed;
+  }
+
+  // Its last answer was on screen: the countdown is long over, and the clock ran until now.
+  const startedAt = state.clockPending ? state.startedAt + COUNTDOWN_MS : state.startedAt;
+  const over = { ...resumed, startedAt, clockPending: false };
+  return finish(over, Math.max(now, startedAt), "complete");
 }
 
 /** Extra guesses allowed beyond the shortest route. */
@@ -269,14 +274,16 @@ export function guessRoute(state: GameState, matches: string[], now: number): Ga
     return state;
   }
 
-  if (matches.length === 0) {
+  // A place that isn't in play, such as a station on a line left out, costs no guess.
+  const inPlay = matches.filter((id) => state.regionIds.includes(id));
+  if (inPlay.length === 0) {
     return { ...state, feedback: feedback(state, "unknown", null) };
   }
 
   const taken = new Set([route.start, route.end, ...route.guesses]);
-  const fresh = matches.find((id) => !taken.has(id));
+  const fresh = inPlay.find((id) => !taken.has(id));
   if (!fresh) {
-    return { ...state, feedback: feedback(state, "already", matches[0] ?? null) };
+    return { ...state, feedback: feedback(state, "already", inPlay[0] ?? null) };
   }
 
   const guesses = [...route.guesses, fresh];

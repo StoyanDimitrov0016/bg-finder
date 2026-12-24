@@ -6,7 +6,8 @@ import { type GameAction, type NewGame, REVEAL_MS, gameReducer } from "./reducer
 
 const SETTINGS: Settings = {
   level: "metro",
-  scope: null,
+  provinces: [],
+  lines: [],
   mode: "name",
   timeLimit: null,
   minPopulation: 50_000,
@@ -23,6 +24,9 @@ function play(state: GameState, ...actions: GameAction[]) {
 function started(settings: Partial<Settings>, game: Partial<NewGame>) {
   const queue = game.queue ?? ["metro-serdika", "metro-vitosha"];
   const newGame: NewGame = {
+    settings: { ...SETTINGS, ...settings },
+    countdown: false,
+    resume: null,
     regionIds: game.regionIds ?? queue,
     queue,
     route: game.route ?? null,
@@ -145,10 +149,10 @@ describe("the menu", () => {
     const menu = initialState({ ...SETTINGS, level: "municipalities" });
     const province = provinces[0]?.id ?? "";
     const picked = play(menu, { type: "mapSelected", regionId: province, now: START });
-    expect(picked.settings.scope).toBe(province);
+    expect(picked.settings.provinces).toEqual([province]);
 
     const cleared = play(picked, { type: "mapSelected", regionId: province, now: START });
-    expect(cleared.settings.scope).toBeNull();
+    expect(cleared.settings.provinces).toEqual([]);
   });
 });
 
@@ -161,6 +165,9 @@ describe("restarting", () => {
     const restarted = play(halfway, {
       type: "started",
       game: {
+        settings: SETTINGS,
+        countdown: false,
+        resume: null,
         regionIds: ["metro-vitosha", "metro-serdika"],
         queue: ["metro-vitosha", "metro-serdika"],
         route: null,

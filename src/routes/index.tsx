@@ -1,8 +1,15 @@
 import { createRoute, redirect } from "@tanstack/react-router";
 import { GamePage } from "~/features/game/game-page";
 import { ErrorPage } from "~/features/shell/error-page";
-import { GameProvider } from "~/game/game-context";
-import { canonicalSearch, GameSearchSchema } from "~/game/search";
+import { type GameChange, GameProvider } from "~/game/game-context";
+import {
+  GameSearchSchema,
+  canonicalSearch,
+  saveSettings,
+  savedSettings,
+  searchFromSettings,
+  settingsFromSearch,
+} from "~/game/search";
 import { rootRoute } from "./root";
 
 /** The game itself; its settings live in the search params, so a link opens the same game. */
@@ -23,8 +30,21 @@ export const indexRoute = createRoute({
 });
 
 function Index() {
+  const search = indexRoute.useSearch();
+  const navigate = indexRoute.useNavigate();
+
+  /** Each tab keeps its settings in its address; the browser remembers the last ones used. */
+  function remember({ previous, next, action }: GameChange) {
+    if (next.settings !== previous.settings) {
+      void navigate({ search: searchFromSettings(next.settings), replace: true });
+    }
+    if (next.settings !== previous.settings || action.type === "started") {
+      saveSettings(next.settings);
+    }
+  }
+
   return (
-    <GameProvider search={indexRoute.useSearch()}>
+    <GameProvider initial={settingsFromSearch(savedSettings(), search)} onChange={remember}>
       <GamePage />
     </GameProvider>
   );

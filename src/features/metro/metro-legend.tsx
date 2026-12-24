@@ -1,11 +1,13 @@
-import { lines } from "~/data/metro";
+import { type MetroLine, lines } from "~/data/metro";
 
 interface MetroLegendProps {
   label: string;
+  /** The lines in play; the others are faded. */
+  playing: MetroLine[];
 }
 
 /** Which colour is which line: a metro sign, then M1 to M4 below it with their colours. */
-export function MetroLegend({ label }: MetroLegendProps) {
+export function MetroLegend({ label, playing }: MetroLegendProps) {
   return (
     <ul
       aria-label={label}
@@ -18,7 +20,11 @@ export function MetroLegend({ label }: MetroLegendProps) {
         M
       </span>
       {lines.map((line) => (
-        <li key={line.id} className="flex items-center gap-1">
+        <li
+          key={line.id}
+          className="flex items-center gap-1 data-off:opacity-35"
+          data-off={playing.includes(line.id) ? null : ""}
+        >
           <span className="h-1 w-3.5 rounded-full" style={{ backgroundColor: line.color }} />
           {line.id}
         </li>

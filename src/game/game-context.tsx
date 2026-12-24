@@ -1,17 +1,9 @@
-import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, createContext, use, useEffect, useEffectEvent, useReducer } from "react";
 import { MissingProviderError } from "~/lib/app-error";
 import { type GameState, type Settings, initialState } from "./state";
 import { startAction } from "./new-game";
 import { type GameAction, gameReducer } from "./reducer";
 import { recordKey, saveBest } from "./records";
-import {
-  type GameSearch,
-  saveSettings,
-  savedSettings,
-  searchFromSettings,
-  settingsFromSearch,
-} from "./search";
 
 type GameDispatch = (action: GameAction) => void;
 
@@ -21,39 +13,35 @@ type GameDispatch = (action: GameAction) => void;
 const GameContext = createContext<GameState | null>(null);
 const GameDispatchContext = createContext<GameDispatch | null>(null);
 
-function initGame(search: GameSearch) {
-  return initialState(settingsFromSearch(savedSettings(), search));
+/** A change to the game, for the page around it: the address, saved settings, a room. */
+export interface GameChange {
+  previous: GameState;
+  next: GameState;
+  action: GameAction;
 }
 
 interface GameProviderProps {
-  /** The link the page opened with: its settings win over the last ones used here. */
-  search: GameSearch;
+  /** The settings the page opened with. */
+  initial: Settings;
+  /** Called after every action, with what it changed. */
+  onChange: (change: GameChange) => void;
   children: ReactNode;
 }
 
 /** Holds the game for everything below it, and runs its clock while a game is on. */
-export function GameProvider({ search, children }: GameProviderProps) {
-  const navigate = useNavigate({ from: "/" });
-  const [state, dispatch] = useReducer(gameReducer, search, initGame);
+export function GameProvider({ initial, onChange, children }: GameProviderProps) {
+  const [state, dispatch] = useReducer(gameReducer, initial, initialState);
 
-  /** Dispatches, then does what the change means outside React: storage and the address. */
+  /** Dispatches, then does what the change means outside React. */
   function send(action: GameAction) {
     // React's docs: to act on the next state in an event handler, run the reducer yourself.
     const next = gameReducer(state, action);
     dispatch(action);
 
-    // Each tab keeps its settings in its own address (so a link opens the same game), and the
-    // browser remembers the ones last played or picked, for a visit without a link.
-    if (next.settings !== state.settings) {
-      void navigate({ search: searchFromSettings(next.settings), replace: true });
-    }
-    if (next.settings !== state.settings || action.type === "started") {
-      saveSettings(next.settings);
-    }
-
     if (next.best && next.best !== state.best && next.best.improved) {
       saveBest(recordKey(next.settings), next.best.record);
     }
+    onChange({ previous: state, next, action });
   }
 
   // One clock for everything timed: the countdown, the time limit and the shown answers.

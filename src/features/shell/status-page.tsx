@@ -15,7 +15,7 @@ interface StatusPageProps {
  */
 export function StatusPage({ icon, title, hint, children }: StatusPageProps) {
   return (
-    <main className="bg-ink relative grid h-dvh place-items-center px-4 text-slate-100">
+    <main className="bg-ink relative grid h-dvh grid-cols-[minmax(0,1fr)] content-center justify-items-center px-4 text-slate-100">
       <header className="absolute inset-x-0 top-0">
         <div className={HEADER_ROW}>
           <Brand />

@@ -57,6 +57,7 @@ export const TRACK = (["M4", "M2", "M3", "M1"] as const).flatMap((id) => {
   const own = line.segments.filter((s) => !SHARED.has(segmentKey(s.from, s.to)));
   const stroke = (key: string, weight: number, segments: typeof own) => ({
     key,
+    line: id,
     color: line.color,
     weight,
     ways: segments.map((s) => toLatLngs(s.shape)),

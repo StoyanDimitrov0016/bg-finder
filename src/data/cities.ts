@@ -1,4 +1,5 @@
 import data from "./bulgaria.json";
+import { CITY_TIERS, type CityTier } from "./city-tiers";
 
 export interface City {
   id: string;
@@ -11,10 +12,6 @@ export interface City {
   /** Where the city sits on the SVG map. */
   point: [number, number];
 }
-
-/** The population floors a city game can be played at. */
-export const CITY_TIERS = [100_000, 50_000, 20_000, 10_000] as const;
-export type CityTier = (typeof CITY_TIERS)[number];
 
 export const cities: City[] = data.cities.map((raw) => ({
   id: raw.id,

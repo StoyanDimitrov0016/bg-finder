@@ -1,6 +1,6 @@
-import type { CityTier } from "~/data/cities";
+import type { CityTier } from "~/data/city-tiers";
+import type { MetroLine } from "~/data/metro";
 import type { Level } from "~/data/regions";
-import type { BestRecord, BestResult } from "./records";
 
 /*
  * The game's domain model: its settings, its state and the rules' fixed numbers. The rules that
@@ -20,8 +20,10 @@ export type MetroStyle = "drawn" | "satellite";
 
 export interface Settings {
   level: Level;
-  /** A province id to play only its municipalities, or null for the whole country. */
-  scope: string | null;
+  /** Municipalities: the provinces whose municipalities are played; empty is all of them. */
+  provinces: string[];
+  /** Metro: the lines whose stations are played; empty is all four. */
+  lines: MetroLine[];
   mode: Mode;
   /** Seconds, for "name all" mode; null plays without a clock. */
   timeLimit: number | null;
@@ -40,6 +42,21 @@ export interface Result {
   /** Pinned city rounds: how far the pin landed, and the points it scored. */
   distanceKm?: number;
   points?: number;
+}
+
+/** A finished quiz, as the best results keep it. */
+export interface BestRecord {
+  /** Right answers, or points in pinned city games. */
+  correct: number;
+  ms: number;
+}
+
+export interface BestResult {
+  /** This game's own result. */
+  record: BestRecord;
+  /** The best before this game. */
+  previous: BestRecord | null;
+  improved: boolean;
 }
 
 export type FeedbackKind =
@@ -91,8 +108,8 @@ export interface GameState {
   feedback: Feedback | null;
   startedAt: number;
   /**
-   * Timed "name all": a 3-2-1 countdown runs from `startedAt` before the clock starts, so
-   * reading the prompt costs no time. Answers wait for it too.
+   * Timed "name all" and every room game: a 3-2-1 countdown runs from `startedAt` before the
+   * clock starts, so reading the prompt costs no time. Answers wait for it too.
    */
   clockPending: boolean;
   endedAt: number | null;
@@ -113,7 +130,7 @@ export interface GameState {
 }
 
 export const MAX_TRIES = 3;
-/** The countdown before a timed "name all" clock starts. */
+/** The countdown before a timed "name all" or a room game starts. */
 export const COUNTDOWN_MS = 3000;
 /** Cities asked in one game (except "name all", which asks for every one). */
 export const CITY_ROUND = 10;

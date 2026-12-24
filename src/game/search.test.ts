@@ -4,13 +4,39 @@ import { cleanSettings, searchFromSettings, settingsFromSearch } from "./search"
 
 const BASE: Settings = {
   level: "provinces",
-  scope: null,
+  provinces: [],
+  lines: [],
   mode: "find",
   timeLimit: null,
   minPopulation: 50_000,
   freeView: false,
   metroStyle: "drawn",
 };
+
+describe("picked places in the link", () => {
+  it("lists several provinces, on the level that uses them", () => {
+    const picked: Settings = { ...BASE, level: "municipalities", provinces: ["BG-09", "BG-16"] };
+    const search = searchFromSettings(picked);
+    expect(search.province).toBe("BG-09.BG-16");
+    expect(settingsFromSearch(BASE, search)).toEqual(picked);
+    expect(searchFromSettings({ ...picked, level: "provinces" }).province).toBeUndefined();
+  });
+
+  it("lists several metro lines", () => {
+    const picked: Settings = { ...BASE, level: "metro", lines: ["M1", "M3"] };
+    const search = searchFromSettings(picked);
+    expect(search.lines).toBe("M1.M3");
+    expect(settingsFromSearch(BASE, search)).toEqual(picked);
+  });
+});
+
+describe("settings saved by an older version", () => {
+  it("keep the one province they were about", () => {
+    const { provinces: _, ...old } = BASE;
+    expect(cleanSettings({ ...old, scope: "BG-16" }, BASE).provinces).toEqual(["BG-16"]);
+    expect(cleanSettings({ ...old, scope: "country" }, BASE).provinces).toEqual([]);
+  });
+});
 
 describe("the metro style in the link", () => {
   it("is written only on the metro level, and read back", () => {

@@ -1,25 +1,31 @@
 import { z } from "zod";
-import { CITY_TIERS } from "~/data/cities";
-import { type Level, regionById } from "~/data/regions";
 import { readStored, writeStored } from "~/lib/storage";
-import type { MetroStyle, Mode, Settings } from "./state";
+import {
+  LevelSchema,
+  MetroLineSchema,
+  MetroStyleSchema,
+  ModeSchema,
+  ProvinceIdSchema,
+  SecondsSchema,
+  TierSchema,
+} from "./settings-schema";
+import type { Settings } from "./state";
 
-const LEVELS = [
-  "provinces",
-  "municipalities",
-  "plates",
-  "cities",
-  "metro",
-] as const satisfies Level[];
-const MODES = ["find", "name", "all", "route", "both"] as const satisfies Mode[];
-
-const LevelSchema = z.enum(LEVELS);
-const ModeSchema = z.enum(MODES);
-const ProvinceSchema = z.string().refine((id) => regionById(id) !== null);
-const SecondsSchema = z.number().int().positive();
-const TierSchema = z.literal(CITY_TIERS);
 const ViewSchema = z.enum(["near", "free"]);
-const MetroStyleSchema = z.enum(["drawn", "satellite"] as const satisfies MetroStyle[]);
+
+/** Several ids in one link field, as in `BG-16.BG-09`: dots survive in an address unescaped. */
+function listField<T extends string>(schema: z.ZodType<T>) {
+  return z.string().refine((text) => z.array(schema).safeParse(text.split(".")).success);
+}
+
+/** A link's list, in the data's order and without repeats. */
+function readList<T extends string>(schema: z.ZodType<T>, text: string | undefined): T[] {
+  if (!text) {
+    return [];
+  }
+
+  return [...new Set(z.array(schema).parse(text.split(".")))].toSorted();
+}
 
 /** A search field: optional, and undefined when invalid (the router drops undefined fields). */
 function field<T extends z.ZodType>(schema: T) {
@@ -38,8 +44,10 @@ function field<T extends z.ZodType>(schema: T) {
 export const GameSearchSchema = z.object({
   level: field(LevelSchema),
   mode: field(ModeSchema),
-  /** Municipalities: one province's id. */
-  province: field(ProvinceSchema),
+  /** Municipalities: the provinces' ids, joined by dots. */
+  province: field(listField(ProvinceIdSchema)),
+  /** Metro: the lines, joined by dots. */
+  lines: field(listField(MetroLineSchema)),
   /** "Name all": seconds on the clock. */
   time: field(SecondsSchema),
   /** Cities: the smallest population in the game. */
@@ -63,7 +71,8 @@ export function settingsFromSearch(base: Settings, search: GameSearch): Settings
     level: search.level ?? base.level,
     mode: search.mode ?? base.mode,
     // A link names everything its game uses, so a missing province or time means none.
-    scope: search.province ?? null,
+    provinces: readList(ProvinceIdSchema, search.province),
+    lines: readList(MetroLineSchema, search.lines),
     timeLimit: search.time ?? null,
     minPopulation: search.pop ?? base.minPopulation,
     freeView: search.view ? search.view === "free" : base.freeView,
@@ -74,8 +83,8 @@ export function settingsFromSearch(base: Settings, search: GameSearch): Settings
 /** The link for some settings: only what applies to their level and mode. */
 export function searchFromSettings(settings: Settings): GameSearch {
   const search: GameSearch = { level: settings.level, mode: settings.mode };
-  if (settings.level === "municipalities" && settings.scope) {
-    search.province = settings.scope;
+  if (settings.level === "municipalities" && settings.provinces.length > 0) {
+    search.province = settings.provinces.join(".");
   }
 
   if (settings.mode === "all" && settings.timeLimit) {
@@ -91,6 +100,9 @@ export function searchFromSettings(settings: Settings): GameSearch {
 
   if (settings.level === "metro") {
     search.map = settings.metroStyle;
+    if (settings.lines.length > 0) {
+      search.lines = settings.lines.join(".");
+    }
   }
 
   return search;
@@ -100,7 +112,8 @@ const SETTINGS_KEY = "settings";
 
 const DEFAULT_SETTINGS: Settings = {
   level: "provinces",
-  scope: null,
+  provinces: [],
+  lines: [],
   mode: "find",
   timeLimit: null,
   minPopulation: 50_000,
@@ -129,17 +142,22 @@ export function canonicalSearch(search: GameSearch): GameSearch | null {
   return keys.every((key) => canonical[key] === search[key]) ? null : canonical;
 }
 
+/** Saves from when a game took one province, or the whole country, as its `scope`. */
+const OldScopeSchema = z.object({ scope: ProvinceIdSchema }).transform((old) => [old.scope]);
+
 /**
  * Settings this browser saved, checked field by field: an old or broken save keeps `fallback`
  * for anything it gets wrong.
  */
 export function cleanSettings(saved: unknown, fallback: Settings): Settings {
+  const oldScope = OldScopeSchema.safeParse(saved);
   const SavedSettingsSchema = z.object({
     level: LevelSchema.catch(fallback.level),
     mode: ModeSchema.catch(fallback.mode),
-    scope: ProvinceSchema.nullable().catch(null),
+    provinces: z.array(ProvinceIdSchema).catch(oldScope.data ?? []),
+    lines: z.array(MetroLineSchema).catch([]),
     timeLimit: SecondsSchema.nullable().catch(null),
-    minPopulation: TierSchema.catch(CITY_TIERS[1]),
+    minPopulation: TierSchema.catch(fallback.minPopulation),
     freeView: z.boolean().catch(fallback.freeView),
     metroStyle: MetroStyleSchema.catch(fallback.metroStyle),
   });

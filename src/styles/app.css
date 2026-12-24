@@ -29,6 +29,11 @@
   @apply rounded-xl bg-emerald-500 font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98];
 }
 
+/* The other action beside a primary one (the menu, leave, change the game). */
+@utility btn-quiet {
+  @apply rounded-xl border border-white/10 font-medium text-slate-200 transition hover:bg-white/8;
+}
+
 /* Frosted controls floating over the map: the score, the language switch, the zoom buttons. */
 @utility glass {
   @apply border border-white/10 bg-slate-900/70 backdrop-blur-md;

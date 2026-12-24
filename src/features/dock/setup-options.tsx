@@ -1,83 +1,157 @@
 import { Lock, LockOpen, X } from "lucide-react";
-import { CITY_TIERS } from "~/data/cities";
-import { regionById, regionName } from "~/data/regions";
+import type { ReactNode } from "react";
+import { CITY_TIERS } from "~/data/city-tiers";
+import { type MetroLine, lines } from "~/data/metro";
 import { useChangeSettings, useGame } from "~/game/game-context";
-import { placeCount, timeLimitsFor } from "~/game/setup";
+import { placeCount, timeLimitsFor, toggleLine } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { modeHint } from "./mode-hints";
+import { provincesLabel } from "./settings-summary";
 
 /**
- * The menu's one line under the modes: the level's own option or the mode's hint on the left,
- * then the population tiers and the time limit where they apply.
+ * The menu's two lines under the modes, the same two on every level: which places are played,
+ * then how. A line with nothing to choose says what applies, so nothing moves between levels.
  */
 export function SetupOptions() {
+  const { t } = useLang();
+
+  return (
+    <div className="flex flex-col gap-1.5 text-sm">
+      <OptionRow label={t.area}>
+        <AreaOption />
+      </OptionRow>
+      <OptionRow label={t.rules}>
+        <RulesOption />
+      </OptionRow>
+    </div>
+  );
+}
+
+interface OptionRowProps {
+  label: string;
+  children: ReactNode;
+}
+
+function OptionRow({ label, children }: OptionRowProps) {
+  return (
+    <div className="flex h-8 items-center gap-2 @md:gap-3">
+      <span className="w-14 shrink-0 text-xs text-slate-500">{label}</span>
+      <div className="flex min-w-0 flex-1 items-center">{children}</div>
+    </div>
+  );
+}
+
+/** Which places: provinces picked on the map, metro lines, the size of the cities, or all. */
+function AreaOption() {
+  const { settings } = useGame();
+  const change = useChangeSettings();
+  const { t } = useLang();
+
+  if (settings.level === "municipalities") {
+    return <PickedProvinces />;
+  }
+
+  if (settings.level === "metro") {
+    return <LinePicker />;
+  }
+
+  if (settings.level === "cities") {
+    return (
+      <>
+        <Segmented
+          size="sm"
+          label={t.population}
+          value={settings.minPopulation}
+          onChange={(minPopulation) => change({ minPopulation })}
+          options={CITY_TIERS.map((tier) => ({ value: tier, label: `${tier / 1000}k+` }))}
+        />
+        <span className="ml-2.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
+      </>
+    );
+  }
+
+  return (
+    <span className="truncate text-slate-300">
+      {t.wholeCountry} · {placeCount(settings)}
+    </span>
+  );
+}
+
+function PickedProvinces() {
+  const { settings } = useGame();
+  const change = useChangeSettings();
+  const { lang, t } = useLang();
+
+  if (settings.provinces.length === 0) {
+    return (
+      <span className="truncate text-slate-300">
+        {t.wholeCountry} · {placeCount(settings)}
+        <span className="text-emerald-300/80"> · {t.pickOnMap}</span>
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => change({ provinces: [] })}
+      className="flex min-w-0 items-center gap-1.5 rounded-full bg-emerald-400/15 py-1 pr-2 pl-3 text-emerald-200 transition hover:bg-emerald-400/25"
+    >
+      <span className="truncate">
+        {provincesLabel(settings, lang, t)} · {placeCount(settings)}
+      </span>
+      <X className="size-3.5 shrink-0" />
+    </button>
+  );
+}
+
+/** The four lines as switches: the first pressed is played alone, more add to it. */
+function LinePicker() {
+  const { settings } = useGame();
+  const change = useChangeSettings();
+  const { t } = useLang();
+  const isPlayed = (id: MetroLine) => settings.lines.length === 0 || settings.lines.includes(id);
+
+  return (
+    <fieldset className="flex min-w-0 items-center gap-1 @md:gap-1.5">
+      <legend className="sr-only">{t.metroLines}</legend>
+      {lines.map((line) => (
+        <button
+          key={line.id}
+          type="button"
+          aria-pressed={isPlayed(line.id)}
+          onClick={() => change(toggleLine(settings, line.id))}
+          className="flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-1 text-xs font-semibold text-slate-500 opacity-60 transition hover:bg-white/8 aria-pressed:border-white/25 aria-pressed:text-slate-100 aria-pressed:opacity-100 @md:px-2.5"
+        >
+          <span className="h-1 w-2 rounded-full @md:w-3" style={{ backgroundColor: line.color }} />
+          {line.id}
+        </button>
+      ))}
+      <span className="ml-1 text-slate-400 tabular-nums">{placeCount(settings)}</span>
+    </fieldset>
+  );
+}
+
+/** How: the clock for "name all", the satellite view for city rounds, else the mode's hint. */
+function RulesOption() {
   const { settings } = useGame();
   const change = useChangeSettings();
   const { t } = useLang();
   const timeLimits = timeLimitsFor(settings);
 
-  return (
-    <div className="flex h-8 items-center gap-2 text-sm">
-      <div className="flex min-w-0 flex-1 items-center">
-        <OptionHint />
-      </div>
-      {settings.level === "cities" && (
-        <div className="shrink-0">
-          <Segmented
-            size="sm"
-            label={t.population}
-            value={settings.minPopulation}
-            onChange={(minPopulation) => change({ minPopulation })}
-            options={CITY_TIERS.map((tier) => ({ value: tier, label: `${tier / 1000}k+` }))}
-          />
-        </div>
-      )}
-      {timeLimits.length > 0 && (
-        <div className="shrink-0">
-          <Segmented
-            size="sm"
-            label={t.timeLimit}
-            value={String(settings.timeLimit)}
-            onChange={(value) => change({ timeLimit: value === "null" ? null : Number(value) })}
-            options={timeLimits.map((limit) => ({
-              value: String(limit),
-              label: limit ? `${limit / 60}′` : t.noLimit,
-            }))}
-          />
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Municipalities: the province picked on the map. Cities: the view lock. Else the mode's hint. */
-function OptionHint() {
-  const { settings } = useGame();
-  const change = useChangeSettings();
-  const { lang, t } = useLang();
-  const scope = settings.scope ? regionById(settings.scope) : null;
-
-  if (settings.level === "municipalities" && scope) {
+  if (timeLimits.length > 0) {
     return (
-      <button
-        type="button"
-        onClick={() => change({ scope: null })}
-        className="flex min-w-0 items-center gap-1.5 rounded-full bg-emerald-400/15 py-1 pr-2 pl-3 text-emerald-200 transition hover:bg-emerald-400/25"
-      >
-        <span className="truncate">
-          {regionName(scope, lang)} · {placeCount(settings)}
-        </span>
-        <X className="size-3.5 shrink-0" />
-      </button>
-    );
-  }
-
-  if (settings.level === "municipalities") {
-    return (
-      <span className="truncate text-slate-400">
-        {t.wholeCountry} · <span className="text-slate-500">{t.pickProvinceHint}</span>
-      </span>
+      <Segmented
+        size="sm"
+        label={t.timeLimit}
+        value={String(settings.timeLimit)}
+        onChange={(value) => change({ timeLimit: value === "null" ? null : Number(value) })}
+        options={timeLimits.map((limit) => ({
+          value: String(limit),
+          label: limit ? `${limit / 60}′` : t.noLimit,
+        }))}
+      />
     );
   }
 

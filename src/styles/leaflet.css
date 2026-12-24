@@ -47,7 +47,7 @@
 }
 
 .map-metro-flash-wrong {
-  animation: map-metro-flash-wrong 0.7s ease-out;
+  animation: map-metro-flash-wrong 0.5s ease-in-out 3;
 }
 
 .map-metro-flash-right {

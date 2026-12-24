@@ -1,7 +1,7 @@
 import { CircleMarker, LayerGroup, Polygon, Polyline, Tooltip } from "react-leaflet";
 import { useState } from "react";
 import L from "leaflet";
-import { stationName, stations } from "~/data/metro";
+import { type MetroLine, stationName, stations } from "~/data/metro";
 import type { MetroView } from "~/game/metro-view";
 import type { Lang } from "~/lib/i18n";
 import { PALETTE } from "~/ui/palette";
@@ -46,8 +46,11 @@ export function SofiaOutline() {
   );
 }
 
-/** The four lines' track, from OpenStreetMap (whose license asks for the credit). */
-export function TrackLines() {
+/**
+ * The four lines' track, faint where a line is not in play. From OpenStreetMap, whose license
+ * asks for the credit.
+ */
+export function TrackLines({ lines }: { lines: MetroLine[] }) {
   return (
     <LayerGroup attribution="© OpenStreetMap contributors">
       {TRACK.map((stroke) => (
@@ -57,7 +60,7 @@ export function TrackLines() {
           pathOptions={{
             color: stroke.color,
             weight: stroke.weight,
-            opacity: 0.95,
+            opacity: lines.includes(stroke.line) ? 0.95 : 0.15,
             lineCap: "round",
           }}
           interactive={false}

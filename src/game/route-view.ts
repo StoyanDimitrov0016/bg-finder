@@ -65,8 +65,8 @@ export function routeView(state: GameState, all: Region[], inPlay: Set<string>):
   const done = phase === "done";
   const ends = [route.start, route.end];
   const labels = done ? [...ends, ...route.guesses, ...route.path] : [...ends, ...route.guesses];
-  let focus = scopeBox(settings.scope);
-  if (settings.level === "municipalities" && !settings.scope) {
+  let focus = scopeBox(settings.provinces);
+  if (settings.level === "municipalities" && settings.provinces.length === 0) {
     const boxes = ends.map((id) => regionById(id)?.box).filter((box) => box !== undefined);
     focus = contextBox(boxes.map((box) => [box[0] - 40, box[1] - 40, box[2] + 40, box[3] + 40]));
   }

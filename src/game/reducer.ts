@@ -14,27 +14,36 @@ import {
   next,
   notify,
   placePin,
+  resume,
   skip,
   start,
   tickCountdown,
   toSetup,
   widen,
 } from "./engine";
-import type { GameState, Point, Route, Settings } from "./state";
-import { type BestRecord, compareBest } from "./records";
+import type { BestRecord, GameState, Point, Route, Settings } from "./state";
+import { compareBest } from "./records";
+import type { SavedRun } from "./saved-run";
+import { toggleProvince } from "./setup";
 
 /** How long a missed answer stays on screen before the next question. */
-export const REVEAL_MS = 1600;
+export const REVEAL_MS = 2200;
 /** A pinned city stays longer: the pin, the city and the distance between them are worth a look. */
-const PIN_REVEAL_MS = 2600;
+const PIN_REVEAL_MS = 2800;
 
 /** Everything a new game needs that isn't pure: its shuffled questions, route and seed. */
 export interface NewGame {
+  settings: Settings;
   regionIds: string[];
   queue: string[];
   route: Route | null;
   seed: number;
   now: number;
+  /** Count down 3-2-1 before the clock and the answers start. */
+  countdown: boolean;
+  /** A run of this same deal to go on with, after a reload in a room. */
+  /** A run of this deal to go on with, and when. */
+  resume: { run: SavedRun; at: number } | null;
   /** The best played the same way so far, from this browser's storage. */
   previousBest: BestRecord | null;
 }
@@ -60,7 +69,7 @@ export type GameAction =
 
 /** The places a typed answer names, among what the game's level plays with. */
 function matchesFor(settings: Settings, text: string) {
-  const { level, scope } = settings;
+  const { level, provinces } = settings;
   if (level === "cities") {
     // Every city counts, so naming one outside the game's tier still says which it was.
     return matchRegions(text, cities).map((c) => c.id);
@@ -73,11 +82,11 @@ function matchesFor(settings: Settings, text: string) {
   if (level === "plates") {
     return matchPlate(
       text,
-      regionsFor(level, scope).map((r) => r.id),
+      regionsFor(level, provinces).map((r) => r.id),
     );
   }
 
-  return matchRegions(text, regionsFor(level, scope)).map((r) => r.id);
+  return matchRegions(text, regionsFor(level, provinces)).map((r) => r.id);
 }
 
 /** "Both" mode: a name counts only together with a pin. */
@@ -128,15 +137,15 @@ function confirmPin(state: GameState) {
   });
 }
 
-/** The menu picks a province to play its municipalities; a game takes the click as an answer. */
+/** The menu picks provinces to play their municipalities; a game takes the click as an answer. */
 function selectOnMap(state: GameState, regionId: string, now: number) {
-  const { level, scope } = state.settings;
+  const { level } = state.settings;
   if (level === "cities") {
     return state;
   }
 
   if (state.phase === "setup" && level === "municipalities") {
-    const change = { scope: scope === regionId ? null : regionId };
+    const change = toggleProvince(state.settings, regionId);
     return { ...state, settings: { ...state.settings, ...change } };
   }
 
@@ -165,14 +174,30 @@ function tick(state: GameState, now: number) {
   return state;
 }
 
+/** What a player does to answer: none of it counts while the countdown runs. */
+const ANSWERING = new Set<GameAction["type"]>([
+  "regionClicked",
+  "mapSelected",
+  "pinPlaced",
+  "pinConfirmed",
+  "answered",
+  "hintUsed",
+  "skipped",
+]);
+
 function transition(state: GameState, action: GameAction): GameState {
+  if (state.clockPending && ANSWERING.has(action.type)) {
+    return state;
+  }
+
   switch (action.type) {
     case "settingsChanged": {
       return { ...state, settings: { ...state.settings, ...action.change } };
     }
     case "started": {
       const { game } = action;
-      const started = start(state, { ...game, settings: state.settings });
+      const fresh = start(state, game);
+      const started = game.resume ? resume(fresh, game.resume.run, game.resume.at) : fresh;
       return { ...started, previousBest: game.previousBest };
     }
     case "regionClicked": {

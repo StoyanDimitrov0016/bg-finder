@@ -1,6 +1,6 @@
 import type L from "leaflet";
 import { CircleMarker, useMapEvents } from "react-leaflet";
-import { type Station, stationById, stations } from "~/data/metro";
+import { type Station, stationById } from "~/data/metro";
 import { PALETTE } from "~/ui/palette";
 import { latLng } from "./metro-geometry";
 
@@ -10,13 +10,15 @@ const SNAP_PX = 34;
 const SNAP_TOUCH_PX = 44;
 
 interface SnapPickerProps {
+  /** The stations in play: only these can be chosen. */
+  stations: Station[];
   snapped: string | null;
   onSnap: (stationId: string | null) => void;
   onPick: (stationId: string) => void;
 }
 
 /** In "find" rounds: a ring on the station a click would choose, and the click choosing it. */
-export function SnapPicker({ snapped, onSnap, onPick }: SnapPickerProps) {
+export function SnapPicker({ stations, snapped, onSnap, onPick }: SnapPickerProps) {
   const map = useMapEvents({
     mousemove: (event) => onSnap(nearest(event.containerPoint, false)?.id ?? null),
     mouseout: () => onSnap(null),

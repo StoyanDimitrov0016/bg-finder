@@ -71,17 +71,20 @@ export function regionById(id: string): Region | null {
   return byId.get(id) ?? null;
 }
 
-/** The regions one game is played on: all provinces, all municipalities, or one province's. */
-export function regionsFor(level: Level, scope: string | null): Region[] {
+/**
+ * The regions one game is played on: all provinces, or the municipalities of the chosen
+ * provinces (none chosen means the whole country).
+ */
+export function regionsFor(level: Level, provinceIds: string[]): Region[] {
   if (level !== "municipalities") {
     return provinces;
   }
 
-  if (!scope) {
+  if (provinceIds.length === 0) {
     return municipalities;
   }
 
-  return municipalitiesOf.get(scope) ?? [];
+  return provinceIds.flatMap((id) => municipalitiesOf.get(id) ?? []);
 }
 
 export function regionName(region: Region, lang: "bg" | "en") {

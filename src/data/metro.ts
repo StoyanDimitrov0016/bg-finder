@@ -72,6 +72,15 @@ export function lineById(id: MetroLine): Line {
   return line;
 }
 
+/** The stations on the chosen lines; none chosen means all of them. */
+export function stationsFor(lineIds: MetroLine[]): Station[] {
+  if (lineIds.length === 0) {
+    return stations;
+  }
+
+  return stations.filter((station) => station.lines.some((line) => lineIds.includes(line)));
+}
+
 export function stationById(id: string): Station | null {
   return byId.get(id) ?? null;
 }
