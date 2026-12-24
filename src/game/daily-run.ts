@@ -10,7 +10,7 @@ import {
 import type { GameChange } from "./game-context";
 import { dealGame } from "./new-game";
 import type { GameAction } from "./reducer";
-import { SavedRunSchema, runFits, savedRunOf } from "./saved-run";
+import { SavedRunSchema, runFits, savedRunOf, secondPassed } from "./saved-run";
 import type { GameState, MetroStyle } from "./state";
 
 /*
@@ -91,7 +91,7 @@ export function keepDaily(day: string, change: GameChange): DailyRecord | null {
   }
 
   const moved = next.results !== previous.results || next.tries !== previous.tries;
-  if (moved || (action.type === "started" && !action.game.resume)) {
+  if (moved || secondPassed(previous, next) || (action.type === "started" && !action.game.resume)) {
     saveRun(day, next);
   }
 

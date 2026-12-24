@@ -15,7 +15,7 @@ export async function controlTime(page: Page) {
   });
 }
 
-async function moveTimeBy(page: Page, ms: number) {
+export async function moveTimeBy(page: Page, ms: number) {
   await page.evaluate((by) => {
     localStorage.setItem("e2e:ahead", String(Number(localStorage.getItem("e2e:ahead")) + by));
   }, ms);

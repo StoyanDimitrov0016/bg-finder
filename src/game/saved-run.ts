@@ -29,6 +29,15 @@ export function savedRunOf(state: GameState): SavedRun {
   };
 }
 
+/** Whether another second of play has passed: time for a run's clock to be saved again. */
+export function secondPassed(previous: GameState, next: GameState) {
+  return !next.clockPending && secondsPlayed(next) !== secondsPlayed(previous);
+}
+
+function secondsPlayed(state: GameState) {
+  return Math.floor((state.now - state.startedAt) / 1000);
+}
+
 /** Whether a run is of this deal: an update to the game's data can change what a seed deals. */
 export function runFits(game: NewGame, run: SavedRun) {
   const answered = Object.keys(run.results);

@@ -10,7 +10,7 @@ interface BadgeText {
 /** Each badge's name and what it takes, in both languages. */
 export const BADGE_TEXT: Record<Lang, Record<Badge, BadgeText>> = {
   bg: {
-    firstGame: { name: "На път", how: "Завършете първата си игра" },
+    firstGame: { name: "На път", how: "Дайте първия си верен отговор" },
     shortest: { name: "Напряко", how: "Минете път с най-малкото възможни опити" },
     bullseye: { name: "Право в целта", how: "Сложете карфица до 1 км от града" },
     platesPerfect: { name: "Катаджия", how: "Познайте всички номера от първия път" },
@@ -24,7 +24,7 @@ export const BADGE_TEXT: Record<Lang, Record<Badge, BadgeText>> = {
     municipalitiesAll: { name: "Жив атлас", how: "Научете всичките 265 общини" },
   },
   en: {
-    firstGame: { name: "On the road", how: "Finish your first game" },
+    firstGame: { name: "On the road", how: "Get your first answer right" },
     shortest: { name: "Shortcut", how: "Finish a route in the fewest guesses possible" },
     bullseye: { name: "Bullseye", how: "Drop a pin within 1 km of the city" },
     platesPerfect: { name: "Traffic cop", how: "Get every plate right on the first try" },

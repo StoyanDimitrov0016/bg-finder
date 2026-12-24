@@ -9,7 +9,8 @@ import {
 import type { ReactNode } from "react";
 import type { Mode } from "~/game/state";
 import { useChangeSettings, useGame } from "~/game/game-context";
-import { canRoute, modeChange, modesFor } from "~/game/setup";
+import { modesFor } from "~/game/modes";
+import { canRoute, modeChange } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { MODE_TITLES, modeHint } from "./mode-hints";
 

@@ -3,7 +3,7 @@ import { readStored, removeStored, writeStored } from "~/lib/storage";
 import type { GameChange } from "./game-context";
 import { dealGame } from "./new-game";
 import type { GameAction } from "./reducer";
-import { SavedRunSchema, runFits, savedRunOf } from "./saved-run";
+import { SavedRunSchema, runFits, savedRunOf, secondPassed } from "./saved-run";
 import { sameLink } from "./search";
 import { SettingsSchema } from "./settings-schema";
 import type { GameState, Settings } from "./state";
@@ -60,7 +60,10 @@ export function keepRun({ previous, next, action }: GameChange) {
   }
 
   const moved = next.results !== previous.results || next.route !== previous.route;
-  if (moved || next.tries !== previous.tries) {
+  // Without the clock, a reload would give back the time since the last answer.
+  const run = savedRunOf(next);
+  const begun = run.tries > 0 || run.guesses.length > 0 || Object.keys(run.results).length > 0;
+  if (moved || next.tries !== previous.tries || (begun && secondPassed(previous, next))) {
     writeStored(RUN_KEY, soloRunOf(next));
   }
 }

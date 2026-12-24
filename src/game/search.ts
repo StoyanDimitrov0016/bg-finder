@@ -10,6 +10,7 @@ import {
   SecondsSchema,
   TierSchema,
 } from "./settings-schema";
+import { modeOn } from "./modes";
 import { roundOf } from "./setup";
 import type { Settings } from "./state";
 
@@ -70,10 +71,11 @@ export function settingsFromSearch(base: Settings, search: GameSearch): Settings
     return base;
   }
 
+  const level = search.level ?? base.level;
   return {
     ...base,
-    level: search.level ?? base.level,
-    mode: search.mode ?? base.mode,
+    level,
+    mode: modeOn(level, search.mode ?? base.mode),
     // A link names everything its game uses, so a missing province or time means none.
     provinces: readList(ProvinceIdSchema, search.province),
     lines: readList(MetroLineSchema, search.lines),
@@ -182,5 +184,9 @@ export function cleanSettings(saved: unknown, fallback: Settings): Settings {
   });
 
   const parsed = SavedSettingsSchema.safeParse(saved);
-  return parsed.success ? parsed.data : fallback;
+  if (!parsed.success) {
+    return fallback;
+  }
+
+  return { ...parsed.data, mode: modeOn(parsed.data.level, parsed.data.mode) };
 }

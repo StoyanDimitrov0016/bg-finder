@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SettingsSchema } from "./settings-schema";
 import type { Settings } from "./state";
 import { cleanSettings, searchFromSettings, settingsFromSearch } from "./search";
 
@@ -52,4 +53,11 @@ describe("the metro style in the link", () => {
     const { metroStyle: _, ...old } = BASE;
     expect(cleanSettings(old, { ...BASE, metroStyle: "satellite" }).metroStyle).toBe("satellite");
   });
+});
+
+it("falls back to find when a level doesn't have the mode", () => {
+  expect(settingsFromSearch(BASE, { level: "cities", mode: "route" }).mode).toBe("find");
+  expect(cleanSettings({ level: "provinces", mode: "both" }, BASE).mode).toBe("find");
+  expect(SettingsSchema.safeParse({ ...BASE, level: "plates", mode: "route" }).success).toBe(false);
+  expect(SettingsSchema.safeParse({ ...BASE, mode: "route" }).success).toBe(true);
 });

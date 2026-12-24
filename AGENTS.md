@@ -158,6 +158,14 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
 - `public/`: the icons, `manifest.webmanifest` (the game installs as an app; there is no service
   worker, so it needs a connection) and `og.jpg`, the picture chats show for a link.
 
+## On the screen
+
+- Pictures, icons and buttons lead; a caption that repeats what the screen shows goes. The question
+  itself stays in words for screen readers (`question-prompt.tsx`).
+- Phones: the `short:` variant is one held sideways, `keyboard:` one with its keyboard open
+  (`use-keyboard-fit.ts` fits the screen above it), and `tap-area` gives small buttons a finger's
+  room.
+
 ## Code map
 
 - `src/game/state.ts`: the domain model (settings, state, the rules' numbers);
@@ -183,8 +191,9 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   settings, update the address and keep a beaten best score, so it changes with every state.
   One interval drives "ticked" while a game is on.
 - The `/` route's `beforeLoad` redirects to the full link for a visit's settings.
-- Rules the components used to compute live in plain helpers: `setup.ts` (modes per level,
-  time limits, level switching), `scoreboard.ts` (top bar, countdown, result titles),
+- Rules the components used to compute live in plain helpers: `modes.ts` (modes per level,
+  apart from the map data, for the room server too), `setup.ts` (time limits, level switching),
+  `scoreboard.ts` (top bar, countdown, result titles),
   `prompts.ts` (string keys for placeholders and captions), `layout.ts` (which panes show).
 - Language: `src/lib/lang-context.tsx` (`useLang` gives `lang`, `t` and `setLang`).
 - Tests (`pnpm test`, Vitest): only where state is orchestrated, the reducer's transitions,

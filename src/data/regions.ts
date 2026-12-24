@@ -1,3 +1,4 @@
+import { groupBy } from "~/lib/group-by";
 import data from "./bulgaria.json";
 
 /**
@@ -65,7 +66,7 @@ for (const region of [...provinces, ...municipalities]) {
 }
 
 /** Each province's municipalities: the menu counts them and a scoped game plays them. */
-const municipalitiesOf = Map.groupBy(municipalities, (m) => m.province ?? "");
+const municipalitiesOf = groupBy(municipalities, (m) => m.province ?? "");
 
 export function regionById(id: string): Region | null {
   return byId.get(id) ?? null;

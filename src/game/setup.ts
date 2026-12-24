@@ -1,6 +1,7 @@
 import { citiesFor } from "~/data/cities";
 import { type MetroLine, lines, stationsFor } from "~/data/metro";
 import { provinces, regionsFor } from "~/data/regions";
+import { modeOn } from "./modes";
 import { CITY_ROUND, type Mode, ROUND_SIZES, type Settings } from "./state";
 
 type Level = Settings["level"];
@@ -14,25 +15,12 @@ const TIME_LIMITS: Record<Level, Array<number | null>> = {
   metro: [null, 120, 240, 360],
 };
 
-const MODES: Record<Level, Mode[]> = {
-  provinces: ["find", "name", "all", "route"],
-  municipalities: ["find", "name", "all", "route"],
-  plates: ["find", "name", "all"],
-  cities: ["find", "name", "both", "all"],
-  metro: ["find", "name", "all", "route"],
-};
-
-/** The modes a level plays, in the menu's order. */
-export function modesFor(level: Level) {
-  return MODES[level];
-}
-
 /** Longer than this, "find" and "name" are first offered as a short round. */
 const LONG_GAME = 100;
 
 /** Switching level keeps the mode when the new level has it, and drops the time limit. */
 export function levelChange(settings: Settings, level: Level): Partial<Settings> {
-  const mode = modesFor(level).includes(settings.mode) ? settings.mode : "find";
+  const mode = modeOn(level, settings.mode);
   const long = placeCount({ ...settings, level }) > LONG_GAME;
   return { level, mode, timeLimit: null, roundSize: long ? 20 : null };
 }

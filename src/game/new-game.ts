@@ -137,7 +137,15 @@ export function weakSpotsAction(state: GameState, level: Settings["level"], prog
   const { settings } = state;
   const asks = settings.level === level && settings.mode !== "all" && settings.mode !== "route";
   const mode = asks ? settings.mode : "find";
-  const practice: Settings = { ...settings, level, mode, provinces: [], lines: [] };
+  // Every place the knowledge map shows, whatever the menu narrows it to.
+  const practice: Settings = {
+    ...settings,
+    level,
+    mode,
+    provinces: [],
+    lines: [],
+    minPopulation: 10_000,
+  };
   // Shuffled first: places nobody asked about yet are all equally unknown.
   const places = shuffle(placesOf(practice), Math.random);
   return practise(practice, menuSettings(state), weakSpots(progress, level, places));

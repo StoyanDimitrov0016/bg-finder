@@ -1,3 +1,4 @@
+import { groupBy } from "~/lib/group-by";
 import { cityById } from "./cities";
 import { stationById } from "./metro";
 import { municipalities, regionById, regionName } from "./regions";
@@ -13,7 +14,7 @@ export function placeById(id: string | null) {
 
 /** Two municipalities are called Byala; the province tells them apart. */
 const sharedNames = new Set(
-  [...Map.groupBy(municipalities, (region) => region.nameBg).values()]
+  [...groupBy(municipalities, (region) => region.nameBg).values()]
     .filter((same) => same.length > 1)
     .flatMap((same) => same.map((region) => region.id)),
 );

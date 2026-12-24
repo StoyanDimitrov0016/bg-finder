@@ -27,7 +27,7 @@ interface DailyPageProps {
   day: string;
   /** The last challenge played, today's or an earlier one. */
   record: DailyRecord | null;
-  /** Midnight passed with no game or result on screen. */
+  /** Midnight passed while no game was on. */
   onNewDay: (day: string) => void;
 }
 
@@ -44,7 +44,7 @@ export function DailyPage({ day, record, onNewDay }: DailyPageProps) {
 
   const lookAtDate = useEffectEvent(() => {
     const today = dayOf(Date.now());
-    if (today !== day && state.phase === "setup") {
+    if (today !== day && state.phase !== "playing") {
       onNewDay(today);
     }
   });

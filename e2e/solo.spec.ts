@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { button, controlTime, moveTimeTo, skipRound } from "./helpers";
+import { button, controlTime, moveTimeBy, moveTimeTo, skipRound } from "./helpers";
 
 test("a short round, its missed places, and the menu as it was", async ({ page }) => {
   await controlTime(page);
@@ -78,4 +78,27 @@ test("missing satellite images are explained", async ({ page }) => {
   await expect(page.getByText("The satellite images aren't loading")).toBeVisible({
     timeout: 20_000,
   });
+});
+
+test("a link with a mode its level doesn't have still starts a game", async ({ page }) => {
+  await page.goto("/?level=cities&mode=route&pop=50000");
+  await expect(page).toHaveURL(/mode=find/);
+  await button(page, "Start").click();
+  await expect(button(page, "Drop a pin")).toBeVisible();
+});
+
+test("a reload gives no time back", async ({ page }) => {
+  await controlTime(page);
+  await page.goto("/?level=provinces&mode=all&time=60");
+  await button(page, "Start").click();
+  await moveTimeBy(page, 3_000);
+  await page.getByRole("textbox").fill("Varna");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("header")).toContainText("1/28");
+
+  await moveTimeBy(page, 30_000);
+  await expect(page.locator("header")).toContainText(/0:2\d/);
+  await page.reload();
+  await button(page, "Continue").click();
+  await expect(page.locator("header")).toContainText(/0:2\d/);
 });

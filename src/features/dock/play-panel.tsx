@@ -122,7 +122,7 @@ function TriesDots({ tries }: { tries: number }) {
 /** The reaction to the last answer: it fades after a moment unless it's `sticky`. */
 function FeedbackText({ line }: { line: FeedbackLine | null }) {
   return (
-    <div className="relative flex-1 text-center text-sm font-medium">
+    <output className="relative block flex-1 text-center text-sm font-medium">
       <AnimatePresence mode="popLayout">
         {line && (
           <motion.div
@@ -139,6 +139,6 @@ function FeedbackText({ line }: { line: FeedbackLine | null }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </output>
   );
 }

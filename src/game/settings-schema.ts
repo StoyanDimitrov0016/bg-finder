@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CITY_TIERS } from "~/data/city-tiers";
 import type { MetroLine } from "~/data/metro";
 import type { Level } from "~/data/regions";
+import { modesFor } from "./modes";
 import { type MetroStyle, type Mode, ROUND_SIZES, type Settings } from "./state";
 
 /*
@@ -30,8 +31,7 @@ export const RoundSizeSchema = z.literal(ROUND_SIZES);
 export const TierSchema = z.literal(CITY_TIERS);
 export const MetroStyleSchema = z.enum(STYLES);
 
-/** Complete settings, as a room's host sends them. */
-export const SettingsSchema: z.ZodType<Settings> = z.object({
+const FieldsSchema = z.object({
   level: LevelSchema,
   provinces: z.array(ProvinceIdSchema).max(28),
   lines: z.array(MetroLineSchema).max(LINES.length),
@@ -42,3 +42,9 @@ export const SettingsSchema: z.ZodType<Settings> = z.object({
   freeView: z.boolean(),
   metroStyle: MetroStyleSchema,
 });
+
+/** Complete settings, as a room's host sends them. */
+export const SettingsSchema: z.ZodType<Settings> = FieldsSchema.refine(
+  ({ level, mode }) => modesFor(level).includes(mode),
+  "This level doesn't have this mode",
+);
