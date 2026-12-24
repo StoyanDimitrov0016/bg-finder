@@ -30,7 +30,11 @@ export default defineConfig({
       ? null
       : [
           // Reads cloudflare.config.ts; runs dev and preview in the Workers runtime.
-          cloudflare({ viteEnvironment: { name: "ssr" } }),
+          cloudflare({
+            viteEnvironment: { name: "ssr" },
+            // The browser tests start with no rooms and none of the day's limits used up.
+            persistState: !process.env.E2E,
+          }),
           tanstackStart({
             server: { entry: "./server/index.ts" },
             router: { generatedRouteTree: "route-tree.gen.ts" },

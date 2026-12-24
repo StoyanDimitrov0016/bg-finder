@@ -23,6 +23,7 @@ export default defineConfig({
   webServer: {
     command: `pnpm vite build && pnpm vite preview --port ${PORT} --strictPort`,
     port: PORT,
+    env: { E2E: "1" },
     timeout: 120_000,
     reuseExistingServer: false,
   },

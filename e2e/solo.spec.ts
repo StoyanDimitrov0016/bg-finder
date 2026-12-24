@@ -92,6 +92,8 @@ test("a reload gives no time back", async ({ page }) => {
   await page.goto("/?level=provinces&mode=all&time=60");
   await button(page, "Start").click();
   await moveTimeBy(page, 3_000);
+  // Answers count once the 3-2-1 is over and the clock runs.
+  await expect(page.locator("header")).toContainText(/0:5\d/);
   await page.getByRole("textbox").fill("Varna");
   await page.keyboard.press("Enter");
   await expect(page.locator("header")).toContainText("1/28");
