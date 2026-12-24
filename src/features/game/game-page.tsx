@@ -7,6 +7,7 @@ import { FriendsPanel } from "~/features/room/friends-panel";
 import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
 import { type SoloRun, forgetSoloRun, loadSoloRun, resumeAction } from "~/game/solo-run";
 import { useLang } from "~/lib/lang-context";
+import { HeaderMenu } from "~/features/shell/header-menu";
 import { GameScreen } from "./game-screen";
 
 /** What the dock shows while no game is on. */
@@ -43,6 +44,7 @@ export function GamePage() {
       onRestart={startGame}
       onQuit={() => dispatch({ type: "quit" })}
       quitLabel={t.quit}
+      headerMenu={<HeaderMenu />}
     >
       {panel === "continue" && unfinished && (
         <ContinuePanel saved={unfinished} onContinue={() => goOn(unfinished)} onNew={startOver} />

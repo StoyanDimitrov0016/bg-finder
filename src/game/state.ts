@@ -19,9 +19,9 @@ type RoundSize = (typeof ROUND_SIZES)[number];
 
 /**
  * "free": played from the menu or in a room. "practice": a round of picked places, such as the
- * ones just missed. Only free games keep a best result.
+ * ones just missed. "daily": the day's challenge. Only free games keep a best result.
  */
-export type GameKind = "free" | "practice";
+export type GameKind = "free" | "practice" | "daily";
 
 export type Point = [number, number];
 

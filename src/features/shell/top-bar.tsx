@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Check, RotateCcw, X } from "lucide-react";
+import type { ReactNode } from "react";
 import { useGame } from "~/game/game-context";
 import { scoreboard } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
@@ -7,6 +8,8 @@ import { useLang } from "~/lib/lang-context";
 import { Brand, HEADER_ROW, LangSwitch } from "./brand";
 
 interface TopBarProps {
+  /** In the header's middle while no game is on. */
+  menu: ReactNode;
   /** Null in a room, where nobody restarts alone. */
   onRestart: (() => void) | null;
   onQuit: () => void;
@@ -14,7 +17,7 @@ interface TopBarProps {
 }
 
 /** The header: the name, the score and clock while playing, and the language switch. */
-export function TopBar({ onRestart, onQuit, quitLabel }: TopBarProps) {
+export function TopBar({ menu, onRestart, onQuit, quitLabel }: TopBarProps) {
   const state = useGame();
   const { t } = useLang();
   const playing = state.phase === "playing";
@@ -39,6 +42,7 @@ export function TopBar({ onRestart, onQuit, quitLabel }: TopBarProps) {
         {/* On a phone, the score needs the room while playing: the pin alone stands in. */}
         <Brand compact={playing} />
 
+        {state.phase === "setup" && menu}
         {playing && (
           <div className="glass flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-sm">
             {!route && (

@@ -28,7 +28,7 @@ export function recordKey(settings: Settings) {
   return round ? `${key}:${round}` : key;
 }
 
-/** Practice is easier than a whole game, and a route has no score to keep. */
+/** Practice is easier than a whole game, the daily keeps its own result, a route has none. */
 export function keepsBest(state: GameState) {
   return state.kind === "free" && !state.route;
 }

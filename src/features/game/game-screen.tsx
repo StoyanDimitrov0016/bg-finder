@@ -18,6 +18,8 @@ interface GameScreenProps {
   /** A room's card: beside the map where there is width for it, else a strip above. */
   aside?: ReactNode;
   mapLocked?: boolean;
+  /** In the header's middle while no game is on. */
+  headerMenu?: ReactNode;
   onRestart: (() => void) | null;
   onQuit: () => void;
   quitLabel: string;
@@ -29,6 +31,7 @@ export function GameScreen({
   children,
   aside = null,
   mapLocked = false,
+  headerMenu = null,
   onRestart,
   onQuit,
   quitLabel,
@@ -68,7 +71,7 @@ export function GameScreen({
       {aside}
       {state.clockPending && <Countdown />}
 
-      <TopBar onRestart={onRestart} onQuit={onQuit} quitLabel={quitLabel} />
+      <TopBar menu={headerMenu} onRestart={onRestart} onQuit={onQuit} quitLabel={quitLabel} />
 
       <Dock panelKey={panelKey} ref={dockRef}>
         {children}

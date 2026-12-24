@@ -1,6 +1,5 @@
 import { placeName } from "~/data/places";
 import { plateLabel } from "~/data/plates";
-import { type Region, regionById, regionName } from "~/data/regions";
 import { type GameState, PIN_RADIUS_KM, type Route } from "~/game/state";
 import { routeFit } from "~/game/graph";
 import { GameStateError } from "~/game/game.errors";
@@ -14,16 +13,10 @@ export interface FeedbackLine {
   nonce: number;
 }
 
-/** How a region is named in messages: with its plate code when playing plates. */
-function describe(region: Region, state: GameState, lang: Lang) {
-  const name = regionName(region, lang);
-  return state.settings.level === "plates" ? `${name} (${plateLabel(region.id)})` : name;
-}
-
-/** A region's, city's or station's name, as messages show it. */
+/** A place's name, as messages show it: with its plate code when playing plates. */
 function nameOf(id: string | null, state: GameState, lang: Lang) {
-  const region = id ? regionById(id) : null;
-  return region ? describe(region, state, lang) : placeName(id, lang);
+  const name = placeName(id, lang);
+  return id && state.settings.level === "plates" ? `${name} (${plateLabel(id)})` : name;
 }
 
 /** How a pinned city round went: distance, the city, and the points it scored. */

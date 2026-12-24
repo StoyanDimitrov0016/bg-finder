@@ -2,6 +2,7 @@ import { Check, Crown, Hourglass, Link as LinkIcon, LogOut, WifiOff } from "luci
 import { useEffect, useState } from "react";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
+import { useCopy } from "~/lib/use-copy";
 import type { PlayerView, RoomView } from "~/room/protocol";
 import { standings } from "~/room/standings";
 import { Avatar } from "./avatar";
@@ -97,35 +98,12 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
 /** The code, big enough to read out, and the link to send. */
 function ShareCode({ code }: { code: string }) {
   const { t } = useLang();
-  const [copied, setCopied] = useState(false);
-
-  useEffect(
-    function clearCopiedMark() {
-      if (!copied) {
-        return;
-      }
-
-      const timer = setTimeout(() => setCopied(false), 1800);
-      return function stopClearing() {
-        clearTimeout(timer);
-      };
-    },
-    [copied],
-  );
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/room/${code}`);
-      setCopied(true);
-    } catch {
-      // The clipboard can be blocked; the code is on screen, and so is the address.
-    }
-  }
+  const { copied, copy } = useCopy();
 
   return (
     <button
       type="button"
-      onClick={() => void copy()}
+      onClick={() => copy(`${window.location.origin}/room/${code}`)}
       title={t.copyLink}
       className="flex shrink-0 items-center gap-2 rounded-xl bg-white/6 px-3 py-2 text-left transition hover:bg-white/12 max-lg:py-1"
     >

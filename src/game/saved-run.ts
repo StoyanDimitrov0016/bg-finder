@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { NewGame } from "./reducer";
 import type { GameState } from "./state";
 
 const ResultSchema = z.object({
@@ -26,4 +27,19 @@ export function savedRunOf(state: GameState): SavedRun {
     results: state.results,
     guesses: state.route?.guesses ?? [],
   };
+}
+
+/** Whether a run is of this deal: an update to the game's data can change what a seed deals. */
+export function runFits(game: NewGame, run: SavedRun) {
+  const answered = Object.keys(run.results);
+  if (game.route) {
+    return run.guesses.every((id) => game.regionIds.includes(id));
+  }
+
+  if (game.settings.mode === "all") {
+    return answered.every((id) => game.queue.includes(id));
+  }
+
+  const asked = new Set(game.queue.slice(0, run.index));
+  return answered.length === asked.size && answered.every((id) => asked.has(id));
 }

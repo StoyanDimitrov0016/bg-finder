@@ -45,7 +45,7 @@ export function ResultPanel() {
 }
 
 /** After a quiz with mistakes: a round of just the places missed. */
-function PractiseMissed() {
+export function PractiseMissed() {
   const state = useGame();
   const dispatch = useGameDispatch();
   const { t } = useLang();

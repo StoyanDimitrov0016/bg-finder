@@ -2,8 +2,8 @@ import { z } from "zod";
 import { readStored, removeStored, writeStored } from "~/lib/storage";
 import type { GameChange } from "./game-context";
 import { dealGame } from "./new-game";
-import type { GameAction, NewGame } from "./reducer";
-import { type SavedRun, SavedRunSchema, savedRunOf } from "./saved-run";
+import type { GameAction } from "./reducer";
+import { SavedRunSchema, runFits, savedRunOf } from "./saved-run";
 import { sameLink } from "./search";
 import { SettingsSchema } from "./settings-schema";
 import type { GameState, Settings } from "./state";
@@ -16,7 +16,7 @@ import type { GameState, Settings } from "./state";
 const RUN_KEY = "solo-run";
 
 const SoloRunSchema = z.object({
-  kind: z.enum(["free", "practice"]),
+  kind: z.enum(["free", "practice", "daily"]),
   settings: SettingsSchema,
   menu: SettingsSchema.nullable(),
   seed: z.number().int(),
@@ -73,21 +73,6 @@ export function loadSoloRun(settings: Settings) {
 
 export function forgetSoloRun() {
   removeStored(RUN_KEY);
-}
-
-/** Whether a run is of this deal: an update to the game's data can change what a seed deals. */
-function runFits(game: NewGame, run: SavedRun) {
-  const answered = Object.keys(run.results);
-  if (game.route) {
-    return run.guesses.every((id) => game.regionIds.includes(id));
-  }
-
-  if (game.settings.mode === "all") {
-    return answered.every((id) => game.queue.includes(id));
-  }
-
-  const asked = new Set(game.queue.slice(0, run.index));
-  return answered.length === asked.size && answered.every((id) => asked.has(id));
 }
 
 /** The action that goes on with a saved game, or null when it can't be dealt any more. */
