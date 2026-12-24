@@ -1,4 +1,4 @@
-import { createRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { GamePage } from "~/features/game/game-page";
 import { ErrorPage } from "~/features/shell/error-page";
 import { type GameChange, GameProvider } from "~/game/game-context";
@@ -10,12 +10,9 @@ import {
   searchFromSettings,
   settingsFromSearch,
 } from "~/game/search";
-import { rootRoute } from "./root";
 
 /** The game itself; its settings live in the search params, so a link opens the same game. */
-export const indexRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/",
+export const Route = createFileRoute("/")({
   validateSearch: GameSearchSchema,
   // The address always names the whole game, so it can be copied as a link at any moment.
   beforeLoad: ({ search }) => {
@@ -30,8 +27,8 @@ export const indexRoute = createRoute({
 });
 
 function Index() {
-  const search = indexRoute.useSearch();
-  const navigate = indexRoute.useNavigate();
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
 
   /** Each tab keeps its settings in its address; the browser remembers the last ones used. */
   function remember({ previous, next, action }: GameChange) {

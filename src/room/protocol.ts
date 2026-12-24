@@ -33,12 +33,9 @@ const ProgressSchema = z.object({
 export type Progress = z.infer<typeof ProgressSchema>;
 
 export const CreateRoomSchema = z.object({ settings: SettingsSchema });
-export const RoomCreatedSchema = z.object({ code: RoomCodeSchema });
 
 /** Why a room couldn't be made: rooms are off, today's are used up, or too many too fast. */
-const CREATE_REFUSALS = ["off", "dayFull", "tooFast", "failed"] as const;
-export type CreateRefusal = (typeof CREATE_REFUSALS)[number];
-export const CreateRefusedSchema = z.object({ refused: z.enum(CREATE_REFUSALS) });
+export type CreateRefusal = "off" | "dayFull" | "tooFast" | "failed";
 
 export const ClientMessageSchema = z.discriminatedUnion("type", [
   // `key` is this browser's secret: whoever knows it is that player, also after a reload.

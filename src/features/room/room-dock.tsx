@@ -118,7 +118,7 @@ function HostLobby({ onLeave }: LeaveProps) {
         >
           <Play className="size-4 fill-current" />
           {t.startForAll}
-          <span className="text-sm font-medium text-emerald-900/70 tabular-nums">· {here}</span>
+          <span className="text-sm font-medium text-emerald-900/70 tabular-nums">({here})</span>
         </button>
       ) : (
         <div className="flex items-center gap-3">
@@ -216,7 +216,8 @@ function Results() {
           {t.leaderboard}
         </div>
         <div className="text-sm text-slate-300">
-          {game.title} · {game.detail}
+          {game.title}
+          <span className="ml-2 text-slate-500">{game.detail}</span>
         </div>
       </div>
       <Leaderboard room={room} you={you} />

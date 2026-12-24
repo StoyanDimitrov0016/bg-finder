@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, Users } from "lucide-react";
 import { useState } from "react";
 import { describeGame } from "~/features/dock/settings-summary";
@@ -7,7 +8,7 @@ import { canStart } from "~/game/setup";
 import type { Strings } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import { CODE_LENGTH, type CreateRefusal, PlayerNameSchema, RoomCodeSchema } from "~/room/protocol";
-import { createRoom } from "./create-room";
+import { openRoom } from "~/room/open-room";
 import { enterRoom, loadGuest, saveGuest } from "./guest";
 import { ProfilePicker } from "./profile-picker";
 
@@ -27,6 +28,7 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
   const { settings } = useGame();
   const { lang, t } = useLang();
   const navigate = useNavigate();
+  const openNewRoom = useServerFn(openRoom);
   const [guest] = useState(() => loadGuest(lang));
   const [profile, setProfile] = useState(guest.profile);
   const [code, setCode] = useState("");
@@ -45,14 +47,15 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
   async function create() {
     setCreating(true);
     setRefused(null);
-    const result = await createRoom(settings);
-    if ("code" in result) {
+    // A failed call, with no connection or an unexpected answer, is a refusal like any other.
+    const result = await openNewRoom({ data: { settings } }).catch(() => null);
+    if (result && "code" in result) {
       goTo(result.code);
       return;
     }
 
     setCreating(false);
-    setRefused(result.refused);
+    setRefused(result?.refused ?? "failed");
   }
 
   return (
@@ -68,7 +71,8 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
           <ArrowLeft className="size-4" />
         </button>
         <span className="truncate text-sm text-slate-300">
-          {game.title} <span className="text-slate-500">· {game.detail}</span>
+          {game.title}
+          <span className="ml-2 text-slate-500">{game.detail}</span>
         </span>
       </div>
 

@@ -30,7 +30,7 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
         title={shown.message}
         className="w-full truncate rounded-lg bg-black/30 px-3 py-2 text-xs text-rose-300"
       >
-        {shown.code && <span className="font-semibold text-rose-200">{shown.code} · </span>}
+        {shown.code && <span className="font-semibold text-rose-200">{shown.code}: </span>}
         {shown.message}
       </code>
       <div className="flex w-full gap-2">

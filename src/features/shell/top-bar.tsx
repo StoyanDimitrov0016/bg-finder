@@ -47,9 +47,8 @@ export function TopBar({ onRestart, onQuit, quitLabel }: TopBarProps) {
                 {correct}
               </span>
             )}
-            <span className="text-slate-500 tabular-nums">
-              {route ? "" : " · "}
-              {answered}/{total} ·
+            <span className="mx-1 text-slate-500 tabular-nums">
+              {answered}/{total}
             </span>
             <span
               className="w-12 text-center text-slate-200 tabular-nums data-low:animate-pulse data-low:text-rose-300"

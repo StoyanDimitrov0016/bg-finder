@@ -115,16 +115,15 @@ export class RoomObject extends DurableObject<Env> {
 
   /** A browser connects. It says who it is in its first message, not in the address. */
   override async fetch() {
-    const { 0: client, 1: server } = new WebSocketPair();
     const refusal = this.#refusal();
-    // A hibernating socket even when refused: one accepted the plain way is billed until its
-    // browser answers the close.
-    this.ctx.acceptWebSocket(server);
     if (refusal) {
-      // A browser can't read a refused handshake, so it is let in just to be told why.
-      server.close(CLOSE_CODES[refusal], refusal);
+      // The Worker tells the browser. A hibernating socket closed before its handshake is over
+      // loses the close, and a plain one would keep this room awake until the browser answers.
+      return new Response(String(CLOSE_CODES[refusal]), { status: 409 });
     }
 
+    const { 0: client, 1: server } = new WebSocketPair();
+    this.ctx.acceptWebSocket(server);
     return new Response(null, { status: 101, webSocket: client });
   }
 

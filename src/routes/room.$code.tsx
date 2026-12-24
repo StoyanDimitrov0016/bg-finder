@@ -1,13 +1,10 @@
-import { createRoute, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { RoomPage } from "~/features/room/room-page";
 import { ErrorPage } from "~/features/shell/error-page";
 import { RoomCodeSchema } from "~/room/protocol";
-import { rootRoute } from "./root";
 
 /** A room, by its code: the link players send each other. */
-export const roomRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/room/$code",
+export const Route = createFileRoute("/room/$code")({
   beforeLoad: ({ params }) => {
     const code = params.code.toUpperCase();
     if (!RoomCodeSchema.safeParse(code).success) {
@@ -23,6 +20,6 @@ export const roomRoute = createRoute({
 });
 
 function Room() {
-  const { code } = roomRoute.useParams();
+  const { code } = Route.useParams();
   return <RoomPage key={code} code={code} />;
 }

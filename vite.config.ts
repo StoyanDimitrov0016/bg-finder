@@ -1,6 +1,7 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -24,10 +25,21 @@ export default defineConfig({
   },
   plugins: [
     tailwindcss(),
+    // The tests need neither the Worker nor the app shell: they run plain functions.
+    process.env.VITEST
+      ? null
+      : [
+          // Reads cloudflare.config.ts; runs dev and preview in the Workers runtime.
+          cloudflare({ viteEnvironment: { name: "ssr" } }),
+          tanstackStart({
+            server: { entry: "./server/index.ts" },
+            router: { generatedRouteTree: "route-tree.gen.ts" },
+            // One static page for every address, built once: Cloudflare serves index.html without
+            // running the Worker, so solo games are free and unlimited.
+            spa: { enabled: true, prerender: { outputPath: "/index" } },
+          }),
+        ],
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),
-    // Reads cloudflare.config.ts; runs dev and preview in the Workers runtime. The tests need no
-    // Worker: the rooms' rules are plain functions.
-    process.env.VITEST ? null : cloudflare(),
   ],
 });

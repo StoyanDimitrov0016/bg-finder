@@ -17,7 +17,7 @@ export interface FeedbackLine {
 /** How a region is named in messages: with its plate code when playing plates. */
 function describe(region: Region, state: GameState, lang: Lang) {
   const name = regionName(region, lang);
-  return state.settings.level === "plates" ? `${plateLabel(region.id)} · ${name}` : name;
+  return state.settings.level === "plates" ? `${name} (${plateLabel(region.id)})` : name;
 }
 
 /** A region's, city's or station's name, as messages show it. */
@@ -49,7 +49,7 @@ function pinnedLine(state: GameState, lang: Lang, t: Strings, nonce: number): Fe
     tone = "bad";
   }
 
-  return { tone, text: parts.join(" · "), sticky: true, nonce };
+  return { tone, text: parts.join(", "), sticky: true, nonce };
 }
 
 /** How direct a route guess was: on a shortest path, one step off, or further. */
@@ -93,7 +93,7 @@ export function feedbackLine(state: GameState, lang: Lang, t: Strings): Feedback
 
   if (feedback.kind === "right" && state.route && feedback.regionId) {
     const { tone, word } = routeTone(state.route, feedback.regionId, t);
-    return { tone, text: `${name} · ${word}`, sticky: false, nonce };
+    return { tone, text: `${name}: ${word}`, sticky: false, nonce };
   }
 
   if (feedback.kind === "right") {

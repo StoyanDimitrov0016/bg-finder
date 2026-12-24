@@ -1,0 +1,6 @@
+# Built files carry a hash of their content in their name, so a browser can use its copy without
+# asking first. Not for a year: an address without a file gets the page instead, with this header
+# too, and that answer has to heal by itself.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

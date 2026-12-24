@@ -2,7 +2,7 @@
 
 ## TanStack Intent skills
 
-The TanStack packages here (Router) ship agent skills inside their npm packages, matched to the
+The TanStack packages here (Router, Start) ship agent skills inside their npm packages, matched to the
 installed version. They are newer than most training data, so before writing or changing code
 that uses one of them, find and read its skill:
 
@@ -31,13 +31,13 @@ Ideas for later live in `docs/future-plans.md`.
 
 ## Stack
 
-Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router,
+Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router and TanStack Start (SPA mode),
 Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. The server is one small Worker for rooms (`src/server/`). Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
 
 ## Deploy
 
 Cloudflare Workers on the free plan: the game is static assets (free and unlimited requests),
-and only `/api/*` runs the Worker and its Durable Objects. When interacting with Cloudflare, use the `cf` CLI, not Wrangler; Cloudflare's
+and only `/api/*` and `/_serverFn/*` run the Worker and its Durable Objects. When interacting with Cloudflare, use the `cf` CLI, not Wrangler; Cloudflare's
 official skills are at github.com/cloudflare/skills. `cloudflare.config.ts` is the config (no
 Wrangler file); `cf init` can't set up TanStack Router projects, so it was written by hand.
 `pnpm deploy` runs the checks, then `cf deploy`.
@@ -95,6 +95,25 @@ mountain; panning stops just past it. In "find" rounds a
 click snaps to the nearest station within a few dozen pixels, with a ring showing which before
 the click: there is no free pin.
 
+## TanStack Start
+
+Start gives the app its document, its routes and server functions. It runs in SPA mode: the build
+renders one empty page (`src/routes/__root.tsx`), saved as `index.html`, and Cloudflare serves it
+for every address without running the Worker. Keep it that way: rendering pages on the server
+would spend the day's Worker requests on visits, and solo games must work when they run out. So:
+
+- the root route is `ssr: false`: routes and components may read localStorage and `window`, but
+  the root's `Document` may not, because it is rendered during the build;
+- for something the browser asks the server, write a server function (`src/room/open-room.ts`),
+  not a new `/api` path. Start checks its input with the schema and refuses calls from other
+  sites. The handler gets what it needs from the Worker through `ServerContext`;
+- `/api/rooms/<code>` stays a plain path in the Worker's own entry (`src/server/index.ts`): it is
+  a WebSocket passed on to a Durable Object, which Start has nothing for;
+- load a heavy component with the router's `lazyRouteComponent`, not React's `lazy`: it reloads
+  the page once when a deploy has replaced the file under an open tab;
+- `public/_headers` sets how long browsers keep built files; the comment there says why not longer;
+- leave `verbatimModuleSyntax` off: Start's docs warn it pulls server code into the browser.
+
 ## Rooms
 
 Guests race in a room at `/room/<code>`, without accounts. Everyone deals the same game from the
@@ -108,12 +127,14 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   limit, and `limits.test.ts` checks that a full day of rooms at their caps stays in the free
   plan. (Someone set on using up the day's requests still can, from many addresses.)
 - `src/server/`: its own TypeScript project, with Workers types. `index.ts` is the Worker (checks
-  the Origin and rate limits, opens rooms), `room-object.ts` one room (hibernating WebSockets,
+  the rate limits, opens rooms, connects players, and hands the rest to Start), `room-object.ts` one room (hibernating WebSockets,
   storage and the alarm), `room-quota.ts` counts the day's rooms. A player's live progress rides
   on their connection's attachment, not in storage, because writes are the scarcest quota.
 - `src/features/room/`: `use-room-connection.ts` keeps the socket, `room-context.tsx` brings the
   game in line with the room and reports back, `guest.ts` is who this browser is and its run in
   progress (so a reload goes on where it was).
+- To turn a connection away, a room answers with a close code and the Worker closes the socket
+  with it. A hibernating socket closed before its handshake is over never tells the browser.
 - `ROOMS` in `cloudflare.config.ts` is the off switch: anything but `"on"` closes the rooms.
 - Dev and preview run the real Worker and Durable Objects locally; open a second browser profile
   for a second player (two tabs of one profile are the same guest).
@@ -150,8 +171,8 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
 - Tests (`pnpm test`, Vitest): only where state is orchestrated, the reducer's transitions,
   dealing and resuming, the rooms' rules, links, metro routes and answer matching. Components aren't tested.
 - `src/data/places.ts`: one name lookup across regions, cities and stations, for the dock.
-- Routing is TanStack Router with code-based routes (`src/router.tsx`, `src/routes/`); no
-  generated route tree. The game is the `/` route; its settings live in typed search params
+- Routing is TanStack Router with file-based routes in `src/routes/`; TanStack Start generates
+  `src/route-tree.gen.ts` from them in dev and build (never edit it). The game is the `/` route; its settings live in typed search params
   (`src/game/search.ts`, a Zod schema: `?level=cities&mode=find&pop=100000&view=near`,
   `?level=metro&mode=name&map=satellite`), so each tab keeps its own and a link opens the same
   game. Anything a link should reproduce belongs in `Settings` and this schema (the metro map

@@ -13,7 +13,8 @@ moved onto the account. Accounts also put players on leaderboards.
 ## Order of work
 
 1. **Done:** TanStack Router, with the game's settings in typed search params (`src/game/search.ts`).
-2. **Done:** the app on Cloudflare, with a small Worker and Durable Objects.
+2. **Done:** the app on Cloudflare, with a small Worker, Durable Objects and TanStack Start for
+   server functions.
 3. **Done:** rooms for guests (see "Rooms" in `AGENTS.md`).
 4. Progression for guests, kept in the browser (below).
 5. Accounts with Google sign-in, which take over the guest's progress.

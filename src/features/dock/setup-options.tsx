@@ -73,7 +73,8 @@ function AreaOption() {
 
   return (
     <span className="truncate text-slate-300">
-      {t.wholeCountry} · {placeCount(settings)}
+      {t.wholeCountry}
+      <span className="ml-1.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
     </span>
   );
 }
@@ -86,8 +87,9 @@ function PickedProvinces() {
   if (settings.provinces.length === 0) {
     return (
       <span className="truncate text-slate-300">
-        {t.wholeCountry} · {placeCount(settings)}
-        <span className="text-emerald-300/80"> · {t.pickOnMap}</span>
+        {t.wholeCountry}
+        <span className="ml-1.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
+        <span className="ml-2.5 text-emerald-300/80">{t.pickOnMap}</span>
       </span>
     );
   }
@@ -99,7 +101,8 @@ function PickedProvinces() {
       className="flex min-w-0 items-center gap-1.5 rounded-full bg-emerald-400/15 py-1 pr-2 pl-3 text-emerald-200 transition hover:bg-emerald-400/25"
     >
       <span className="truncate">
-        {provincesLabel(settings, lang, t)} · {placeCount(settings)}
+        {provincesLabel(settings, lang, t)}
+        <span className="ml-1.5 text-emerald-300/70 tabular-nums">{placeCount(settings)}</span>
       </span>
       <X className="size-3.5 shrink-0" />
     </button>

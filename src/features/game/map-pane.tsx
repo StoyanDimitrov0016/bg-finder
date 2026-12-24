@@ -1,15 +1,13 @@
-import { Suspense, lazy } from "react";
+import { lazyRouteComponent } from "@tanstack/react-router";
+import { Suspense } from "react";
 import { BulgariaMap } from "~/features/map/bulgaria-map";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { metroView } from "~/game/metro-view";
 import { mapView } from "~/game/view";
 import { useLang } from "~/lib/lang-context";
 
-// Leaflet only loads once the metro level needs it.
-const MetroMap = lazy(async () => {
-  const module = await import("~/features/metro/metro-map");
-  return { default: module.MetroMap };
-});
+// Leaflet only loads once the metro level needs it; see lazy-satellite.ts on the loader.
+const MetroMap = lazyRouteComponent(() => import("~/features/metro/metro-map"), "MetroMap");
 
 interface MapPaneProps {
   /** Naming a city from its image needs no map. */

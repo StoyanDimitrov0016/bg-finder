@@ -1,16 +1,11 @@
 import { ZoomOut } from "lucide-react";
-import { Suspense, lazy } from "react";
+import { Suspense } from "react";
 import type { City } from "~/data/cities";
 import { MAX_TRIES } from "~/game/state";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { useLang } from "~/lib/lang-context";
 import { MapChip } from "~/ui/map-chip";
-
-// Leaflet only loads once a satellite round needs it.
-const SatelliteView = lazy(async () => {
-  const module = await import("./satellite-view");
-  return { default: module.SatelliteView };
-});
+import { SatelliteView } from "./lazy-satellite";
 
 interface CityPaneProps {
   city: City;

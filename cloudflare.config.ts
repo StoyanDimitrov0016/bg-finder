@@ -14,7 +14,7 @@ export default defineConfig({
     assets: {
       // The router owns every path: unknown ones get index.html, and the app shows its 404.
       notFoundHandling: "single-page-application",
-      runWorkerFirst: ["/api/*"],
+      runWorkerFirst: ["/api/*", "/_serverFn/*"],
     },
     env: {
       // Anything but "on" closes the rooms; solo games don't need them.

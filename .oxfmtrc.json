@@ -10,6 +10,7 @@
   "ignorePatterns": [
     "dist",
     "src/data/bulgaria.json",
+    "src/route-tree.gen.ts",
     "src/data/plate-series.json",
     "data/raw",
     "pnpm-lock.yaml"

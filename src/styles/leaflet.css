@@ -1,9 +1,10 @@
-/* Leaflet's credit line, toned down to match the dark theme. */
-.leaflet-container {
+/* Dark while its images load. `:root` outranks Leaflet's own style, which loads later. */
+:root .leaflet-container {
   background: var(--color-ink);
   font-family: inherit;
 }
 
+/* Leaflet's credit line, toned down to match the dark theme. */
 .leaflet-control-attribution.leaflet-control {
   background: rgb(11 18 32 / 0.7);
   color: #94a3b8;

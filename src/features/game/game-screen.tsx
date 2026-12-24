@@ -1,6 +1,7 @@
-import { type CSSProperties, type ReactNode, useRef } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { Dock } from "~/features/dock/dock";
 import { CityPane } from "~/features/satellite/city-pane";
+import { warmUpSatellite } from "~/features/satellite/lazy-satellite";
 import { Countdown } from "~/features/shell/countdown";
 import { TopBar } from "~/features/shell/top-bar";
 import { useGame } from "~/game/game-context";
@@ -37,6 +38,17 @@ export function GameScreen({
   const dockRef = useRef<HTMLDivElement | null>(null);
   const dockHeight = useElementHeight({ ref: dockRef });
   const { city, mapHidden, framed } = screenLayout(state);
+  const { level, mode } = state.settings;
+  const usesSatellite = level === "cities" && mode !== "all";
+
+  useEffect(
+    function prepareSatellite() {
+      if (usesSatellite) {
+        warmUpSatellite();
+      }
+    },
+    [usesSatellite],
+  );
 
   return (
     <main className="bg-ink relative h-dvh w-full overflow-hidden text-slate-100">

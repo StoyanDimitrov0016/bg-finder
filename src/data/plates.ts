@@ -98,9 +98,9 @@ function plateCodes(provinceId: string) {
   return PLATE_CODES[provinceId] ?? [];
 }
 
-/** All of a province's codes as one label, such as "С · СА · СВ". */
+/** All of a province's codes as one label, such as "С, СА, СВ". */
 export function plateLabel(provinceId: string) {
-  return plateCodes(provinceId).join(" · ");
+  return plateCodes(provinceId).join(", ");
 }
 
 function pick<T>(items: T[], next: () => number, what: string): T {

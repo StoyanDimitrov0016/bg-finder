@@ -30,12 +30,12 @@ function areaLabel(settings: Settings, lang: Lang, t: Strings) {
 export function describeGame(settings: Settings, lang: Lang, t: Strings) {
   const limit = timeLimitsFor(settings).length > 0 ? settings.timeLimit : null;
   return {
-    title: `${t[settings.level]} · ${t[MODE_TITLES[settings.mode]]}`,
+    title: `${t[settings.level]}: ${t[MODE_TITLES[settings.mode]]}`,
     detail: [
-      `${areaLabel(settings, lang, t)} · ${placeCount(settings)}`,
+      `${areaLabel(settings, lang, t)}: ${placeCount(settings)}`,
       limit ? `${limit / 60}′` : null,
     ]
       .filter((part) => part !== null)
-      .join(" · "),
+      .join(", "),
   };
 }

@@ -106,7 +106,7 @@ export function QuizResult() {
         ) : (
           previous && (
             <span className="text-slate-400">
-              {t.best}: {bestText} · {formatTime(previous.ms)}
+              {t.best}: {bestText}, {formatTime(previous.ms)}
             </span>
           )
         )}
