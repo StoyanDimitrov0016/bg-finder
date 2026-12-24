@@ -73,7 +73,6 @@ export function DailyPage({ day, record, onNewDay }: DailyPageProps) {
     >
       {panel === "intro" && (
         <DailyPanel
-          day={day}
           settings={state.settings}
           streak={currentStreak(record, day)}
           started={started}

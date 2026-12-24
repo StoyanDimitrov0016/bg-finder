@@ -7,7 +7,7 @@ import { StatusPage } from "./status-page";
 /**
  * Shown when the game page fails to render. It sits inside the root layout, so the header and
  * the language stay; the game's own state is what failed, so it isn't used here. An AppError
- * brings its own description and code; anything else gets the general hint.
+ * brings its own description and code; anything else shows just the title.
  */
 export function ErrorPage({ error, reset }: ErrorComponentProps) {
   const { lang, t } = useLangOrSaved();
@@ -24,7 +24,7 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
     <StatusPage
       icon={<TriangleAlert className="size-8 text-amber-300" />}
       title={t.errorTitle}
-      hint={shown.description ?? t.errorHint}
+      hint={shown.description}
     >
       <code
         title={shown.message}

@@ -11,7 +11,7 @@ export function MetroLegend({ label, playing }: MetroLegendProps) {
   return (
     <ul
       aria-label={label}
-      className="glass pointer-events-none absolute top-3 right-3 z-1000 flex flex-col items-start gap-1.5 rounded-2xl p-2 pr-3 text-xs font-semibold text-slate-100"
+      className="glass keyboard:hidden pointer-events-none absolute top-3 right-3 z-1000 flex flex-col items-start gap-1.5 rounded-2xl p-2 pr-3 text-xs font-semibold text-slate-100"
     >
       <span
         aria-hidden="true"

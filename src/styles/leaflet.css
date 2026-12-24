@@ -4,6 +4,13 @@
   font-family: inherit;
 }
 
+/* A phone zooms with two fingers; the buttons would cover the little map there is. */
+@media (max-width: 40rem), (orientation: landscape) and (max-height: 520px) {
+  .leaflet-control-zoom {
+    display: none;
+  }
+}
+
 /* Leaflet's credit line, toned down to match the dark theme. */
 .leaflet-control-attribution.leaflet-control {
   background: rgb(11 18 32 / 0.7);

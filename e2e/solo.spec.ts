@@ -38,6 +38,8 @@ test("the daily challenge counts once a day and builds a streak", async ({ page 
   await moveTimeTo(page, "2030-06-06T10:00:00Z");
   await page.reload();
   await page.getByRole("link", { name: /Daily/ }).click();
+  // The home menu has a Start of its own.
+  await expect(page.getByText("one try")).toBeVisible();
   await button(page, "Start").click();
   await skipRound(page);
   await expect(page.getByText("1 day in a row")).toBeVisible();

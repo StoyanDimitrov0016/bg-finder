@@ -18,7 +18,7 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
   const { t } = useLang();
 
   return (
-    <ol className="flex max-h-[38dvh] flex-col gap-1 overflow-y-auto">
+    <ol aria-label={t.leaderboard} className="flex max-h-[38dvh] flex-col gap-1 overflow-y-auto">
       {standings(room.players).map(({ player, run, place }, index) => (
         <motion.li
           key={player.id}

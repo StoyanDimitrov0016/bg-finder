@@ -43,8 +43,8 @@ test("two friends play a round, one of them through a reload", async ({ page, br
   await button(page, "Give up").first().click();
   await expect(page.getByText("Waiting for the others")).toBeVisible();
   await button(friend, "Give up").first().click();
-  await expect(page.getByText("Leaderboard")).toBeVisible();
-  await expect(friend.getByText("Leaderboard")).toBeVisible();
+  await expect(page.getByLabel("Leaderboard")).toBeVisible();
+  await expect(friend.getByLabel("Leaderboard")).toBeVisible();
   await other.close();
 });
 

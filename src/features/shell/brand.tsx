@@ -33,7 +33,7 @@ export function LangSwitch() {
             type="button"
             aria-pressed={lang === option}
             onClick={() => setLang(option)}
-            className="rounded-full px-2.5 py-1 text-slate-400 uppercase transition hover:text-white aria-pressed:bg-white/12 aria-pressed:text-white"
+            className="tap-area rounded-full px-2.5 py-1 text-slate-400 uppercase transition hover:text-white aria-pressed:bg-white/12 aria-pressed:text-white"
           >
             {option === "bg" ? "БГ" : "EN"}
           </button>

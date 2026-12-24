@@ -4,7 +4,8 @@ import { Brand, HEADER_ROW, LangSwitch } from "./brand";
 interface StatusPageProps {
   icon: ReactNode;
   title: string;
-  hint: string;
+  /** Only what the title and the buttons don't say. */
+  hint?: string | null;
   /** Below the text: details and the ways out. */
   children: ReactNode;
 }
@@ -13,7 +14,7 @@ interface StatusPageProps {
  * A page with the app's header and one centred card, for when there is no game to show: an
  * error or an unknown address.
  */
-export function StatusPage({ icon, title, hint, children }: StatusPageProps) {
+export function StatusPage({ icon, title, hint = null, children }: StatusPageProps) {
   return (
     <main className="bg-ink relative grid h-dvh grid-cols-[minmax(0,1fr)] content-center justify-items-center px-4 text-slate-100">
       <header className="absolute inset-x-0 top-0">
@@ -27,7 +28,7 @@ export function StatusPage({ icon, title, hint, children }: StatusPageProps) {
         {icon}
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-semibold">{title}</h2>
-          <p className="text-sm text-slate-400">{hint}</p>
+          {hint && <p className="text-sm text-slate-400">{hint}</p>}
         </div>
         {children}
       </div>

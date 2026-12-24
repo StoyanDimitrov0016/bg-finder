@@ -1,4 +1,4 @@
-import { Lock, LockOpen, X } from "lucide-react";
+import { Lock, LockOpen, MousePointerClick, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { CITY_TIERS } from "~/data/city-tiers";
 import { type MetroLine, lines } from "~/data/metro";
@@ -86,10 +86,13 @@ function PickedProvinces() {
 
   if (settings.provinces.length === 0) {
     return (
-      <span className="truncate text-slate-300">
-        {t.wholeCountry}
+      <span className="flex min-w-0 items-center text-slate-300">
+        <span className="truncate">{t.wholeCountry}</span>
         <span className="ml-1.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
-        <span className="ml-2.5 text-emerald-300/80">{t.pickOnMap}</span>
+        <span className="ml-3 flex shrink-0 items-center gap-1 text-emerald-300/80">
+          <MousePointerClick className="size-3.5" />
+          {t.pickOnMap}
+        </span>
       </span>
     );
   }
@@ -125,7 +128,7 @@ function LinePicker() {
           type="button"
           aria-pressed={isPlayed(line.id)}
           onClick={() => change(toggleLine(settings, line.id))}
-          className="flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-1 text-xs font-semibold text-slate-500 opacity-60 transition hover:bg-white/8 aria-pressed:border-white/25 aria-pressed:text-slate-100 aria-pressed:opacity-100 @md:px-2.5"
+          className="tap-area flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-1 text-xs font-semibold text-slate-500 opacity-60 transition hover:bg-white/8 aria-pressed:border-white/25 aria-pressed:text-slate-100 aria-pressed:opacity-100 @md:px-2.5"
         >
           <span className="h-1 w-2 rounded-full @md:w-3" style={{ backgroundColor: line.color }} />
           {line.id}

@@ -55,7 +55,7 @@ export function PlayPanel() {
           className="btn-primary flex items-center justify-center gap-2 py-3"
         >
           <MapPin className="size-4" />
-          {t.confirmPin}
+          {state.pin ? t.confirmPin : t.placePin}
         </button>
       )}
 

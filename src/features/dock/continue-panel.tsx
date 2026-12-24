@@ -1,4 +1,4 @@
-import { Play } from "lucide-react";
+import { Play, Target } from "lucide-react";
 import type { SoloRun } from "~/game/solo-run";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
@@ -20,10 +20,12 @@ export function ContinuePanel({ saved, onContinue, onNew }: ContinuePanelProps) 
   return (
     <div className="flex flex-col gap-3 text-center">
       <div className="flex flex-col items-center gap-1 py-1">
-        <div className="text-xs font-medium tracking-wider text-slate-400 uppercase">
-          {saved.kind === "practice" ? t.unfinishedPractice : t.unfinishedGame}
+        <div className="flex items-center gap-2 text-xl font-semibold text-white">
+          {saved.kind === "practice" && (
+            <Target className="size-5 text-amber-200" aria-label={t.practice} />
+          )}
+          {game.title}
         </div>
-        <div className="text-xl font-semibold text-white">{game.title}</div>
         <div className="text-sm text-slate-300 tabular-nums">
           {answered}/{saved.total}, {formatTime(saved.elapsedMs)}
         </div>

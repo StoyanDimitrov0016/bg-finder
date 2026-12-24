@@ -24,10 +24,10 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel }: TopBarProps) {
   const route = state.route;
   const { answered, total, correct, progress, clockMs, lowTime } = scoreboard(state);
   const iconButton =
-    "grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white";
+    "tap-area grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white";
 
   return (
-    <header className="absolute inset-x-0 top-0 z-10">
+    <header className="short:keyboard:hidden absolute inset-x-0 top-0 z-10">
       {playing && (
         <div className="h-0.5 bg-white/5">
           <motion.div

@@ -3,11 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { Fragment } from "react";
 import { placeName } from "~/data/places";
 import type { Route } from "~/game/state";
+import type { Strings } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 
 interface RouteResultProps {
   route: Route;
-  title: string;
+  title: keyof Strings | null;
 }
 
 /** A finished route: how many guesses it took against the shortest way, which is spelled out. */
@@ -18,7 +19,11 @@ export function RouteResult({ route, title }: RouteResultProps) {
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      <div className="text-sm font-medium tracking-wider text-slate-400 uppercase">{title}</div>
+      {title && (
+        <div className="text-sm font-medium tracking-wider text-slate-400 uppercase">
+          {t[title]}
+        </div>
+      )}
       <motion.div
         className="flex items-baseline gap-2 text-5xl font-bold text-white tabular-nums"
         initial={{ scale: 0.6, opacity: 0 }}

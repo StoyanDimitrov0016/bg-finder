@@ -44,7 +44,7 @@ export function Segmented<T extends string | number>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option.value)}
-            className="relative min-w-0 flex-auto rounded-lg px-2 py-1.5 text-sm font-medium whitespace-nowrap text-slate-400 transition-colors group-data-sm/seg:rounded-md group-data-sm/seg:py-1 group-data-sm/seg:text-xs hover:text-slate-100 aria-pressed:text-white @max-md:px-1 @max-md:text-[13px] @md:px-3 @md:group-data-sm/seg:px-2"
+            className="tap-area min-w-8 flex-auto rounded-lg px-2 py-1.5 text-sm font-medium whitespace-nowrap text-slate-400 transition-colors group-data-sm/seg:rounded-md group-data-sm/seg:py-1 group-data-sm/seg:text-xs hover:text-slate-100 aria-pressed:text-white @max-md:px-1 @max-md:text-[13px] @md:px-3 @md:group-data-sm/seg:px-2"
           >
             {active && (
               <motion.span

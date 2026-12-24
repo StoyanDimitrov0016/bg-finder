@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
+import { Clock, RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
 import { AwardLine } from "~/features/progress/award-line";
 import { summarize } from "~/game/engine";
 import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
@@ -20,7 +20,7 @@ export function ResultPanel() {
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      {route ? <RouteResult route={route} title={t[routeOutcome(state)]} /> : <QuizResult />}
+      {route ? <RouteResult route={route} title={routeOutcome(state)} /> : <QuizResult />}
       <AwardLine />
       {!route && <PractiseMissed />}
 
@@ -67,7 +67,7 @@ export function PractiseMissed() {
     <button
       type="button"
       onClick={practise}
-      className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/8 py-3 font-medium text-amber-200 transition hover:bg-amber-300/15"
+      className="short:py-2 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/8 py-3 font-medium text-amber-200 transition hover:bg-amber-300/15"
     >
       <Target className="size-4" />
       {t.practiseMissed}
@@ -82,7 +82,7 @@ export function PractiseMissed() {
 export function QuizResult() {
   const state = useGame();
   const { t } = useLang();
-  const { summary, scored, percent, title } = quizOutcome(state);
+  const { summary, scored, title } = quizOutcome(state);
   const previous = state.best?.previous ?? null;
   const improved = state.best?.improved ?? false;
   const bestText = scored
@@ -91,7 +91,11 @@ export function QuizResult() {
 
   return (
     <>
-      <div className="text-sm font-medium tracking-wider text-slate-400 uppercase">{t[title]}</div>
+      {title && (
+        <div className="text-sm font-medium tracking-wider text-slate-400 uppercase">
+          {t[title]}
+        </div>
+      )}
       <motion.div
         className="text-5xl font-bold text-white tabular-nums"
         initial={{ scale: 0.6, opacity: 0 }}
@@ -112,12 +116,10 @@ export function QuizResult() {
       </motion.div>
 
       <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-300">
-        {scored && summary.averageKm !== null ? (
+        {scored && summary.averageKm !== null && (
           <span>
             {Math.round(summary.averageKm)} {t.km} {t.averageOff}
           </span>
-        ) : (
-          <span>{percent}%</span>
         )}
         {scored && (
           <span>
@@ -129,8 +131,9 @@ export function QuizResult() {
             {summary.firstTry} {t.firstTry}
           </span>
         )}
-        <span>
-          {t.time} {formatTime(summary.elapsedMs)}
+        <span className="flex items-center gap-1.5 tabular-nums">
+          <Clock className="size-3.5 text-slate-500" aria-label={t.time} />
+          {formatTime(summary.elapsedMs)}
         </span>
       </div>
 

@@ -7,7 +7,6 @@ import { useLang } from "~/lib/lang-context";
 import { useCopy } from "~/lib/use-copy";
 
 interface DailyPanelProps {
-  day: string;
   settings: Settings;
   /** Days in a row so far. */
   streak: number;
@@ -17,14 +16,8 @@ interface DailyPanelProps {
 }
 
 /** The day's challenge before it is played: what it asks today, and the streak at stake. */
-export function DailyPanel({ day, settings, streak, started, onPlay }: DailyPanelProps) {
+export function DailyPanel({ settings, streak, started, onPlay }: DailyPanelProps) {
   const { lang, t } = useLang();
-  const date = new Intl.DateTimeFormat(lang === "bg" ? "bg-BG" : "en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  }).format(Date.parse(day));
 
   return (
     <div className="flex flex-col gap-3 text-center">
@@ -35,8 +28,7 @@ export function DailyPanel({ day, settings, streak, started, onPlay }: DailyPane
         <div className="text-xl font-semibold text-white">
           {describeGame(settings, lang, t).title}
         </div>
-        <div className="text-sm text-slate-300 first-letter:uppercase">{date}</div>
-        <div className="text-sm text-balance text-slate-400">{t.dailyHint}</div>
+        <div className="text-sm text-slate-400">{t.dailyHint}</div>
         {streak > 0 && <Streak days={streak} />}
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
@@ -66,14 +58,14 @@ export function DailyResult({ record, settings }: DailyResultProps) {
   const { title } = describeGame(settings, lang, t);
 
   return (
-    <div className="flex flex-col gap-3 text-center">
-      <div className="flex flex-col items-center gap-2 py-1">
+    <div className="short:gap-2 flex flex-col gap-3 text-center">
+      <div className="short:gap-1.5 short:py-0 flex flex-col items-center gap-2 py-1">
         <div className="text-xs font-medium tracking-wider text-slate-400 uppercase">
           {t.dailyTitle}
         </div>
-        <div className="text-5xl font-bold text-white tabular-nums">
+        <div className="short:text-3xl text-5xl font-bold text-white tabular-nums">
           {rightAnswers(record)}
-          <span className="text-2xl text-slate-500"> / {record.marks.length}</span>
+          <span className="short:text-lg text-2xl text-slate-500"> / {record.marks.length}</span>
         </div>
         <Marks marks={record.marks} />
         {record.points !== null && (
@@ -82,17 +74,16 @@ export function DailyResult({ record, settings }: DailyResultProps) {
           </div>
         )}
         <Streak days={record.streak} />
-        <div className="text-xs text-slate-500">{t.dailyNext}</div>
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <BackToMenu />
         <button
           type="button"
           onClick={() => copy(shareText(record, title, window.location.href))}
-          className="btn-primary flex items-center justify-center gap-2 py-3"
+          className="btn-primary short:py-2 flex items-center justify-center gap-2 py-3"
         >
           {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
-          {copied ? t.copied : t.share}
+          {copied ? t.linkCopied : t.share}
         </button>
       </div>
     </div>
@@ -102,7 +93,7 @@ export function DailyResult({ record, settings }: DailyResultProps) {
 function BackToMenu() {
   const { t } = useLang();
   return (
-    <Link to="/" className="btn-quiet flex items-center justify-center gap-2 px-4 py-3">
+    <Link to="/" className="btn-quiet short:py-2 flex items-center justify-center gap-2 px-4 py-3">
       <ArrowLeft className="size-4" />
       {t.menu}
     </Link>

@@ -159,13 +159,12 @@ function GuestLobby() {
 /** This player's own result, once they are done. */
 function OwnResult() {
   const state = useGame();
-  const { t } = useLang();
   if (state.phase !== "done") {
     return null;
   }
 
   return state.route ? (
-    <RouteResult route={state.route} title={t[routeOutcome(state)]} />
+    <RouteResult route={state.route} title={routeOutcome(state)} />
   ) : (
     <QuizResult />
   );
@@ -212,9 +211,6 @@ function Results() {
   return (
     <div className="flex flex-col gap-3">
       <div className="text-center">
-        <div className="text-xs font-medium tracking-wider text-slate-400 uppercase">
-          {t.leaderboard}
-        </div>
         <div className="text-sm text-slate-300">
           {game.title}
           <span className="ml-2 text-slate-500">{game.detail}</span>

@@ -32,7 +32,8 @@ export function countdownLeft(state: GameState) {
 /** How a finished quiz went, for the result panel. */
 export function quizOutcome(state: GameState) {
   const summary = summarize(state, state.endedAt ?? 0);
-  let title: "allFound" | "timeUp" | "done" = state.endReason === "timeUp" ? "timeUp" : "done";
+  // Only what the score doesn't say by itself.
+  let title: "allFound" | "timeUp" | null = state.endReason === "timeUp" ? "timeUp" : null;
   if (summary.correct === summary.total) {
     title = "allFound";
   }
@@ -41,16 +42,15 @@ export function quizOutcome(state: GameState) {
     summary,
     // Pinned city games are scored in points; the rest count right answers.
     scored: isScored(state.settings),
-    percent: summary.total ? Math.round((summary.correct / summary.total) * 100) : 0,
     title,
   };
 }
 
-/** A finished route's title. */
+/** A finished route's title; null for one given up, which the result shows by itself. */
 export function routeOutcome(state: GameState) {
   if (state.endReason === "complete") {
     return "routeDone";
   }
 
-  return state.endReason === "outOfGuesses" ? "outOfGuesses" : "done";
+  return state.endReason === "outOfGuesses" ? "outOfGuesses" : null;
 }

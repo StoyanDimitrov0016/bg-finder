@@ -1,3 +1,4 @@
+import { MousePointerClick } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { plateFor } from "~/data/plates";
 import { placeById, placeName } from "~/data/places";
@@ -7,9 +8,10 @@ import { questionTitleKey } from "~/game/prompts";
 import { useLang } from "~/lib/lang-context";
 import { LicensePlate } from "~/features/plates/license-plate";
 
-const caption = "text-center text-xs font-medium tracking-wider text-slate-400 uppercase";
-
-/** What the round asks: a name, a plate, or a route's two ends. */
+/**
+ * What the round asks: a name, a plate, or a route's two ends. The map and the answer field show
+ * the rest, so the question itself is in words only for screen readers.
+ */
 export function QuestionPrompt() {
   const state = useGame();
   const { lang, t } = useLang();
@@ -38,11 +40,8 @@ export function QuestionPrompt() {
   if (level === "cities" && mode === "all") {
     const count = state.settings.minPopulation.toLocaleString(lang === "bg" ? "bg-BG" : "en-GB");
     return (
-      <div className="flex flex-col items-center gap-0.5 text-center">
-        <div className="text-lg font-semibold text-white">{t.cityAllPrompt}</div>
-        <div className="text-xs text-slate-400">
-          {t.cityAllDetail} {count}
-        </div>
+      <div className="text-center text-lg font-semibold text-white">
+        {t.cities} {count}+
       </div>
     );
   }
@@ -55,9 +54,8 @@ export function QuestionPrompt() {
     const titles = { find: t.cityFindPrompt, name: t.cityNamePrompt, both: t.cityBothPrompt };
     const title = mode === "find" || mode === "name" || mode === "both" ? titles[mode] : "";
     return (
-      <div className="flex flex-col items-center gap-0.5 text-center">
-        <div className="text-lg font-semibold text-white">{title}</div>
-        {mode !== "name" && <div className="text-xs text-slate-400">{t.cityFindAction}</div>}
+      <div className={mode === "both" ? "text-center text-lg font-semibold text-white" : "sr-only"}>
+        {title}
       </div>
     );
   }
@@ -75,16 +73,17 @@ export function QuestionPrompt() {
       />
     ) : (
       mode === "find" && (
-        <div className="truncate text-2xl font-semibold text-white @md:text-3xl">
-          {placeName(target.id, lang)}
+        <div className="flex items-center justify-center gap-2.5 text-2xl font-semibold text-white @md:text-3xl">
+          <MousePointerClick className="size-5 shrink-0 text-emerald-300" />
+          <span className="truncate">{placeName(target.id, lang)}</span>
         </div>
       )
     );
   const title = t[questionTitleKey(state.settings)];
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <div className={caption}>{title}</div>
+    <div>
+      <div className="sr-only">{title}</div>
       <AnimatePresence mode="popLayout" initial={false}>
         {question && (
           <motion.div

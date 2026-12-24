@@ -24,6 +24,20 @@
 /* A phone held sideways: too short for the dock below the map, so it sits on the right. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 520px));
 
+/* A phone's keyboard is open: the screen is only as tall as what it leaves (use-keyboard-fit). */
+@custom-variant keyboard (html[data-keyboard] &);
+
+/* A finger needs more room than a small button shows: it reacts a little above and below too. */
+@utility tap-area {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.375rem 0;
+  }
+}
+
 /* The main action of a panel or page (start, again, confirm, enter); padding stays with it. */
 @utility btn-primary {
   @apply rounded-xl bg-emerald-500 font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98];
