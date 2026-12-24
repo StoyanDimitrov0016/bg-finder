@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { summarize } from "./engine";
+import { roundOf } from "./setup";
 import type { BestRecord, BestResult, GameState, Settings } from "./state";
 import { readStored, writeStored } from "~/lib/storage";
 
@@ -8,7 +9,7 @@ const BestRecordSchema: z.ZodType<BestRecord> = z.object({
   ms: z.number().nonnegative(),
 });
 
-/** One best result per way of playing: level, provinces or lines, mode and time limit. */
+/** One best result per way of playing: level, places, mode, time limit and a short round. */
 export function recordKey(settings: Settings) {
   // One province alone gives the key it had when a game took only one, so old bests still count.
   let scope = "all";
@@ -22,7 +23,14 @@ export function recordKey(settings: Settings) {
     scope = `${settings.minPopulation}:${settings.freeView ? "free" : "locked"}`;
   }
 
-  return `best:${settings.level}:${scope}:${settings.mode}:${settings.timeLimit ?? "free"}`;
+  const key = `best:${settings.level}:${scope}:${settings.mode}:${settings.timeLimit ?? "free"}`;
+  const round = roundOf(settings);
+  return round ? `${key}:${round}` : key;
+}
+
+/** Practice is easier than a whole game, and a route has no score to keep. */
+export function keepsBest(state: GameState) {
+  return state.kind === "free" && !state.route;
 }
 
 export function loadBest(key: string) {

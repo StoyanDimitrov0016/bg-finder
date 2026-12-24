@@ -12,6 +12,7 @@ const SETTINGS: Settings = {
   lines: [],
   mode: "find",
   timeLimit: null,
+  roundSize: null,
   minPopulation: 50_000,
   freeView: false,
   metroStyle: "drawn",

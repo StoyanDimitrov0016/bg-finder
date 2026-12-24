@@ -2,7 +2,7 @@ import { z } from "zod";
 import { CITY_TIERS } from "~/data/city-tiers";
 import type { MetroLine } from "~/data/metro";
 import type { Level } from "~/data/regions";
-import type { MetroStyle, Mode, Settings } from "./state";
+import { type MetroStyle, type Mode, ROUND_SIZES, type Settings } from "./state";
 
 /*
  * The settings as schemas, without the map data: links, saved settings and the room server all
@@ -26,6 +26,7 @@ export const ModeSchema = z.enum(MODES);
 export const ProvinceIdSchema = z.string().regex(/^BG-(0[1-9]|1\d|2[0-8])$/);
 export const MetroLineSchema = z.enum(LINES);
 export const SecondsSchema = z.number().int().positive().max(3600);
+export const RoundSizeSchema = z.literal(ROUND_SIZES);
 export const TierSchema = z.literal(CITY_TIERS);
 export const MetroStyleSchema = z.enum(STYLES);
 
@@ -36,6 +37,7 @@ export const SettingsSchema: z.ZodType<Settings> = z.object({
   lines: z.array(MetroLineSchema).max(LINES.length),
   mode: ModeSchema,
   timeLimit: SecondsSchema.nullable(),
+  roundSize: RoundSizeSchema.nullable(),
   minPopulation: TierSchema,
   freeView: z.boolean(),
   metroStyle: MetroStyleSchema,

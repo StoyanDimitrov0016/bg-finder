@@ -21,8 +21,8 @@ import {
   toSetup,
   widen,
 } from "./engine";
-import type { BestRecord, GameState, Point, Route, Settings } from "./state";
-import { compareBest } from "./records";
+import type { BestRecord, GameKind, GameState, Point, Route, Settings } from "./state";
+import { compareBest, keepsBest } from "./records";
 import type { SavedRun } from "./saved-run";
 import { toggleProvince } from "./setup";
 
@@ -33,7 +33,10 @@ const PIN_REVEAL_MS = 2800;
 
 /** Everything a new game needs that isn't pure: its shuffled questions, route and seed. */
 export interface NewGame {
+  kind: GameKind;
   settings: Settings;
+  /** What the menu goes back to, when it isn't these settings. */
+  menu: Settings | null;
   regionIds: string[];
   queue: string[];
   route: Route | null;
@@ -41,7 +44,6 @@ export interface NewGame {
   now: number;
   /** Count down 3-2-1 before the clock and the answers start. */
   countdown: boolean;
-  /** A run of this same deal to go on with, after a reload in a room. */
   /** A run of this deal to go on with, and when. */
   resume: { run: SavedRun; at: number } | null;
   /** The best played the same way so far, from this browser's storage. */
@@ -192,7 +194,8 @@ function transition(state: GameState, action: GameAction): GameState {
 
   switch (action.type) {
     case "settingsChanged": {
-      return { ...state, settings: { ...state.settings, ...action.change } };
+      const menu = state.menu && { ...state.menu, ...action.change };
+      return { ...state, settings: { ...state.settings, ...action.change }, menu };
     }
     case "started": {
       const { game } = action;
@@ -254,7 +257,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   }
 
   let best = changed.best;
-  if (changed.phase === "done" && state.phase !== "done" && !changed.route) {
+  if (changed.phase === "done" && state.phase !== "done" && keepsBest(changed)) {
     best = compareBest(changed, changed.previousBest);
   }
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { CITY_TIERS } from "~/data/city-tiers";
 import { type MetroLine, lines } from "~/data/metro";
 import { useChangeSettings, useGame } from "~/game/game-context";
-import { placeCount, timeLimitsFor, toggleLine } from "~/game/setup";
+import { placeCount, roundOf, roundSizesFor, timeLimitsFor, toggleLine } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { modeHint } from "./mode-hints";
@@ -136,12 +136,13 @@ function LinePicker() {
   );
 }
 
-/** How: the clock for "name all", the satellite view for city rounds, else the mode's hint. */
+/** How: the clock for "name all", the satellite view for city rounds, the round's length, or a hint. */
 function RulesOption() {
   const { settings } = useGame();
   const change = useChangeSettings();
   const { t } = useLang();
   const timeLimits = timeLimitsFor(settings);
+  const roundSizes = roundSizesFor(settings);
 
   if (timeLimits.length > 0) {
     return (
@@ -171,6 +172,26 @@ function RulesOption() {
         {free ? <LockOpen className="size-3.5 shrink-0" /> : <Lock className="size-3.5 shrink-0" />}
         <span className="truncate">{free ? t.freeView : t.lockedView}</span>
       </button>
+    );
+  }
+
+  if (roundSizes.length > 0) {
+    return (
+      <>
+        <Segmented
+          size="sm"
+          label={t.questions}
+          value={String(roundOf(settings))}
+          onChange={(value) =>
+            change({ roundSize: roundSizes.find((size) => String(size) === value) ?? null })
+          }
+          options={roundSizes.map((size) => ({
+            value: String(size),
+            label: size ? String(size) : t.allOfThem,
+          }))}
+        />
+        <span className="ml-2.5 truncate text-slate-400">{t.questions}</span>
+      </>
     );
   }
 

@@ -1,5 +1,5 @@
 import { isScored } from "~/game/records";
-import { placeCount } from "~/game/setup";
+import { questionCount } from "~/game/setup";
 import type { Settings } from "~/game/state";
 import type { Strings } from "~/lib/i18n";
 import type { Run } from "~/room/protocol";
@@ -10,5 +10,7 @@ export function runLabel(run: Run, settings: Settings, t: Strings) {
     return `${run.answered} ${t.guesses}`;
   }
 
-  return isScored(settings) ? `${run.score} ${t.points}` : `${run.score}/${placeCount(settings)}`;
+  return isScored(settings)
+    ? `${run.score} ${t.points}`
+    : `${run.score}/${questionCount(settings)}`;
 }

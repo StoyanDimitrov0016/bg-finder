@@ -10,6 +10,7 @@ const SETTINGS: Settings = {
   lines: [],
   mode: "name",
   timeLimit: null,
+  roundSize: null,
   minPopulation: 50_000,
   freeView: false,
   metroStyle: "drawn",
@@ -25,7 +26,9 @@ function started(settings: Partial<Settings>, game: Partial<NewGame>) {
   const queue = game.queue ?? ["metro-serdika", "metro-vitosha"];
   const newGame: NewGame = {
     settings: { ...SETTINGS, ...settings },
-    countdown: false,
+    kind: game.kind ?? "free",
+    menu: game.menu ?? null,
+    countdown: settings.mode === "all",
     resume: null,
     regionIds: game.regionIds ?? queue,
     queue,
@@ -165,7 +168,9 @@ describe("restarting", () => {
     const restarted = play(halfway, {
       type: "started",
       game: {
+        kind: "free",
         settings: SETTINGS,
+        menu: null,
         countdown: false,
         resume: null,
         regionIds: ["metro-vitosha", "metro-serdika"],

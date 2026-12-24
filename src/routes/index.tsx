@@ -10,6 +10,8 @@ import {
   searchFromSettings,
   settingsFromSearch,
 } from "~/game/search";
+import { keepRun } from "~/game/solo-run";
+import { menuSettings } from "~/game/state";
 
 /** The game itself; its settings live in the search params, so a link opens the same game. */
 export const Route = createFileRoute("/")({
@@ -32,12 +34,16 @@ function Index() {
 
   /** Each tab keeps its settings in its address; the browser remembers the last ones used. */
   function remember({ previous, next, action }: GameChange) {
-    if (next.settings !== previous.settings) {
-      void navigate({ search: searchFromSettings(next.settings), replace: true });
+    // Practice has settings of its own; what counts here is the menu's choice.
+    const chosen = menuSettings(next);
+    const changed = chosen !== menuSettings(previous);
+    if (changed) {
+      void navigate({ search: searchFromSettings(chosen), replace: true });
     }
-    if (next.settings !== previous.settings || action.type === "started") {
-      saveSettings(next.settings);
+    if (changed || action.type === "started") {
+      saveSettings(chosen);
     }
+    keepRun({ previous, next, action });
   }
 
   return (

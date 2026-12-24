@@ -6,9 +6,11 @@ import {
   MetroStyleSchema,
   ModeSchema,
   ProvinceIdSchema,
+  RoundSizeSchema,
   SecondsSchema,
   TierSchema,
 } from "./settings-schema";
+import { roundOf } from "./setup";
 import type { Settings } from "./state";
 
 const ViewSchema = z.enum(["near", "free"]);
@@ -50,6 +52,8 @@ export const GameSearchSchema = z.object({
   lines: field(listField(MetroLineSchema)),
   /** "Name all": seconds on the clock. */
   time: field(SecondsSchema),
+  /** "Find" and "name": how many questions; every place when left out. */
+  round: field(RoundSizeSchema),
   /** Cities: the smallest population in the game. */
   pop: field(TierSchema),
   /** Cities: the satellite image stays near the city, or pans freely. */
@@ -74,6 +78,7 @@ export function settingsFromSearch(base: Settings, search: GameSearch): Settings
     provinces: readList(ProvinceIdSchema, search.province),
     lines: readList(MetroLineSchema, search.lines),
     timeLimit: search.time ?? null,
+    roundSize: search.round ?? null,
     minPopulation: search.pop ?? base.minPopulation,
     freeView: search.view ? search.view === "free" : base.freeView,
     metroStyle: search.map ?? base.metroStyle,
@@ -89,6 +94,11 @@ export function searchFromSettings(settings: Settings): GameSearch {
 
   if (settings.mode === "all" && settings.timeLimit) {
     search.time = settings.timeLimit;
+  }
+
+  const round = roundOf(settings);
+  if (round) {
+    search.round = round;
   }
 
   if (settings.level === "cities") {
@@ -108,6 +118,13 @@ export function searchFromSettings(settings: Settings): GameSearch {
   return search;
 }
 
+/** Whether two settings open the same game from a link; how the metro map looks doesn't count. */
+export function sameLink(a: Settings, b: Settings) {
+  const { metroStyle } = a;
+  const theirs = searchFromSettings({ ...b, metroStyle });
+  return JSON.stringify(searchFromSettings(a)) === JSON.stringify(theirs);
+}
+
 const SETTINGS_KEY = "settings";
 
 const DEFAULT_SETTINGS: Settings = {
@@ -116,6 +133,7 @@ const DEFAULT_SETTINGS: Settings = {
   lines: [],
   mode: "find",
   timeLimit: null,
+  roundSize: null,
   minPopulation: 50_000,
   freeView: false,
   metroStyle: "drawn",
@@ -157,6 +175,7 @@ export function cleanSettings(saved: unknown, fallback: Settings): Settings {
     provinces: z.array(ProvinceIdSchema).catch(oldScope.data ?? []),
     lines: z.array(MetroLineSchema).catch([]),
     timeLimit: SecondsSchema.nullable().catch(null),
+    roundSize: RoundSizeSchema.nullable().catch(null),
     minPopulation: TierSchema.catch(fallback.minPopulation),
     freeView: z.boolean().catch(fallback.freeView),
     metroStyle: MetroStyleSchema.catch(fallback.metroStyle),

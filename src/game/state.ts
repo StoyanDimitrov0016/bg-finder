@@ -13,6 +13,16 @@ import type { Level } from "~/data/regions";
  */
 export type Mode = "find" | "name" | "all" | "route" | "both";
 
+/** How many questions a "find" or "name" round asks at most; cities have their own round. */
+export const ROUND_SIZES = [10, 20] as const;
+type RoundSize = (typeof ROUND_SIZES)[number];
+
+/**
+ * "free": played from the menu or in a room. "practice": a round of picked places, such as the
+ * ones just missed. Only free games keep a best result.
+ */
+export type GameKind = "free" | "practice";
+
 export type Point = [number, number];
 
 /** The metro's map: "drawn" (a plain dark map with the main roads) or dimmed satellite imagery. */
@@ -27,6 +37,8 @@ export interface Settings {
   mode: Mode;
   /** Seconds, for "name all" mode; null plays without a clock. */
   timeLimit: number | null;
+  /** "Find" and "name", except cities: a round this long; null asks about every place. */
+  roundSize: RoundSize | null;
   /** Smallest town a city game includes. */
   minPopulation: CityTier;
   /** City rounds: pan and zoom the satellite image anywhere, instead of near the city. */
@@ -95,9 +107,13 @@ export interface Route {
 
 export interface GameState {
   phase: "setup" | "playing" | "done";
+  kind: GameKind;
   settings: Settings;
+  /** What the menu goes back to, when this game's settings are not the player's choice. */
+  menu: Settings | null;
+  /** Every place in play; a short round asks only about those in `queue`. */
   regionIds: string[];
-  /** Order the regions are asked in ("find" and "name" modes). */
+  /** The places the game is about, in the order "find" and "name" ask them. */
   queue: string[];
   index: number;
   /** Wrong attempts on the current region. */
@@ -140,7 +156,9 @@ export const PIN_RADIUS_KM = 15;
 export function initialState(settings: Settings): GameState {
   return {
     phase: "setup",
+    kind: "free",
     settings,
+    menu: null,
     regionIds: [],
     queue: [],
     index: 0,
@@ -160,4 +178,9 @@ export function initialState(settings: Settings): GameState {
     previousBest: null,
     best: null,
   };
+}
+
+/** The settings the player chose in the menu, whatever game is on. */
+export function menuSettings(state: GameState) {
+  return state.menu ?? state.settings;
 }

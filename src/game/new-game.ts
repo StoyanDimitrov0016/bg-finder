@@ -3,7 +3,8 @@ import { stationsFor } from "~/data/metro";
 import { regionsFor } from "~/data/regions";
 import { newSeed, seededRandom, shuffle } from "~/lib/random";
 import { routeAllowance } from "./engine";
-import { CITY_ROUND, type Route, type Settings } from "./state";
+import { questionCount } from "./setup";
+import { type GameKind, type GameState, type Route, type Settings, menuSettings } from "./state";
 import { distancesFrom, pickRoute } from "./graph";
 import type { GameAction, NewGame } from "./reducer";
 import { loadBest, recordKey } from "./records";
@@ -46,26 +47,17 @@ function newRoute(settings: Settings, pool: string[], random: () => number): Rou
   };
 }
 
-/** The places a game with these settings plays with, and the order it asks them in. */
-function questionsFor(settings: Settings, random: () => number) {
+/** The ids of every place these settings play with. */
+function placesOf(settings: Settings) {
   if (settings.level === "metro") {
-    const ids = stationsFor(settings.lines).map((s) => s.id);
-    return { ids, queue: shuffle(ids, random) };
+    return stationsFor(settings.lines).map((s) => s.id);
   }
 
   if (settings.level === "cities") {
-    const ids = citiesFor(settings.minPopulation).map((c) => c.id);
-    // "Name all" asks for every city; the other modes, a round of them.
-    if (settings.mode === "all") {
-      return { ids, queue: shuffle(ids, random) };
-    }
-
-    const queue = shuffle(ids, random).slice(0, CITY_ROUND);
-    return { ids: queue, queue };
+    return citiesFor(settings.minPopulation).map((c) => c.id);
   }
 
-  const ids = regionsFor(settings.level, settings.provinces).map((r) => r.id);
-  return { ids, queue: shuffle(ids, random) };
+  return regionsFor(settings.level, settings.provinces).map((r) => r.id);
 }
 
 interface DealOptions {
@@ -76,6 +68,11 @@ interface DealOptions {
   now: number;
   countdown: boolean;
   resume?: NewGame["resume"];
+  kind?: GameKind;
+  /** What the menu goes back to, when it isn't `settings`. */
+  menu?: Settings | null;
+  /** Practice: ask about exactly these places, in this order. */
+  only?: string[] | null;
 }
 
 /**
@@ -88,16 +85,22 @@ export function dealGame({
   now,
   countdown,
   resume = null,
+  kind = "free",
+  menu = null,
+  only = null,
 }: DealOptions): NewGame | null {
   const random = seededRandom(seed);
-  const { ids, queue } = questionsFor(settings, random);
+  const ids = placesOf(settings);
+  const queue = only ?? shuffle(ids, random).slice(0, questionCount(settings));
   const route = newRoute(settings, ids, random);
   if (settings.mode === "route" && !route) {
     return null;
   }
 
   return {
+    kind,
     settings,
+    menu,
     regionIds: ids,
     queue,
     route,
@@ -105,12 +108,35 @@ export function dealGame({
     now,
     countdown,
     resume,
-    previousBest: route ? null : loadBest(recordKey(settings)),
+    previousBest: route || kind !== "free" ? null : loadBest(recordKey(settings)),
   };
 }
 
 /** The action that starts a solo game with these settings, or null when none can be dealt. */
 export function startAction(settings: Settings): GameAction | null {
-  const game = dealGame({ settings, seed: newSeed(), now: Date.now(), countdown: false });
+  const countdown = settings.mode === "all" && settings.timeLimit !== null;
+  const game = dealGame({ settings, seed: newSeed(), now: Date.now(), countdown });
+  return game ? { type: "started", game } : null;
+}
+
+/** Practice asks about at most this many places; there is always another round. */
+export const PRACTICE_ROUND = 20;
+
+/**
+ * Starts a practice round of the places in `ids`, or of some when there are many. What "name
+ * all" missed is asked one by one: the map shows a place, and the player names it.
+ */
+export function practiceAction(state: GameState, ids: string[]): GameAction | null {
+  const seed = newSeed();
+  const mode = state.settings.mode === "all" ? "name" : state.settings.mode;
+  const game = dealGame({
+    kind: "practice",
+    settings: { ...state.settings, mode, timeLimit: null, roundSize: null },
+    menu: menuSettings(state),
+    only: shuffle(ids, seededRandom(seed)).slice(0, PRACTICE_ROUND),
+    seed,
+    now: Date.now(),
+    countdown: false,
+  });
   return game ? { type: "started", game } : null;
 }

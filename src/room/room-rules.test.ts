@@ -27,6 +27,7 @@ const SETTINGS: Settings = {
   lines: [],
   mode: "all",
   timeLimit: 60,
+  roundSize: null,
   minPopulation: 50_000,
   freeView: false,
   metroStyle: "drawn",

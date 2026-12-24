@@ -1,7 +1,7 @@
 import { type ReactNode, createContext, use, useEffect, useEffectEvent, useReducer } from "react";
 import { MissingProviderError } from "~/lib/app-error";
 import { type GameState, type Settings, initialState } from "./state";
-import { startAction } from "./new-game";
+import { practiceAction, startAction } from "./new-game";
 import { type GameAction, gameReducer } from "./reducer";
 import { recordKey, saveBest } from "./records";
 
@@ -93,12 +93,13 @@ export function useGameDispatch() {
 
 /** Deals a game with the current settings: from the menu, again after one, or a restart. */
 export function useStartGame() {
-  const { settings } = useGame();
+  const state = useGame();
   const dispatch = useGameDispatch();
 
   return () => {
     // Null only for a route no scope can fit; the menu disables starting one.
-    const action = startAction(settings);
+    const action =
+      state.kind === "practice" ? practiceAction(state, state.queue) : startAction(state.settings);
     if (action) {
       dispatch(action);
     }

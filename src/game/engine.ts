@@ -2,6 +2,7 @@ import { connects } from "./graph";
 import type { SavedRun } from "./saved-run";
 import {
   type Point,
+  type GameKind,
   type Settings,
   type Result,
   type FeedbackKind,
@@ -12,6 +13,7 @@ import {
   COUNTDOWN_MS,
   PIN_RADIUS_KM,
   initialState,
+  menuSettings,
 } from "./state";
 
 /** Points for a pin on the spot; they halve about every 20 km. */
@@ -23,13 +25,15 @@ const NAME_POINTS = 500;
 const HINT_COST = 0.2;
 
 interface StartOptions {
+  kind: GameKind;
   settings: Settings;
+  menu: Settings | null;
   regionIds: string[];
   queue: string[];
   now: number;
   seed: number;
   route: Route | null;
-  /** Count down 3-2-1 first, as a room does so that everyone starts together. */
+  /** Count down 3-2-1 first: a timed game, or a room, where everyone starts together. */
   countdown: boolean;
 }
 
@@ -37,11 +41,12 @@ export function start(state: GameState, options: StartOptions): GameState {
   return {
     ...initialState(options.settings),
     phase: "playing",
+    kind: options.kind,
+    menu: options.menu,
     regionIds: options.regionIds,
     queue: options.queue,
     startedAt: options.now,
-    clockPending:
-      options.countdown || (options.settings.mode === "all" && options.settings.timeLimit !== null),
+    clockPending: options.countdown,
     feedback: state.feedback,
     seed: options.seed,
     route: options.route,
@@ -310,7 +315,7 @@ export function end(state: GameState, now: number, reason: "timeUp" | "gaveUp"):
   }
 
   const results = { ...state.results };
-  for (const id of state.regionIds) {
+  for (const id of state.queue) {
     results[id] ??= { correct: false, tries: 0 };
   }
 
@@ -318,7 +323,7 @@ export function end(state: GameState, now: number, reason: "timeUp" | "gaveUp"):
 }
 
 export function toSetup(state: GameState): GameState {
-  return initialState(state.settings);
+  return initialState(menuSettings(state));
 }
 
 export interface Summary {
@@ -339,9 +344,9 @@ export function summarize(state: GameState, now: number): Summary {
   return {
     correct: results.filter(([, r]) => r.correct).length,
     firstTry: results.filter(([, r]) => r.correct && r.tries === 1).length,
-    total: state.regionIds.length,
+    total: state.queue.length,
     elapsedMs: (state.endedAt ?? now) - state.startedAt,
-    missed: state.regionIds.filter((id) => !state.results[id]?.correct),
+    missed: state.queue.filter((id) => !state.results[id]?.correct),
     points: results.reduce((sum, [, r]) => sum + (r.points ?? 0), 0),
     averageKm: distances.length
       ? distances.reduce((sum, km) => sum + km, 0) / distances.length

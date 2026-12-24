@@ -9,7 +9,7 @@ const LOW_TIME_MS = 15_000;
 export function scoreboard(state: GameState) {
   const route = state.route;
   const answered = route ? route.guesses.length : Object.keys(state.results).length;
-  const total = route ? route.maxGuesses : state.regionIds.length;
+  const total = route ? route.maxGuesses : state.queue.length;
   const limitMs = state.settings.timeLimit ? state.settings.timeLimit * 1000 : null;
   const elapsed = state.clockPending ? 0 : state.now - state.startedAt;
   const clockMs = limitMs ? limitMs - elapsed : elapsed;

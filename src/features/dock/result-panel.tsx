@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
-import { RotateCcw, SlidersHorizontal, Trophy } from "lucide-react";
+import { RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
+import { summarize } from "~/game/engine";
 import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
+import { PRACTICE_ROUND, practiceAction } from "~/game/new-game";
 import { quizOutcome, routeOutcome } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
@@ -18,6 +20,7 @@ export function ResultPanel() {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       {route ? <RouteResult route={route} title={t[routeOutcome(state)]} /> : <QuizResult />}
+      {!route && <PractiseMissed />}
 
       <div className="grid w-full grid-cols-2 gap-2">
         <button
@@ -38,6 +41,38 @@ export function ResultPanel() {
         </button>
       </div>
     </div>
+  );
+}
+
+/** After a quiz with mistakes: a round of just the places missed. */
+function PractiseMissed() {
+  const state = useGame();
+  const dispatch = useGameDispatch();
+  const { t } = useLang();
+  const { missed } = summarize(state, state.now);
+  if (missed.length === 0) {
+    return null;
+  }
+
+  function practise() {
+    const action = practiceAction(state, missed);
+    if (action) {
+      dispatch(action);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={practise}
+      className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/8 py-3 font-medium text-amber-200 transition hover:bg-amber-300/15"
+    >
+      <Target className="size-4" />
+      {t.practiseMissed}
+      <span className="text-sm text-amber-200/70 tabular-nums">
+        ({Math.min(missed.length, PRACTICE_ROUND)})
+      </span>
+    </button>
   );
 }
 

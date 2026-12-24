@@ -1,7 +1,7 @@
 import { citiesFor } from "~/data/cities";
 import { type MetroLine, lines, stationsFor } from "~/data/metro";
 import { provinces, regionsFor } from "~/data/regions";
-import { CITY_ROUND, type Mode, type Settings } from "./state";
+import { CITY_ROUND, type Mode, ROUND_SIZES, type Settings } from "./state";
 
 type Level = Settings["level"];
 
@@ -27,10 +27,14 @@ export function modesFor(level: Level) {
   return MODES[level];
 }
 
+/** Longer than this, "find" and "name" are first offered as a short round. */
+const LONG_GAME = 100;
+
 /** Switching level keeps the mode when the new level has it, and drops the time limit. */
 export function levelChange(settings: Settings, level: Level): Partial<Settings> {
   const mode = modesFor(level).includes(settings.mode) ? settings.mode : "find";
-  return { level, mode, timeLimit: null };
+  const long = placeCount({ ...settings, level }) > LONG_GAME;
+  return { level, mode, timeLimit: null, roundSize: long ? 20 : null };
 }
 
 /** Switching mode drops the time limit where it doesn't apply, so nothing hidden ends a game. */
@@ -49,6 +53,28 @@ export function placeCount(settings: Settings) {
   }
 
   return regionsFor(settings.level, settings.provinces).length;
+}
+
+/** The round lengths the menu offers: those shorter than everything, then everything (null). */
+export function roundSizesFor(settings: Settings) {
+  const asks = settings.mode === "find" || settings.mode === "name";
+  if (!asks || settings.level === "cities") {
+    return [];
+  }
+
+  const count = placeCount(settings);
+  const shorter = ROUND_SIZES.filter((size) => size < count);
+  return shorter.length > 0 ? [...shorter, null] : [];
+}
+
+/** The short round these settings play; null when they ask about every place. */
+export function roundOf(settings: Settings) {
+  return roundSizesFor(settings).find((size) => size === settings.roundSize) ?? null;
+}
+
+/** How many questions a game with these settings asks. */
+export function questionCount(settings: Settings) {
+  return roundOf(settings) ?? placeCount(settings);
 }
 
 /** Adds or removes one of a set of choices. Choosing all of them is the same as choosing none. */
