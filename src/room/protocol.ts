@@ -12,6 +12,31 @@ export const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export const CODE_LENGTH = 5;
 export const RoomCodeSchema = z.string().regex(new RegExp(`^[${CODE_ALPHABET}]{${CODE_LENGTH}}$`));
 
+/** Cyrillic letters that look like a code's Latin ones, for a code typed as it is seen. */
+const LOOKALIKES: Record<string, string> = {
+  А: "A",
+  В: "B",
+  Е: "E",
+  К: "K",
+  М: "M",
+  Н: "H",
+  Р: "P",
+  С: "C",
+  Т: "T",
+  У: "Y",
+  Х: "X",
+};
+
+/** The room code in what someone typed or pasted, a whole link included; "" when there is none. */
+export function readRoomCode(text: string) {
+  const typed = text.split("/room/").at(-1) ?? "";
+  return [...typed.toUpperCase()]
+    .map((letter) => LOOKALIKES[letter] ?? letter)
+    .filter((letter) => CODE_ALPHABET.includes(letter))
+    .slice(0, CODE_LENGTH)
+    .join("");
+}
+
 export const MAX_NAME_LENGTH = 20;
 export const PlayerNameSchema = z
   .string()
@@ -19,6 +44,11 @@ export const PlayerNameSchema = z
   .min(1)
   .max(MAX_NAME_LENGTH)
   .regex(/^[\p{L}\p{M}\p{N} ._'’-]+$/u);
+
+/** A name as it is typed, without the characters a name can't have. */
+export function readPlayerName(text: string) {
+  return text.replaceAll(/[^\p{L}\p{M}\p{N} ._'’-]/gu, "");
+}
 
 export const ProfileSchema = z.object({ name: PlayerNameSchema, avatar: z.enum(AVATARS) });
 export type Profile = z.infer<typeof ProfileSchema>;
@@ -34,8 +64,8 @@ export type Progress = z.infer<typeof ProgressSchema>;
 
 export const CreateRoomSchema = z.object({ settings: SettingsSchema });
 
-/** Why a room couldn't be made: rooms are off, today's are used up, or too many too fast. */
-export type CreateRefusal = "off" | "dayFull" | "tooFast" | "failed";
+/** Why a room couldn't be made: rooms are off, today's (or this visitor's) are used up, or too many too fast. */
+export type CreateRefusal = "off" | "dayFull" | "yoursFull" | "tooFast" | "failed";
 
 export const ClientMessageSchema = z.discriminatedUnion("type", [
   // `key` is this browser's secret: whoever knows it is that player, also after a reload.

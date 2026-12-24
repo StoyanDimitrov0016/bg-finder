@@ -32,7 +32,7 @@ export function RouteResult({ route, title }: RouteResultProps) {
       >
         {route.guesses.length}
         <span className="text-base font-medium text-slate-400">
-          {t.guesses}, {t.shortest} {shortest}
+          {route.guesses.length === 1 ? t.guess : t.guesses}, {t.shortest} {shortest}
         </span>
       </motion.div>
 

@@ -300,3 +300,17 @@ describe("the door", () => {
     expect(RoomSchema.parse(structuredClone(room))).toEqual(room);
   });
 });
+
+function finishedRun(answered: number, score: number, ms: number) {
+  return { answered, score, ms, ended: "finished" as const };
+}
+
+test("giving up at once doesn't beat trying and failing", () => {
+  const player = { avatar: "fox" as const, connected: true };
+  const ranked = standings([
+    { ...player, id: "1", name: "Quit", run: finishedRun(0, 0, 100) },
+    { ...player, id: "2", name: "Tried", run: finishedRun(5, 0, 9000) },
+    { ...player, id: "3", name: "Arrived", run: finishedRun(4, 996, 20_000) },
+  ]).map((standing) => `${standing.place} ${standing.player.name}`);
+  expect(ranked).toEqual(["1 Arrived", "2 Quit", "2 Tried"]);
+});

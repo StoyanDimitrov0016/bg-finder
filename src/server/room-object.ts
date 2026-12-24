@@ -31,6 +31,8 @@ import {
 } from "~/room/room-rules";
 
 const ROOM_KEY = "room";
+/** WebSocket's own close code for "try again later". */
+const TRY_AGAIN = 1013;
 
 /**
  * What a connection carries through hibernation: whose it is, and that player's latest progress,
@@ -127,12 +129,21 @@ export class RoomObject extends DurableObject<Env> {
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  /** Why nobody can connect now; a full room first drops a connection without a player. */
   #refusal(): CloseReason | null {
     if (!this.#room) {
       return "notFound";
     }
 
-    return this.ctx.getWebSockets().length >= MAX_SOCKETS ? "full" : null;
+    const open = this.ctx.getWebSockets().filter((socket) => socket.readyState === WebSocket.OPEN);
+    if (open.length < MAX_SOCKETS) {
+      return null;
+    }
+
+    // One that never said who it is makes way; a browser cut off this way tries again.
+    const stranger = open.find((socket) => !readAttachment(socket));
+    stranger?.close(TRY_AGAIN);
+    return stranger ? null : "full";
   }
 
   override async webSocketMessage(socket: WebSocket, data: string | ArrayBuffer) {

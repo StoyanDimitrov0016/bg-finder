@@ -56,13 +56,15 @@ async function openRoom({ request, settings, env, ctx }: OpenOptions): Promise<O
     return { refused: "off" };
   }
 
-  const { success } = await env.CREATE_LIMIT.limit({ key: visitorKey(request) });
+  const visitor = visitorKey(request);
+  const { success } = await env.CREATE_LIMIT.limit({ key: visitor });
   if (!success) {
     return { refused: "tooFast" };
   }
 
-  if (!(await ctx.exports.RoomQuota.getByName("all").take())) {
-    return { refused: "dayFull" };
+  const usedUp = await ctx.exports.RoomQuota.getByName("all").take(visitor);
+  if (usedUp) {
+    return { refused: usedUp };
   }
 
   for (let attempt = 0; attempt < CODE_ATTEMPTS; attempt++) {

@@ -29,7 +29,7 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
           data-you={player.id === you ? "" : null}
         >
           <span className="w-6 text-center font-bold text-slate-400 tabular-nums">
-            {MEDALS[place] ?? place}
+            {run.score > 0 ? (MEDALS[place] ?? place) : "–"}
           </span>
           <Avatar name={player.avatar} />
           <span className="min-w-0 flex-1 truncate text-left font-medium text-white">
@@ -39,9 +39,12 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
           <span className="text-sm font-semibold text-slate-100 tabular-nums">
             {runLabel(run, room.settings, t)}
           </span>
-          <span className="w-20 text-right text-sm text-slate-400 tabular-nums">
-            {run.ms === null ? t.unfinished : formatTime(run.ms)}
-          </span>
+          {/* A route that got nowhere has no time worth showing. */}
+          {(room.settings.mode !== "route" || run.score > 0) && (
+            <span className="min-w-10 text-right text-sm text-slate-400 tabular-nums @md:min-w-20">
+              {run.ms === null ? t.unfinished : formatTime(run.ms)}
+            </span>
+          )}
         </motion.li>
       ))}
     </ol>

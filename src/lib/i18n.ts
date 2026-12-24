@@ -21,7 +21,7 @@ const strings = {
     practiseMissed: "Упражни сгрешените",
     continueGame: "Продължи",
     newGame: "Нова игра",
-    daily: "Днешната",
+    daily: "Днес",
     progress: "Напредък",
     level: "Ниво",
     newLevel: "Ново ниво:",
@@ -80,15 +80,16 @@ const strings = {
     routeFrom: "От",
     routeTo: "до",
     routePlaceholder: "Какво има по пътя?",
+    guess: "опит",
     guesses: "опита",
     shortest: "най-кратко",
     onPath: "по пътя",
     near: "почти",
     offPath: "встрани",
     routeDone: "Стигнахте!",
+    notArrived: "не стигна",
     outOfGuesses: "Свършиха опитите",
     shortestWay: "Най-краткият път",
-    yourGuesses: "Вашите опити",
     cities: "Градове",
     metro: "Метро",
     satelliteStyle: "Сателит",
@@ -134,7 +135,6 @@ const strings = {
     provincesPicked: "области",
     onePicked: "област",
     pickOnMap: "изберете",
-    playersWord: "играчи",
     yourName: "Вашето име",
     randomName: "Случайно име",
     avatar: "Образ",
@@ -175,6 +175,7 @@ const strings = {
     closedReplaced: "Играете в тази стая от друг прозорец.",
     refusedOff: "Стаите са спрени засега. Соло играта работи.",
     refusedDayFull: "Стаите за днес свършиха. Утре има нови, а соло играта работи.",
+    refusedYoursFull: "Отворихте много стаи за днес. Утре пак, а соло играта работи.",
     refusedTooFast: "Твърде много стаи наведнъж. Опитайте след минута.",
     refusedFailed: "Стаята не можа да се създаде. Опитайте пак.",
   },
@@ -253,15 +254,16 @@ const strings = {
     routeFrom: "From",
     routeTo: "to",
     routePlaceholder: "What lies on the way?",
+    guess: "guess",
     guesses: "guesses",
     shortest: "shortest",
     onPath: "on the way",
     near: "close",
     offPath: "off course",
     routeDone: "You made it!",
+    notArrived: "didn't arrive",
     outOfGuesses: "Out of guesses",
     shortestWay: "The shortest way",
-    yourGuesses: "Your guesses",
     cities: "Cities",
     metro: "Metro",
     satelliteStyle: "Satellite",
@@ -307,7 +309,6 @@ const strings = {
     provincesPicked: "provinces",
     onePicked: "province",
     pickOnMap: "or pick some",
-    playersWord: "players",
     yourName: "Your name",
     randomName: "Random name",
     avatar: "Avatar",
@@ -348,6 +349,7 @@ const strings = {
     closedReplaced: "You're playing in this room from another window.",
     refusedOff: "Rooms are off for now. Solo games still work.",
     refusedDayFull: "Today's rooms are used up. New ones tomorrow; solo games still work.",
+    refusedYoursFull: "You've opened a lot of rooms today. Try tomorrow; solo still works.",
     refusedTooFast: "Too many rooms at once. Try again in a minute.",
     refusedFailed: "The room couldn't be created. Please try again.",
   },
@@ -365,4 +367,9 @@ export function formatTime(ms: number) {
   const seconds = total % 60;
 
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+/** "1 guess", "3 guesses". */
+export function guessCount(count: number, t: Strings) {
+  return `${count} ${count === 1 ? t.guess : t.guesses}`;
 }

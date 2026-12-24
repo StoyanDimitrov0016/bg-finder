@@ -21,7 +21,9 @@ test("two friends play a round, one of them through a reload", async ({ page, br
   const other = await browser.newContext();
   const friend = await other.newPage();
   await friend.goto(page.url());
-  await friend.getByLabel("Your name").fill("Boris");
+  // What a name can't have never gets into it.
+  await friend.getByLabel("Your name").fill("Boris!");
+  await expect(friend.getByLabel("Your name")).toHaveValue("Boris");
   await button(friend, "Join").click();
   await expect(friend.getByText("The host is choosing the game")).toBeVisible();
 

@@ -8,6 +8,11 @@ export interface Standing {
 }
 
 function compareRuns(a: Run, b: Run) {
+  // With nothing scored there is nothing to be fast at: giving up at once would win.
+  if (a.score === 0 && b.score === 0) {
+    return 0;
+  }
+
   // The higher score first; then those who finished; then the faster.
   const finished = Number(b.ended === "finished") - Number(a.ended === "finished");
   return b.score - a.score || finished || (a.ms ?? 0) - (b.ms ?? 0);

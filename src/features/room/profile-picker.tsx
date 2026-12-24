@@ -2,8 +2,9 @@ import { Dices } from "lucide-react";
 import { useLang } from "~/lib/lang-context";
 import { AVATARS } from "~/room/avatars";
 import { randomGuestName } from "~/room/guest-names";
-import { MAX_NAME_LENGTH, type Profile } from "~/room/protocol";
+import { MAX_NAME_LENGTH, type Profile, readPlayerName } from "~/room/protocol";
 import { Avatar } from "./avatar";
+import { AVATAR_NAMES } from "./avatar-names";
 
 interface ProfilePickerProps {
   profile: Profile;
@@ -20,7 +21,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
         <Avatar name={profile.avatar} className="short:size-8 short:text-lg size-10 text-2xl" />
         <input
           value={profile.name}
-          onChange={(event) => onChange({ ...profile, name: event.target.value })}
+          onChange={(event) => onChange({ ...profile, name: readPlayerName(event.target.value) })}
           maxLength={MAX_NAME_LENGTH}
           aria-label={t.yourName}
           placeholder={t.yourName}
@@ -45,7 +46,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
           <button
             key={avatar}
             type="button"
-            aria-label={avatar}
+            aria-label={AVATAR_NAMES[lang][avatar]}
             aria-pressed={profile.avatar === avatar}
             onClick={() => onChange({ ...profile, avatar })}
             className="rounded-full opacity-55 ring-emerald-400 ring-offset-2 ring-offset-slate-900 transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2"

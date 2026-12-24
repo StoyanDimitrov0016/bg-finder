@@ -12,6 +12,8 @@ export const MAX_PLAYERS = 8;
 export const MAX_SOCKETS = 16;
 /** Rooms anyone can open in one UTC day, all players together. */
 export const ROOMS_PER_DAY = 150;
+/** Of those, how many one visitor (or one home or school) can open. */
+export const ROOMS_PER_VISITOR = 20;
 /** Messages one room takes in its whole life; about ten long games with everyone playing. */
 export const MAX_MESSAGES = 6000;
 /** Database rows one room may write: about forty rounds with everyone playing. */

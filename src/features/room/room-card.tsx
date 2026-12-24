@@ -7,7 +7,7 @@ import type { PlayerView, RoomView } from "~/room/protocol";
 import { standings } from "~/room/standings";
 import { Avatar } from "./avatar";
 import { useRoom } from "./room-context";
-import { runLabel } from "./run-label";
+import { runLabel, shortRunLabel } from "./run-label";
 
 interface RoomCardProps {
   onLeave: () => void;
@@ -80,7 +80,13 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
       title={player.name}
     >
       <Avatar name={player.avatar} className="size-6 text-sm" />
-      <span className="min-w-0 flex-1 truncate text-slate-100 max-lg:hidden">{player.name}</span>
+      {/* A narrow strip has room for names only before the results stand beside them. */}
+      <span
+        className="min-w-0 flex-1 truncate text-slate-100 max-lg:max-w-24 max-lg:data-playing:sr-only"
+        data-playing={run ? "" : null}
+      >
+        {player.name}
+      </span>
       {player.id === room.hostId && (
         <Crown aria-label={t.host} className="size-3.5 shrink-0 text-amber-300" />
       )}
@@ -88,7 +94,10 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
       {run && (
         <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-300 tabular-nums">
           {run.ended === "finished" && <Check className="size-3.5 text-emerald-300" />}
-          {runLabel(run, room.settings, t)}
+          <span className="max-lg:sr-only">{runLabel(run, room.settings, t)}</span>
+          <span aria-hidden="true" className="lg:hidden">
+            {shortRunLabel(run, room.settings)}
+          </span>
         </span>
       )}
     </li>

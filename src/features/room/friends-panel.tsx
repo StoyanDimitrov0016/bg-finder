@@ -7,7 +7,12 @@ import { useGame } from "~/game/game-context";
 import { canStart } from "~/game/setup";
 import type { Strings } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
-import { CODE_LENGTH, type CreateRefusal, PlayerNameSchema, RoomCodeSchema } from "~/room/protocol";
+import {
+  type CreateRefusal,
+  PlayerNameSchema,
+  RoomCodeSchema,
+  readRoomCode,
+} from "~/room/protocol";
 import { openRoom } from "~/room/open-room";
 import { enterRoom, loadGuest, saveGuest } from "./guest";
 import { ProfilePicker } from "./profile-picker";
@@ -15,6 +20,7 @@ import { ProfilePicker } from "./profile-picker";
 const REFUSALS = {
   off: "refusedOff",
   dayFull: "refusedDayFull",
+  yoursFull: "refusedYoursFull",
   tooFast: "refusedTooFast",
   failed: "refusedFailed",
 } as const satisfies Record<CreateRefusal, keyof Strings>;
@@ -102,8 +108,7 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
       >
         <input
           value={code}
-          onChange={(event) => setCode(event.target.value.trim().toUpperCase())}
-          maxLength={CODE_LENGTH}
+          onChange={(event) => setCode(readRoomCode(event.target.value))}
           aria-label={t.haveCode}
           placeholder={t.haveCode}
           autoComplete="off"
