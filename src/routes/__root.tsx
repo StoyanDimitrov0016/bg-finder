@@ -5,6 +5,11 @@ import { NotFoundPage } from "~/features/shell/not-found-page";
 import { LangProvider } from "~/lib/lang-context";
 import appCss from "~/styles/app.css?url";
 
+/** Where the game lives: a link's picture needs its full address. */
+const SITE = "https://bg-finder.stoyandim.workers.dev";
+const DESCRIPTION =
+  "Игра за географията на България: области, общини, автомобилни номера, градове от сателит и софийското метро. Сами или с приятели, без регистрация.";
+
 // Dev only: the production build drops the import along with the branch.
 const RouterDevtools = import.meta.env.DEV
   ? lazy(async () => {
@@ -20,10 +25,23 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#0b1220" },
       { title: "BG Finder" },
+      { name: "description", content: DESCRIPTION },
+      // The card a chat shows for a link. Every address serves the same page, so it's one card.
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "BG Finder" },
+      { property: "og:title", content: "BG Finder: познавате ли България?" },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:image", content: `${SITE}/og.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg?v=3", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      // Lets a phone or a computer install the game as an app.
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
   // The game lives in the browser (saved settings, the player's language, the map), so only the
