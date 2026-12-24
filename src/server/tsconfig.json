@@ -1,0 +1,10 @@
+{
+  // The Worker's own project: Cloudflare's runtime types instead of a browser's.
+  "extends": "../../tsconfig.json",
+  "include": [".", "../../cloudflare.config.ts", "../../.cloudflare/types"],
+  "exclude": [],
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": []
+  }
+}

@@ -26,7 +26,8 @@ export default defineConfig({
     tailwindcss(),
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),
-    // Reads cloudflare.config.ts; runs dev and preview in the Workers runtime.
-    cloudflare(),
+    // Reads cloudflare.config.ts; runs dev and preview in the Workers runtime. The tests need no
+    // Worker: the rooms' rules are plain functions.
+    process.env.VITEST ? null : cloudflare(),
   ],
 });
