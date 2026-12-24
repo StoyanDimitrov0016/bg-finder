@@ -13,6 +13,8 @@ export interface MetroView {
   /** Stations whose name is written beside them. */
   labels: string[];
   flash: MapView["flash"];
+  /** Every other name shows on hover, or on a tap. */
+  hoverNames: boolean;
   /** Clicks choose the station nearest to them ("find" rounds). */
   picking: boolean;
   /** Changes when a new game starts, so the camera frames the network again. */
@@ -29,6 +31,7 @@ export function metroView(state: GameState): MetroView {
   const base = {
     lines: chosen.length > 0 ? chosen : lines.map((line) => line.id),
     flash: flashOf(state),
+    hoverNames: false,
     frameKey: `${phase === "setup"}:${state.seed}`,
     focus: settings.mode === "name" ? currentTarget(state) : null,
   };

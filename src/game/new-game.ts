@@ -1,6 +1,7 @@
 import { citiesFor } from "~/data/cities";
 import { stationsFor } from "~/data/metro";
 import { regionsFor } from "~/data/regions";
+import { type Progress, weakSpots } from "~/progress/progress";
 import { newSeed, seededRandom, shuffle } from "~/lib/random";
 import { routeAllowance } from "./engine";
 import { questionCount } from "./setup";
@@ -127,12 +128,27 @@ export const PRACTICE_ROUND = 20;
  * all" missed is asked one by one: the map shows a place, and the player names it.
  */
 export function practiceAction(state: GameState, ids: string[]): GameAction | null {
-  const seed = newSeed();
   const mode = state.settings.mode === "all" ? "name" : state.settings.mode;
+  return practise({ ...state.settings, mode }, menuSettings(state), ids);
+}
+
+/** Starts a practice round, from the menu, of the places of a level the player knows the least. */
+export function weakSpotsAction(state: GameState, level: Settings["level"], progress: Progress) {
+  const { settings } = state;
+  const asks = settings.level === level && settings.mode !== "all" && settings.mode !== "route";
+  const mode = asks ? settings.mode : "find";
+  const practice: Settings = { ...settings, level, mode, provinces: [], lines: [] };
+  // Shuffled first: places nobody asked about yet are all equally unknown.
+  const places = shuffle(placesOf(practice), Math.random);
+  return practise(practice, menuSettings(state), weakSpots(progress, level, places));
+}
+
+function practise(settings: Settings, menu: Settings, ids: string[]): GameAction | null {
+  const seed = newSeed();
   const game = dealGame({
     kind: "practice",
-    settings: { ...state.settings, mode, timeLimit: null, roundSize: null },
-    menu: menuSettings(state),
+    settings: { ...settings, timeLimit: null, roundSize: null },
+    menu,
     only: shuffle(ids, seededRandom(seed)).slice(0, PRACTICE_ROUND),
     seed,
     now: Date.now(),

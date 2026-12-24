@@ -1,10 +1,12 @@
 import { cityById } from "~/data/cities";
+import type { Level } from "~/data/regions";
 import { currentTarget } from "./engine";
 import type { GameState } from "./state";
 
 /** What the screen shows besides the dock: the country map, the satellite image, or both. */
-export function screenLayout(state: GameState) {
-  const { level, mode } = state.settings;
+export function screenLayout(state: GameState, overview: Level | null) {
+  const { mode } = state.settings;
+  const level = overview ?? state.settings.level;
   const target = currentTarget(state);
   const city = level === "cities" && target ? cityById(target) : null;
 

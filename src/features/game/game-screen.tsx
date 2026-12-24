@@ -6,6 +6,7 @@ import { Countdown } from "~/features/shell/countdown";
 import { TopBar } from "~/features/shell/top-bar";
 import { useGame } from "~/game/game-context";
 import { screenLayout } from "~/game/layout";
+import type { Level } from "~/data/regions";
 import { useLang } from "~/lib/lang-context";
 import { useElementHeight } from "~/lib/use-element-height";
 import { MapPane } from "./map-pane";
@@ -18,6 +19,8 @@ interface GameScreenProps {
   /** A room's card: beside the map where there is width for it, else a strip above. */
   aside?: ReactNode;
   mapLocked?: boolean;
+  /** The map shows what the player knows of this level, instead of the game. */
+  overview?: Level | null;
   /** In the header's middle while no game is on. */
   headerMenu?: ReactNode;
   onRestart: (() => void) | null;
@@ -31,6 +34,7 @@ export function GameScreen({
   children,
   aside = null,
   mapLocked = false,
+  overview = null,
   headerMenu = null,
   onRestart,
   onQuit,
@@ -40,7 +44,7 @@ export function GameScreen({
   const { t } = useLang();
   const dockRef = useRef<HTMLDivElement | null>(null);
   const dockHeight = useElementHeight({ ref: dockRef });
-  const { city, mapHidden, framed } = screenLayout(state);
+  const { city, mapHidden, framed } = screenLayout(state, overview);
   const { level, mode } = state.settings;
   const usesSatellite = level === "cities" && mode !== "all";
 
@@ -65,7 +69,7 @@ export function GameScreen({
         style={{ "--dock-h": `${dockHeight}px` } as CSSProperties}
       >
         {city && <CityPane city={city} />}
-        <MapPane hidden={mapHidden} locked={mapLocked} />
+        <MapPane overview={overview} hidden={mapHidden} locked={mapLocked} />
       </div>
 
       {aside}

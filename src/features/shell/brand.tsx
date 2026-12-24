@@ -2,7 +2,7 @@ import { useLangOrSaved } from "~/lib/lang-context";
 import { LogoMark } from "~/ui/logo-mark";
 
 interface BrandProps {
-  /** While a game is on, a phone shows only the pin, so the score has room. */
+  /** A phone shows only the pin, so the header's middle has room. */
   compact?: boolean;
 }
 

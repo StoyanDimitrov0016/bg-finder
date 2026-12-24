@@ -39,8 +39,8 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel }: TopBarProps) {
       )}
 
       <div className={HEADER_ROW}>
-        {/* On a phone, the score needs the room while playing: the pin alone stands in. */}
-        <Brand compact={playing} />
+        {/* On a phone, the score or the menu's links need the room: the pin alone stands in. */}
+        <Brand compact={playing || menu !== null} />
 
         {state.phase === "setup" && menu}
         {playing && (

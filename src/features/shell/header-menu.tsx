@@ -1,13 +1,20 @@
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Flame } from "lucide-react";
+import { CalendarDays, Flame, Star } from "lucide-react";
 import { useState } from "react";
 import { currentStreak, dayOf } from "~/game/daily";
 import { loadDaily } from "~/game/daily-run";
+import { levelOf } from "~/progress/progress";
+import { useProgress } from "~/progress/progress-store";
 import { useLang } from "~/lib/lang-context";
 
-/** The menu's way to the daily challenge: a dot until it's played, then the days in a row. */
-export function HeaderMenu() {
+interface HeaderMenuProps {
+  onProgress: () => void;
+}
+
+/** The daily challenge, with a dot until it's played, and the player's level. */
+export function HeaderMenu({ onProgress }: HeaderMenuProps) {
   const { t } = useLang();
+  const { progress } = useProgress();
   const [{ played, streak }] = useState(() => {
     const today = dayOf(Date.now());
     const record = loadDaily();
@@ -35,6 +42,16 @@ export function HeaderMenu() {
           </span>
         )}
       </Link>
+      <button
+        type="button"
+        onClick={onProgress}
+        title={t.progress}
+        className="flex items-center gap-1.5 rounded-full px-3 py-1 text-slate-200 transition hover:bg-white/10 hover:text-white"
+      >
+        <Star className="size-4" />
+        <span className="max-sm:sr-only">{t.level}</span>
+        <span className="tabular-nums">{levelOf(progress.xp).level}</span>
+      </button>
     </nav>
   );
 }

@@ -143,6 +143,7 @@ function RulesOption() {
   const { t } = useLang();
   const timeLimits = timeLimitsFor(settings);
   const roundSizes = roundSizesFor(settings);
+  const round = roundOf(settings);
 
   if (timeLimits.length > 0) {
     return (
@@ -181,7 +182,7 @@ function RulesOption() {
         <Segmented
           size="sm"
           label={t.questions}
-          value={String(roundOf(settings))}
+          value={String(round)}
           onChange={(value) =>
             change({ roundSize: roundSizes.find((size) => String(size) === value) ?? null })
           }
@@ -190,7 +191,7 @@ function RulesOption() {
             label: size ? String(size) : t.allOfThem,
           }))}
         />
-        <span className="ml-2.5 truncate text-slate-400">{t.questions}</span>
+        {round && <span className="ml-2.5 truncate text-slate-400">{t.questions}</span>}
       </>
     );
   }

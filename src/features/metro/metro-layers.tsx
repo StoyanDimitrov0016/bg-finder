@@ -94,7 +94,7 @@ export function StationDots({ view, lang }: StationDotsProps) {
       // Leaflet sets a path's class only when it is made: a new class means a new dot,
       // which also plays a flash's animation from the start.
       <CircleMarker
-        key={`${station.id} ${className} ${flashing?.nonce ?? ""}`}
+        key={`${station.id} ${className} ${flashing?.nonce ?? ""} ${view.hoverNames}`}
         center={latLng(station)}
         radius={look.radius}
         className={className}
@@ -105,10 +105,15 @@ export function StationDots({ view, lang }: StationDotsProps) {
           opacity: hidden ? 0 : 1,
           fillOpacity: hidden ? 0 : 1,
         }}
-        interactive={false}
+        interactive={view.hoverNames}
       >
-        {labels.has(station.id) && (
-          <Tooltip permanent direction="right" offset={[8, 0]} className="map-metro-label">
+        {(labels.has(station.id) || view.hoverNames) && (
+          <Tooltip
+            permanent={!view.hoverNames}
+            direction="right"
+            offset={[8, 0]}
+            className="map-metro-label"
+          >
             {stationName(station, lang)}
           </Tooltip>
         )}

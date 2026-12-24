@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
+import { AwardLine } from "~/features/progress/award-line";
 import { summarize } from "~/game/engine";
 import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
 import { PRACTICE_ROUND, practiceAction } from "~/game/new-game";
@@ -20,6 +21,7 @@ export function ResultPanel() {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       {route ? <RouteResult route={route} title={t[routeOutcome(state)]} /> : <QuizResult />}
+      <AwardLine />
       {!route && <PractiseMissed />}
 
       <div className="grid w-full grid-cols-2 gap-2">
@@ -132,20 +134,17 @@ export function QuizResult() {
         </span>
       </div>
 
-      <div className="flex min-h-6 items-center gap-1.5 text-sm">
-        {improved ? (
-          <span className="flex items-center gap-1.5 text-amber-300">
-            <Trophy className="size-4" />
-            {t.newBest}
-          </span>
-        ) : (
-          previous && (
-            <span className="text-slate-400">
-              {t.best}: {bestText}, {formatTime(previous.ms)}
-            </span>
-          )
-        )}
-      </div>
+      {improved && (
+        <div className="flex items-center gap-1.5 text-sm text-amber-300">
+          <Trophy className="size-4" />
+          {t.newBest}
+        </div>
+      )}
+      {!improved && previous && (
+        <div className="text-sm text-slate-400">
+          {t.best}: {bestText}, {formatTime(previous.ms)}
+        </div>
+      )}
     </>
   );
 }

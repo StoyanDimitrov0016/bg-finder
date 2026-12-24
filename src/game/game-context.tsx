@@ -1,4 +1,5 @@
 import { type ReactNode, createContext, use, useEffect, useEffectEvent, useReducer } from "react";
+import { recordProgress } from "~/progress/progress-store";
 import { MissingProviderError } from "~/lib/app-error";
 import { type GameState, type Settings, initialState } from "./state";
 import { practiceAction, startAction } from "./new-game";
@@ -42,6 +43,8 @@ export function GameProvider({ initial, onChange, children }: GameProviderProps)
       saveBest(recordKey(next.settings), next.best.record);
     }
     onChange({ previous: state, next, action });
+    // Last, so a badge for the daily challenge's streak sees today's result.
+    recordProgress({ previous: state, next, action });
   }
 
   // One clock for everything timed: the countdown, the time limit and the shown answers.

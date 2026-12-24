@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { PlayPanel } from "~/features/dock/play-panel";
 import { PractiseMissed, ResultPanel } from "~/features/dock/result-panel";
+import { AwardLine } from "~/features/progress/award-line";
 import { GameScreen } from "~/features/game/game-screen";
 import { type DailyRecord, currentStreak, dayOf } from "~/game/daily";
 import { dailyAction, isDailyStarted } from "~/game/daily-run";
@@ -83,7 +84,12 @@ export function DailyPage({ day, record, onNewDay }: DailyPageProps) {
       {panel === "result" && record && (
         <div className="flex flex-col gap-2">
           <DailyResult record={record} settings={state.settings} />
-          {state.phase === "done" && <PractiseMissed />}
+          {state.phase === "done" && (
+            <>
+              <AwardLine />
+              <PractiseMissed />
+            </>
+          )}
         </div>
       )}
       {panel === "practiced" && <ResultPanel />}

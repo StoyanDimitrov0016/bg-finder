@@ -40,6 +40,10 @@
   fill: #34d399;
 }
 
+.map-city[data-kind="learning"] .map-city-dot {
+  fill: #fbbf24;
+}
+
 .map-city[data-kind="missed"] .map-city-dot {
   fill: #fb7185;
 }

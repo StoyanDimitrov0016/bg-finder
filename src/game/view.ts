@@ -13,6 +13,10 @@ export type RegionState =
   | "target"
   | "found"
   | "missed"
+  // The progress map: what the player knows.
+  | "known"
+  | "learning"
+  | "weak"
   // Route mode:
   | "hidden"
   | "start"
@@ -28,7 +32,7 @@ export type Box = [number, number, number, number];
 export interface MapPoint {
   id: string;
   point: Point;
-  kind: "city" | "found" | "missed" | "answer" | "pin";
+  kind: "city" | "found" | "learning" | "missed" | "answer" | "pin";
   /** The city whose name is written beside the dot, if any. */
   labelOf: string | null;
 }

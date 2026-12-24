@@ -95,6 +95,22 @@
   stroke: #7f2a3a;
 }
 
+/* The progress map: one colour for each grade, the same as the legend's. */
+.map-region[data-state="known"] {
+  fill: color-mix(in oklab, #34d399 62%, var(--color-ink));
+  stroke: #064e3b;
+}
+
+.map-region[data-state="learning"] {
+  fill: color-mix(in oklab, #fbbf24 55%, var(--color-ink));
+  stroke: #78350f;
+}
+
+.map-region[data-state="weak"] {
+  fill: url(#missed-hatch);
+  stroke: #7f2a3a;
+}
+
 /* Route mode. Hidden regions keep their shape for clicks but show nothing, not even borders. */
 .map-region[data-state="hidden"] {
   fill: transparent;

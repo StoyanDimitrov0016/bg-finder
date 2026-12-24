@@ -1,0 +1,66 @@
+import { cities } from "~/data/cities";
+import { lines } from "~/data/metro";
+import type { MetroView } from "~/game/metro-view";
+import type { MapPoint, MapView, RegionState } from "~/game/view";
+import { NO_POINTS } from "~/game/view-parts";
+import type { Grade, Progress } from "./progress";
+
+/*
+ * The maps as a picture of what the player knows: each place in the colour of its grade, and
+ * the places never asked left plain.
+ */
+
+const STATES: Record<Grade, RegionState> = { 0: "weak", 1: "learning", 2: "known" };
+const DOTS: Record<Grade, MapPoint["kind"]> = { 0: "missed", 1: "learning", 2: "found" };
+
+type Places = Progress["places"]["metro"];
+
+function statesOf(places: Places) {
+  const states: Record<string, RegionState> = {};
+  for (const [id, { grade }] of Object.entries(places)) {
+    states[id] = STATES[grade];
+  }
+
+  return states;
+}
+
+/** The country's map for every level but the metro. */
+export function knowledgeMap(
+  progress: Progress,
+  level: Exclude<keyof Progress["places"], "metro">,
+) {
+  const view: MapView = {
+    interactive: level === "municipalities" ? "municipalities" : "provinces",
+    states: level === "cities" ? {} : statesOf(progress.places[level]),
+    labels: [],
+    forcedLabels: [],
+    labelKind: level === "plates" ? "plate" : "name",
+    blank: false,
+    focus: null,
+    flash: null,
+    ...NO_POINTS,
+  };
+  if (level !== "cities") {
+    return view;
+  }
+
+  const points = cities.map((city): MapPoint => {
+    const place = progress.places.cities[city.id];
+    const kind = place ? DOTS[place.grade] : "city";
+    return { id: city.id, point: city.point, kind, labelOf: place?.grade === 2 ? city.id : null };
+  });
+  return { ...view, points };
+}
+
+export function knowledgeMetro(progress: Progress): MetroView {
+  return {
+    lines: lines.map((line) => line.id),
+    states: statesOf(progress.places.metro),
+    labels: [],
+    hoverNames: true,
+    flash: null,
+    picking: false,
+    frameKey: "knowledge",
+    focus: null,
+  };
+}
