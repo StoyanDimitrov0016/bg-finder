@@ -2,8 +2,10 @@ node_modules
 dist
 *.local
 
-# Vitest reports and artifacts
+# Vitest and Playwright reports and artifacts
 .vitest/
+test-results/
+playwright-report/
 
 # TypeScript build cache
 tsconfig.tsbuildinfo
