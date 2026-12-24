@@ -1,4 +1,4 @@
-import { Play } from "lucide-react";
+import { Play, Users } from "lucide-react";
 import { stations } from "~/data/metro";
 import { municipalities, provinces } from "~/data/regions";
 import { useChangeSettings, useGame, useStartGame } from "~/game/game-context";
@@ -8,8 +8,13 @@ import { Segmented } from "~/ui/segmented";
 import { ModeCards } from "./mode-cards";
 import { SetupOptions } from "./setup-options";
 
-/** The menu: what to play, then start it. */
-export function SetupPanel() {
+interface SetupPanelProps {
+  /** Opens the panel for playing in a room. */
+  onFriends: () => void;
+}
+
+/** The menu: what to play, then start it alone or with friends. */
+export function SetupPanel({ onFriends }: SetupPanelProps) {
   const { settings } = useGame();
   const startGame = useStartGame();
   const { t } = useLang();
@@ -17,7 +22,7 @@ export function SetupPanel() {
   return (
     <div className="flex flex-col gap-3">
       <GamePicker />
-      <div className="grid gap-2">
+      <div className="grid grid-cols-2 gap-2 @md:grid-cols-[3fr_2fr]">
         <button
           type="button"
           onClick={startGame}
@@ -26,6 +31,14 @@ export function SetupPanel() {
         >
           <Play className="size-4 fill-current" />
           {t.start}
+        </button>
+        <button
+          type="button"
+          onClick={onFriends}
+          className="btn-quiet flex min-w-0 items-center justify-center gap-2 px-2 py-3"
+        >
+          <Users className="size-4 shrink-0" />
+          <span className="truncate">{t.withFriends}</span>
         </button>
       </div>
     </div>

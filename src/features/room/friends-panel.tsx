@@ -1,0 +1,120 @@
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Users } from "lucide-react";
+import { useState } from "react";
+import { describeGame } from "~/features/dock/settings-summary";
+import { useGame } from "~/game/game-context";
+import { canStart } from "~/game/setup";
+import type { Strings } from "~/lib/i18n";
+import { useLang } from "~/lib/lang-context";
+import { CODE_LENGTH, type CreateRefusal, PlayerNameSchema, RoomCodeSchema } from "~/room/protocol";
+import { createRoom } from "./create-room";
+import { enterRoom, loadGuest, saveGuest } from "./guest";
+import { ProfilePicker } from "./profile-picker";
+
+const REFUSALS = {
+  off: "refusedOff",
+  dayFull: "refusedDayFull",
+  tooFast: "refusedTooFast",
+  failed: "refusedFailed",
+} as const satisfies Record<CreateRefusal, keyof Strings>;
+
+interface FriendsPanelProps {
+  onBack: () => void;
+}
+
+/** From the menu into a room: who you are, then a new room with this game, or a friend's code. */
+export function FriendsPanel({ onBack }: FriendsPanelProps) {
+  const { settings } = useGame();
+  const { lang, t } = useLang();
+  const navigate = useNavigate();
+  const [guest] = useState(() => loadGuest(lang));
+  const [profile, setProfile] = useState(guest.profile);
+  const [code, setCode] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [refused, setRefused] = useState<CreateRefusal | null>(null);
+
+  const named = PlayerNameSchema.safeParse(profile.name).success;
+  const game = describeGame(settings, lang, t);
+
+  function goTo(room: string) {
+    saveGuest(guest, { ...profile, name: profile.name.trim() });
+    enterRoom(room);
+    void navigate({ to: "/room/$code", params: { code: room } });
+  }
+
+  async function create() {
+    setCreating(true);
+    setRefused(null);
+    const result = await createRoom(settings);
+    if ("code" in result) {
+      goTo(result.code);
+      return;
+    }
+
+    setCreating(false);
+    setRefused(result.refused);
+  }
+
+  return (
+    <div className="short:gap-2 flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label={t.back}
+          title={t.back}
+          className="grid size-8 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
+        >
+          <ArrowLeft className="size-4" />
+        </button>
+        <span className="truncate text-sm text-slate-300">
+          {game.title} <span className="text-slate-500">· {game.detail}</span>
+        </span>
+      </div>
+
+      <ProfilePicker profile={profile} onChange={setProfile} />
+
+      <button
+        type="button"
+        onClick={() => void create()}
+        disabled={!named || creating || !canStart(settings)}
+        className="btn-primary short:py-2 flex items-center justify-center gap-2 py-3 text-base"
+      >
+        <Users className="size-4" />
+        {t.createRoom}
+      </button>
+      {refused && (
+        <p role="alert" className="text-center text-sm text-amber-200">
+          {t[REFUSALS[refused]]}
+        </p>
+      )}
+
+      <form
+        className="flex items-center gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          goTo(code);
+        }}
+      >
+        <input
+          value={code}
+          onChange={(event) => setCode(event.target.value.trim().toUpperCase())}
+          maxLength={CODE_LENGTH}
+          aria-label={t.haveCode}
+          placeholder={t.haveCode}
+          autoComplete="off"
+          spellCheck={false}
+          className="short:py-2 min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5 font-semibold tracking-widest text-white outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-500 focus:border-emerald-400/50"
+        />
+        <button
+          type="submit"
+          disabled={!named || !RoomCodeSchema.safeParse(code).success}
+          className="btn-quiet short:py-2 flex items-center gap-2 px-4 py-2.5"
+        >
+          {t.join}
+          <ArrowRight className="size-4" />
+        </button>
+      </form>
+    </div>
+  );
+}

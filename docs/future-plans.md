@@ -13,31 +13,21 @@ moved onto the account. Accounts also put players on leaderboards.
 ## Order of work
 
 1. **Done:** TanStack Router, with the game's settings in typed search params (`src/game/search.ts`).
-2. Move the app onto Cloudflare: the Vite app plus a small Worker, through Cloudflare's Vite
-   plugin, so the game, the API and Durable Objects run in one dev server and deploy together.
-3. Rooms for guests (below).
+2. **Done:** the app on Cloudflare, with a small Worker and Durable Objects.
+3. **Done:** rooms for guests (see "Rooms" in `AGENTS.md`).
 4. Progression for guests, kept in the browser (below).
 5. Accounts with Google sign-in, which take over the guest's progress.
 6. Leaderboards.
 
 Each step works on its own, so the app can ship after any of them.
 
-## Rooms
+## Rooms, next
 
-- A route such as `/room/$code`. The code is short and readable, so it can be read out loud.
-- One Durable Object per room. It holds the settings, the seed (which already fixes the order,
-  the plates and the cities), the players and their results.
-- The game rules in `src/game/engine.ts` are pure functions over `GameState`. The room runs the
-  same engine, so the server decides who answered first and what counts; the browser sends
-  answers and receives state. Nobody can cheat by editing the page.
-- Rounds advance on the room's clock, so everyone sees each question at the same moment. The
-  3-2-1 countdown already in "name all" can open every multiplayer round.
-- Every message a browser sends is checked with a Zod schema before the engine sees it. If that
-  ever shows up as slow, `z.compile()` (Zod 4.6+) builds a faster parser, but it generates code
-  with `new Function`, which Cloudflare Workers forbid as far as I know: test it in a Worker, or
-  use `z.withParser()` with a parser built ahead of time.
-- Up to 8 players per room to start with. The room closes itself after a few idle minutes.
-- A player who drops can rejoin with the same nickname while the room is open.
+- **Answers checked by the server.** Today each browser checks its own, which is fine among
+  friends but not for a public leaderboard. The engine is pure functions over `GameState`, so a
+  room could run it and take answers instead of results; it would cost a message and some
+  compute per answer.
+- **Rounds in step**, where everyone sees each question at the same moment and speed scores.
 
 ## Progression
 
@@ -70,14 +60,13 @@ Each step works on its own, so the app can ship after any of them.
   requests fail until midnight UTC instead of charging. At the time of writing: 100,000
   requests a day, 5 million database rows read and 100,000 written a day, 5 GB stored.
   Check the current numbers before relying on them.
-- **Turnstile** (Cloudflare's free bot check) before creating or joining a room, and before
-  signing up.
-- **Rate limits:** rooms created per visitor, messages per connection, answers per second.
-- **Hibernating WebSockets**, so idle rooms use no compute time.
+- The rooms' own limits are in `src/room/limits.ts`. The daily quotas belong to the whole
+  Cloudflare account, so other Workers on it share them.
+- **Turnstile** (Cloudflare's free bot check) before creating a room if bots ever show up, and
+  before signing up. It needs a site key made in the dashboard.
 - Leave the paid plan, and its spending limits, for when real players need more.
 
 ## Open questions
 
 - Public matchmaking, or private room codes only?
-- Does a room play one mode, or a mix of rounds across levels?
 - How much XP should multiplayer give compared with solo?

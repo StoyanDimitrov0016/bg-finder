@@ -18,8 +18,9 @@ pnpm exec intent load <package>#<skill>  # print one skill
 The folder and package are `bg-finder`. A geography game on a vector map of Bulgaria: its 28 provinces (области) and 265
 municipalities (общини). Modes: find a named region on the map, name a highlighted region, name
 them all from memory (optionally timed), and route: link two regions on a map with no inner
-borders in as few guesses as possible. A game can cover the whole country or one province's
-municipalities. A third level, plates, plays the provinces by registration plate codes
+borders in as few guesses as possible. A game can cover the whole country or the municipalities
+of any provinces picked on the map (`Settings.provinces`; empty means all), and on the metro any
+of the four lines (`Settings.lines`, the same way). A third level, plates, plays the provinces by registration plate codes
 (`src/data/plates.ts`; electric "ЕА"/"ЕМ" plates carry no province and are left out). A fourth,
 cities, shows towns from satellite images (Esri World Imagery through Leaflet, lazy-loaded):
 pin the city on the map (scored by kilometres off), name it, do both, or name them all. Towns
@@ -31,12 +32,12 @@ Ideas for later live in `docs/future-plans.md`.
 ## Stack
 
 Vite + React 19 (React Compiler), Tailwind 4, motion, d3-zoom for pan and pinch, TanStack Router,
-Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. No server code yet. Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
+Zod at every boundary: links, saved data, and what the data scripts fetch or read (`scripts/json.ts`) (schemas named in PascalCase ending in `Schema`), react-leaflet for the two Leaflet maps, Vitest. The server is one small Worker for rooms (`src/server/`). Code style: `docs/code-style.md`. Run `pnpm check` after changes (types, lint, knip, format, tests). The lint plugins carry aliases (`quiz-tailwind`, `quiz-react-compiler`) from when this lived in a shared playground, where one editor process loaded every project's config.
 
 ## Deploy
 
-Cloudflare Workers, static assets only, on the free plan (asset requests are free and
-unlimited). When interacting with Cloudflare, use the `cf` CLI, not Wrangler; Cloudflare's
+Cloudflare Workers on the free plan: the game is static assets (free and unlimited requests),
+and only `/api/*` runs the Worker and its Durable Objects. When interacting with Cloudflare, use the `cf` CLI, not Wrangler; Cloudflare's
 official skills are at github.com/cloudflare/skills. `cloudflare.config.ts` is the config (no
 Wrangler file); `cf init` can't set up TanStack Router projects, so it was written by hand.
 `pnpm deploy` runs the checks, then `cf deploy`.
@@ -94,6 +95,29 @@ mountain; panning stops just past it. In "find" rounds a
 click snaps to the nearest station within a few dozen pixels, with a ring showing which before
 the click: there is no free pin.
 
+## Rooms
+
+Guests race in a room at `/room/<code>`, without accounts. Everyone deals the same game from the
+room's settings and seed (`dealGame`), plays it at their own pace with the solo reducer, and
+reports progress. Browsers check their own answers, so a cheater could fake a result; that is the
+trade for rooms that cost almost nothing. Times are the room's own clock.
+
+- `src/room/`: what both sides share. `protocol.ts` has the Zod schemas of every message,
+  `room-rules.ts` the whole room as pure functions (joining, hosts, rounds, closing), tested in
+  `room-rules.test.ts`; put new rules there, not in the Durable Object. `limits.ts` holds every
+  limit, and `limits.test.ts` checks that a full day of rooms at their caps stays in the free
+  plan. (Someone set on using up the day's requests still can, from many addresses.)
+- `src/server/`: its own TypeScript project, with Workers types. `index.ts` is the Worker (checks
+  the Origin and rate limits, opens rooms), `room-object.ts` one room (hibernating WebSockets,
+  storage and the alarm), `room-quota.ts` counts the day's rooms. A player's live progress rides
+  on their connection's attachment, not in storage, because writes are the scarcest quota.
+- `src/features/room/`: `use-room-connection.ts` keeps the socket, `room-context.tsx` brings the
+  game in line with the room and reports back, `guest.ts` is who this browser is and its run in
+  progress (so a reload goes on where it was).
+- `ROOMS` in `cloudflare.config.ts` is the off switch: anything but `"on"` closes the rooms.
+- Dev and preview run the real Worker and Durable Objects locally; open a second browser profile
+  for a second player (two tabs of one profile are the same guest).
+
 ## Code map
 
 - `src/game/state.ts`: the domain model (settings, state, the rules' numbers);
@@ -124,7 +148,7 @@ the click: there is no free pin.
   `prompts.ts` (string keys for placeholders and captions), `layout.ts` (which panes show).
 - Language: `src/lib/lang-context.tsx` (`useLang` gives `lang`, `t` and `setLang`).
 - Tests (`pnpm test`, Vitest): only where state is orchestrated, the reducer's transitions,
-  metro routes and answer matching. Components aren't tested.
+  dealing and resuming, the rooms' rules, links, metro routes and answer matching. Components aren't tested.
 - `src/data/places.ts`: one name lookup across regions, cities and stations, for the dock.
 - Routing is TanStack Router with code-based routes (`src/router.tsx`, `src/routes/`); no
   generated route tree. The game is the `/` route; its settings live in typed search params
@@ -138,7 +162,7 @@ the click: there is no free pin.
   `bgq:` prefix, so saved records survive the rename). Every read takes a schema; every entry
   carries `createdAt` and `updatedAt`, and `storedEntries()` lists them for a cleanup. Guest
   progress will live there too.
-- Plans for rooms, progression, accounts and leaderboards: `docs/future-plans.md`.
+- Plans for progression, accounts and leaderboards: `docs/future-plans.md`.
 - `src/lib/names.ts`: answer matching (Cyrillic, Latin, chat Latin, small typos through
   `fastest-levenshtein`, aliases). A number
   standing alone stays part of the name, and II or III count as 2 or 3, so "Mladost 1" and
@@ -157,7 +181,7 @@ the click: there is no free pin.
 - Pins are scored from the city's edge (a radius estimated from population), not its centre.
 - Pin rounds: a click places a pin that can be moved; nothing counts until Confirm (or Enter
   with a name, in "both"). Regions take no hover or clicks while pinning.
-- The setup panel keeps the same four rows in every level and mode, so it never shifts.
+- The setup panel keeps the same rows in every level and mode, so it never shifts.
 - Errors: anything thrown on purpose is an `AppError` (`src/lib/app-error.ts`) with a code, an
   English message and a player's description in both languages. Each domain keeps its own in a
   `*.errors.ts` file (`src/data/data.errors.ts` for missing or empty generated data,

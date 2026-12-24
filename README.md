@@ -15,7 +15,8 @@ ways to play.
 
 - **Provinces and municipalities.** The 28 provinces and 265 municipalities on a map of
   Bulgaria. Find a named one on the map, name a highlighted one, or name them all from memory,
-  with or without a time limit. Municipalities can cover the whole country or one province.
+  with or without a time limit. Municipalities can cover the whole country or the provinces you
+  pick on the map.
 - **Plates.** Every province has its own letters on car plates, like CB for Sofia or PB for
   Plovdiv. See a plate and find where the car is from, or the other way round. The plates use
   the real, current series.
@@ -23,7 +24,7 @@ ways to play.
   close you got, name it, or do both. Choose how big the towns are, from 100,000 people down to
   10,000.
 - **Metro.** Sofia's 50 metro stations on their own map, drawn or on satellite imagery. Find a
-  station, name one, or name them all.
+  station, name one, or name them all, on all four lines or just the ones you pick.
 
 The regions and the metro also have **routes**: you get a start and a finish, and you name what
 lies in between, the regions or the stations, in as few guesses as you can.
@@ -33,6 +34,13 @@ lies in between, the regions or the stations, in as few guesses as you can.
 ![A metro route: from one station to another, naming the stops on the way](docs/screenshots/metro-route.jpg)
 
 ![A plate round: where is this car from?](docs/screenshots/plates.jpg)
+
+## With friends
+
+Open a room, send its link or read out its five-letter code, and race up to seven friends. No
+accounts: everyone picks a name (or rolls the dice for one) and an avatar. The host chooses any
+game above, everyone gets the same questions, and a leaderboard with everyone's result and time
+closes the round. A room with nobody else in it closes after three minutes.
 
 ## Also
 
