@@ -5,8 +5,6 @@ import { lazyRouteComponent } from "@tanstack/react-router";
  * `lazy`: when a deploy has replaced the file under an open tab, it reloads the page once.
  */
 
-export const SettingsSheet = lazyRouteComponent(() => import("./settings-sheet"), "SettingsSheet");
-
 export const ProgressSheet = lazyRouteComponent(
   () => import("~/features/progress/progress-sheet"),
   "ProgressSheet",

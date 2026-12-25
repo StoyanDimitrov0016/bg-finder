@@ -228,29 +228,33 @@ test("the theme follows the system until one is chosen, and the choice stays", a
   await page.emulateMedia({ colorScheme: "light" });
   await expect.poll(ground).toBe("light");
 
-  await button(page, "Settings").click();
-  await button(page, "Dark").click();
+  await button(page, "Dark theme").click();
   await expect.poll(ground).toBe("dark");
   await page.reload();
   await expect.poll(ground).toBe("dark");
 
-  await button(page, "Settings").click();
-  await expect(button(page, "Dark")).toHaveAttribute("aria-pressed", "true");
-  await button(page, "System").click();
+  await expect(button(page, "Dark theme")).toHaveAttribute("aria-pressed", "true");
+
+  // Back at the system's own theme, the page follows the system again.
+  await button(page, "Light theme").click();
   await expect.poll(ground).toBe("light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect.poll(ground).toBe("dark");
 });
 
 test("the language changes on the spot and is remembered", async ({ page }) => {
   await page.goto("/");
-  await button(page, "Settings").click();
   await button(page, "Български").click();
-  await expect(page.getByRole("dialog", { name: "Настройки" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "bg");
 
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.reload();
   await expect(button(page, "Старт")).toBeVisible();
+
+  // A phone shows only the flag in use; pressing it changes to the other.
+  await page.setViewportSize({ width: 360, height: 640 });
+  await expect(button(page, "English")).toBeHidden();
+  await button(page, "Български").click();
+  await expect(button(page, "Start")).toBeVisible();
 });
 
 test("on a phone, a sheet keeps what was typed when the phone turns", async ({ page }) => {

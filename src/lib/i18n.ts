@@ -7,8 +7,6 @@ export const LangSchema = z.enum(["bg", "en"]);
 
 export type Lang = z.infer<typeof LangSchema>;
 
-export const LANGS = LangSchema.options;
-
 /** Each language in its own words, so its speakers find it whatever the page speaks now. */
 export const LANG_NAMES: Record<Lang, string> = { bg: "Български", en: "English" };
 

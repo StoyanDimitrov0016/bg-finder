@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Brand, HEADER_ROW } from "./brand";
-import { SettingsButton } from "./settings-button";
+import { HeaderSwitches } from "./header-switches";
 
 interface StatusPageProps {
   icon: ReactNode;
@@ -21,7 +21,7 @@ export function StatusPage({ icon, title, hint = null, children }: StatusPagePro
       <header className="absolute inset-x-0 top-0">
         <div className={HEADER_ROW}>
           <Brand />
-          <SettingsButton />
+          <HeaderSwitches />
         </div>
       </header>
 

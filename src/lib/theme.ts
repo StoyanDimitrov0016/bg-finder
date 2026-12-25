@@ -9,11 +9,12 @@ import { useMediaQuery } from "./use-media-query";
  * `data-theme`, and it's remembered.
  */
 
-export const THEMES = ["system", "light", "dark"] as const;
-export type Theme = (typeof THEMES)[number];
+const ChosenSchema = z.enum(["light", "dark"]);
+type Chosen = z.infer<typeof ChosenSchema>;
+type Theme = Chosen | "system";
 
 const THEME_KEY = "theme";
-const ChosenSchema = z.enum(["light", "dark"]);
+const SYSTEM_IS_DARK = "(prefers-color-scheme: dark)";
 
 /** The page's ground, for the browser's own bar around it. */
 export const THEME_COLORS = { light: "#dfe9f1", dark: "#0b1220" } as const;
@@ -38,8 +39,10 @@ function chosenTheme(): Theme {
   return ChosenSchema.safeParse(document.documentElement.dataset["theme"]).data ?? "system";
 }
 
-export function setTheme(theme: Theme) {
-  if (theme === "system") {
+/** Back at what the system uses, the page follows the system again. */
+export function chooseTheme(theme: Chosen) {
+  const system = window.matchMedia(SYSTEM_IS_DARK).matches ? "dark" : "light";
+  if (theme === system) {
     delete document.documentElement.dataset["theme"];
     removeStored(THEME_KEY);
   } else {
@@ -64,9 +67,9 @@ export function paintBrowserBar(theme: Theme) {
   }
 }
 
-/** Whether the page is dark now, for a canvas, which can't read CSS. */
+/** Whether the page is dark now, for what CSS can't do: a canvas, or the theme's own switch. */
 export function useIsDark() {
   const theme = useTheme();
-  const systemIsDark = useMediaQuery({ query: "(prefers-color-scheme: dark)" });
+  const systemIsDark = useMediaQuery({ query: SYSTEM_IS_DARK });
   return theme === "system" ? systemIsDark : theme === "dark";
 }
