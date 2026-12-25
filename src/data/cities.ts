@@ -43,6 +43,12 @@ export function cityName(city: City, lang: "bg" | "en") {
   return lang === "bg" ? city.nameBg : city.nameEn;
 }
 
+/** The city closest to a point of the map. */
+export function nearestCity([x, y]: [number, number]): City {
+  const distance = ({ point }: City) => Math.hypot(point[0] - x, point[1] - y);
+  return cities.reduce((best, city) => (distance(city) < distance(best) ? city : best));
+}
+
 /** Great-circle distance in kilometres. */
 function haversineKm(a: [number, number], b: [number, number]) {
   const rad = Math.PI / 180;

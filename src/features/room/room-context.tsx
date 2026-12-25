@@ -11,6 +11,7 @@ import { type GameChange, GameProvider, useGame, useGameDispatch } from "~/game/
 import { dealGame } from "~/game/new-game";
 import { savedRunOf } from "~/game/saved-run";
 import { savedSettings } from "~/game/search";
+import { triesUsed } from "~/game/state";
 import { MissingProviderError } from "~/lib/app-error";
 import { createThrottle } from "~/lib/throttle";
 import { PROGRESS_MS, SETTINGS_MS } from "~/room/limits";
@@ -67,7 +68,7 @@ export function RoomProvider({ code, guest, children }: RoomProviderProps) {
       reports.run(() => send({ type: "progress", round, progress }));
     }
     const moved = next.results !== previous.results || next.route !== previous.route;
-    if (moved || next.tries !== previous.tries) {
+    if (moved || triesUsed(next) !== triesUsed(previous)) {
       saveRoomRun({ code, round, run: savedRunOf(next) });
     }
   }

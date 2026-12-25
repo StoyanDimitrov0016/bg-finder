@@ -118,6 +118,8 @@ export interface GameState {
   index: number;
   /** Wrong attempts on the current region. */
   tries: number;
+  /** Pinned city rounds: the towns' dots are on the map, and the pin snaps to them. */
+  townsShown: boolean;
   /** True while the answer is shown after a miss; input is ignored until `next`. */
   revealing: boolean;
   results: Record<string, Result>;
@@ -163,6 +165,7 @@ export function initialState(settings: Settings): GameState {
     queue: [],
     index: 0,
     tries: 0,
+    townsShown: false,
     revealing: false,
     results: {},
     feedback: null,
@@ -178,6 +181,11 @@ export function initialState(settings: Settings): GameState {
     previousBest: null,
     best: null,
   };
+}
+
+/** Tries used on this question: wrong answers, and hints, which cost a try each. */
+export function triesUsed(state: GameState) {
+  return state.tries + (state.townsShown ? 1 : 0);
 }
 
 /** The settings the player chose in the menu, whatever game is on. */

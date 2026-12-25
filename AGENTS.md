@@ -229,6 +229,7 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
 - Timed "name all" rounds open with a 3-2-1 countdown (`clockPending` in the engine); the input
   is focused during it, and the clock and answers start when it ends.
 - Pins are scored from the city's edge (a radius estimated from population), not its centre.
+- The pin map's imagery stops at zoom 9 on purpose, so the city can't be looked up on it; the towns' dots are a hint that costs a try. A pin lands only in Bulgaria (`src/data/border.ts`): just past the border it lands on it.
 - Pin rounds: a click places a pin that can be moved; nothing counts until Confirm (or Enter
   with a name, in "both"). Regions take no hover or clicks while pinning.
 - The setup panel keeps the same rows in every level and mode, so it never shifts.

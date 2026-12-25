@@ -1,6 +1,8 @@
 import { lazyRouteComponent } from "@tanstack/react-router";
+import { MapPinned } from "lucide-react";
 import { Suspense } from "react";
 import { BulgariaMap } from "~/features/map/bulgaria-map";
+import { canTakeHint, isPinning } from "~/game/engine";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { metroView } from "~/game/metro-view";
 import { mapView } from "~/game/view";
@@ -8,6 +10,7 @@ import type { Level } from "~/data/regions";
 import { knowledgeMap, knowledgeMetro } from "~/progress/knowledge-view";
 import { useProgress } from "~/progress/progress-store";
 import { useLang } from "~/lib/lang-context";
+import { MapChip } from "~/ui/map-chip";
 
 // Leaflet only loads once the metro level needs it; see lazy-satellite.ts on the loader.
 const MetroMap = lazyRouteComponent(() => import("~/features/metro/metro-map"), "MetroMap");
@@ -28,6 +31,7 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
   const { lang, t } = useLang();
   const { progress } = useProgress();
   const level = overview ?? state.settings.level;
+  const pinning = isPinning(state) && !overview;
 
   return (
     <div
@@ -49,19 +53,34 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
           />
         </Suspense>
       ) : (
-        <BulgariaMap
-          view={overview ? knowledgeMap(progress, level) : mapView(state)}
-          showMunicipalities={level === "municipalities"}
-          lang={lang}
-          revealHover={state.phase !== "playing"}
-          seaLabel={t.blackSea}
-          onSelect={(regionId) => {
-            if (!overview && (!locked || state.phase !== "setup")) {
-              dispatch({ type: "mapSelected", regionId, now: Date.now() });
-            }
-          }}
-          onPin={(point) => dispatch({ type: "pinPlaced", point })}
-        />
+        // On a phone the country fills the pane's width: the button gets a strip above it.
+        <div
+          className="relative size-full data-pinning:portrait:-mt-3 data-pinning:portrait:h-[calc(100%+0.75rem)] data-pinning:portrait:pt-9"
+          data-pinning={pinning ? "" : null}
+        >
+          {pinning && (
+            <MapChip
+              icon={<MapPinned />}
+              onClick={() => dispatch({ type: "townsShown" })}
+              disabled={state.townsShown || !canTakeHint(state)}
+            >
+              {t.showTowns}
+            </MapChip>
+          )}
+          <BulgariaMap
+            view={overview ? knowledgeMap(progress, level) : mapView(state)}
+            showMunicipalities={level === "municipalities"}
+            lang={lang}
+            revealHover={state.phase !== "playing"}
+            seaLabel={t.blackSea}
+            onSelect={(regionId) => {
+              if (!overview && (!locked || state.phase !== "setup")) {
+                dispatch({ type: "mapSelected", regionId, now: Date.now() });
+              }
+            }}
+            onPin={(point) => dispatch({ type: "pinPlaced", point })}
+          />
+        </div>
       )}
     </div>
   );

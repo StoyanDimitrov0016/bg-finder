@@ -69,7 +69,7 @@ describe("a run resumed after a reload", () => {
 
   test("is over when the last answer was already on screen", () => {
     const { queue } = deal({}, 42);
-    const run = { index: queue.length, tries: 0, results: {}, guesses: [] };
+    const run = { index: queue.length, tries: 0, townsShown: false, results: {}, guesses: [] };
     const resumed = deal({}, 42, run);
     expect(resumed.phase).toBe("done");
     // Not an unbeatable 0:00.

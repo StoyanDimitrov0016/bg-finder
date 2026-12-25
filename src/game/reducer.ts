@@ -14,6 +14,7 @@ import {
   next,
   notify,
   placePin,
+  showTowns,
   resume,
   skip,
   start,
@@ -64,6 +65,7 @@ export type GameAction =
   | { type: "pinConfirmed"; now: number }
   | { type: "answered"; text: string; now: number }
   | { type: "hintUsed" }
+  | { type: "townsShown" }
   | { type: "skipped"; now: number }
   | { type: "gaveUp"; now: number }
   | { type: "quit" }
@@ -184,6 +186,7 @@ const ANSWERING = new Set<GameAction["type"]>([
   "pinConfirmed",
   "answered",
   "hintUsed",
+  "townsShown",
   "skipped",
 ]);
 
@@ -217,6 +220,9 @@ function transition(state: GameState, action: GameAction): GameState {
     }
     case "answered": {
       return answer(state, action.text, action.now);
+    }
+    case "townsShown": {
+      return showTowns(state);
     }
     case "hintUsed": {
       return widen(state);

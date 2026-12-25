@@ -1,12 +1,12 @@
-import { cityById, cityRadiusKm, citiesFor, kmToMapUnits } from "~/data/cities";
-import { currentTarget } from "./engine";
+import { cities, cityById, cityRadiusKm, citiesFor, kmToMapUnits } from "~/data/cities";
+import { currentTarget, isPinning } from "./engine";
 import type { GameState } from "./state";
 import type { MapPoint, MapView } from "./view";
 import { NO_POINTS, contextBox } from "./view-parts";
 
 /** Cities: the province map as a backdrop, with dots for the cities answered so far. */
 export function cityView(state: GameState): MapView {
-  const base: Omit<MapView, "points" | "line" | "area" | "pinning" | "plates"> = {
+  const base: Omit<MapView, "points" | "line" | "area" | "imagery" | "pinning" | "plates"> = {
     interactive: "provinces",
     states: {},
     labels: [],
@@ -26,7 +26,15 @@ export function cityView(state: GameState): MapView {
   }
 
   const target = currentTarget(state);
+  const imagery = isPinning(state);
   const points: MapPoint[] = [];
+  if (state.townsShown) {
+    // All of them, whatever sizes are in play: which one it is stays the question.
+    const others = cities.filter((city) => !state.results[city.id]);
+    points.push(
+      ...others.map(({ id, point }) => ({ id, point, kind: "city", labelOf: null }) as const),
+    );
+  }
   for (const [id, result] of Object.entries(state.results)) {
     const city = cityById(id);
     if (city) {
@@ -67,7 +75,6 @@ export function cityView(state: GameState): MapView {
         [...line[1], ...line[1]],
       ])
     : null;
-  const pinning = phase === "playing" && (settings.mode === "find" || settings.mode === "both");
-  const pinningNow = pinning && !state.revealing;
-  return { ...base, focus, points, line, area, pinning: pinningNow, plates: {} };
+  const pinning = imagery && !state.revealing;
+  return { ...base, focus, points, line, area, imagery, pinning, plates: {} };
 }

@@ -54,10 +54,14 @@ export function flashOf(state: GameState): MapView["flash"] {
   return { regionId: feedback.regionId, kind, nonce: feedback.nonce };
 }
 
-export const NO_POINTS: Pick<MapView, "points" | "line" | "area" | "pinning" | "plates"> = {
+export const NO_POINTS: Pick<
+  MapView,
+  "points" | "line" | "area" | "imagery" | "pinning" | "plates"
+> = {
   points: [],
   line: null,
   area: null,
+  imagery: false,
   pinning: false,
   plates: {},
 };

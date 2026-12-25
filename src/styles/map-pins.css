@@ -4,6 +4,25 @@
   cursor: crosshair;
 }
 
+/* Over the satellite image the regions are only borders. */
+.map-imagery {
+  opacity: 0.88;
+}
+
+.map-svg[data-imagery] .map-region {
+  fill: transparent;
+  stroke: rgb(255 255 255 / 0.45);
+}
+
+.map-svg[data-imagery] .map-city[data-kind="city"] .map-city-dot {
+  fill: #f8fafc;
+}
+
+/* Outside the country there is nothing to pin. */
+.map-svg[data-pinning] .map-catch {
+  cursor: grab;
+}
+
 .map-pin-line {
   stroke: #fbbf24;
   stroke-width: 1.6px;

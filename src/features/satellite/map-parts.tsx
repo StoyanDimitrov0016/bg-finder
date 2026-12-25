@@ -3,13 +3,10 @@ import { WifiOff } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { TileLayer, useMap } from "react-leaflet";
 import { useLang } from "~/lib/lang-context";
+import { IMAGERY_URL, MAX_TILE_RETRIES, TILE_RETRY_MS } from "./imagery-source";
 
-/** Esri World Imagery: satellite tiles with no labels, so the image never names a place. */
-const IMAGERY_URL =
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 const LOADED_TILE = ".leaflet-tile-loaded";
 const IMAGERY_ATTRIBUTION = "Imagery © Esri, Maxar, Earthstar Geographics";
-const MAX_TILE_RETRIES = 3;
 /** How often to ask for the whole image again while none of it loads. */
 const REDRAW_MS = 10_000;
 
@@ -32,7 +29,7 @@ function retryTile(event: L.TileErrorEvent) {
     if (tile.isConnected) {
       tile.src = `${url}?retry=${attempt}`;
     }
-  }, 400 * attempt);
+  }, TILE_RETRY_MS * attempt);
   return true;
 }
 

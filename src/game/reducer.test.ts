@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
+import { cities } from "~/data/cities";
 import { provinces } from "~/data/regions";
-import { type GameState, type Settings, initialState } from "./state";
+import { type GameState, type Point, type Settings, initialState, triesUsed } from "./state";
+import { resume } from "./engine";
+import { SavedRunSchema, savedRunOf } from "./saved-run";
 import { distancesFrom, shortestPath } from "./graph";
 import { type GameAction, type NewGame, REVEAL_MS, gameReducer } from "./reducer";
 
@@ -186,5 +189,43 @@ describe("restarting", () => {
     expect(restarted.results).toEqual({});
     expect(restarted.startedAt).toBe(later);
     expect(restarted.revealEndsAt).toBeNull();
+  });
+});
+
+describe("the towns hint", () => {
+  const biggest = cities.reduce((a, b) => (b.population > a.population ? b : a));
+  const near: Point = [biggest.point[0] + 6, biggest.point[1] + 4];
+  const pinning = () =>
+    started({ level: "cities", mode: "find" }, { regionIds: [biggest.id], queue: [biggest.id] });
+  const pin: GameAction = { type: "pinPlaced", point: near };
+  const show: GameAction = { type: "townsShown" };
+
+  test("without it a pin stays where it's put", () => {
+    expect(play(pinning(), pin).pin).toEqual(near);
+  });
+
+  test("snaps the pin to a town, before or after it's placed", () => {
+    expect(play(pinning(), show, pin).pin).toEqual(biggest.point);
+    expect(play(pinning(), pin, show).pin).toEqual(biggest.point);
+  });
+
+  test("costs one try, once, and shares the limit with zooming out", () => {
+    expect(triesUsed(play(pinning(), show, show))).toBe(1);
+    expect(play(pinning(), { type: "hintUsed" }, { type: "hintUsed" }, show).townsShown).toBe(
+      false,
+    );
+  });
+
+  test("scores less than the same pin without it", () => {
+    const confirm: GameAction = { type: "pinConfirmed", now: START };
+    const points = (...actions: GameAction[]) =>
+      play(pinning(), ...actions, confirm).results[biggest.id]?.points ?? 0;
+    expect(points(show, pin)).toBeGreaterThan(0);
+    expect(points(show, pin)).toBeLessThan(points(pin));
+  });
+
+  test("a reload keeps it, and its cost", () => {
+    const saved = SavedRunSchema.parse(savedRunOf(play(pinning(), show)));
+    expect(resume(pinning(), saved, START).townsShown).toBe(true);
   });
 });

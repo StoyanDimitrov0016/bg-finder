@@ -21,8 +21,21 @@ export interface MapZoom {
   scale: number;
   /** Screen pixels per map unit at zoom 1. */
   pixelRatio: number;
+  /** The part of the map in the window, once the last gesture or animation settled. */
+  onScreen: Box | null;
   zoomBy: (factor: number) => void;
   reset: () => void;
+}
+
+function boxOnScreen(layer: SVGGElement): Box | null {
+  const matrix = layer.getScreenCTM()?.inverse();
+  if (!matrix) {
+    return null;
+  }
+
+  const start = new DOMPoint(0, 0).matrixTransform(matrix);
+  const end = new DOMPoint(window.innerWidth, window.innerHeight).matrixTransform(matrix);
+  return [start.x, start.y, end.x, end.y];
 }
 
 function transformFor(box: Box | null) {
@@ -49,6 +62,7 @@ export function useMapZoom({ svgRef, layerRef, focus }: UseMapZoomOptions): MapZ
   const behaviorRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [scale, setScale] = useState(1);
   const [pixelRatio, setPixelRatio] = useState(1);
+  const [onScreen, setOnScreen] = useState<Box | null>(null);
 
   useEffect(
     function attachZoom() {
@@ -70,6 +84,7 @@ export function useMapZoom({ svgRef, layerRef, focus }: UseMapZoomOptions): MapZ
         })
         .on("end", (event: { transform: { k: number } }) => {
           setScale(event.transform.k);
+          setOnScreen(boxOnScreen(layer));
         });
 
       select(svg).call(behavior).on("dblclick.zoom", null);
@@ -80,6 +95,7 @@ export function useMapZoom({ svgRef, layerRef, focus }: UseMapZoomOptions): MapZ
         const ratio = Math.min(rect.width / MAP_WIDTH, rect.height / MAP_HEIGHT);
         svg.style.setProperty("--s", String(ratio));
         setPixelRatio(ratio);
+        setOnScreen(boxOnScreen(layer));
       });
       observer.observe(svg);
 
@@ -124,5 +140,5 @@ export function useMapZoom({ svgRef, layerRef, focus }: UseMapZoomOptions): MapZ
     }
   }
 
-  return { scale, pixelRatio, zoomBy, reset };
+  return { scale, pixelRatio, onScreen, zoomBy, reset };
 }

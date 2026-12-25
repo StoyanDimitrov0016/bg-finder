@@ -16,6 +16,7 @@ import type { Point } from "~/game/state";
 import type { MapView } from "~/game/view";
 import type { Lang } from "~/lib/i18n";
 import { MapControls } from "./map-controls";
+import { MapImagery } from "./map-imagery";
 import { MapLabel, labelFits } from "./map-label";
 import { MapMarker } from "./map-marker";
 import { MAP_PLATE_CLEARANCE, MAP_PLATE_WIDTH, MapPlate, MapPlateHover } from "./map-plate";
@@ -134,6 +135,7 @@ export function BulgariaMap({
         role="img"
         aria-label="Bulgaria"
         data-pinning={view.pinning ? "" : null}
+        data-imagery={view.imagery ? "" : null}
         onPointerLeave={() => setHovered(null)}
       >
         <defs>
@@ -151,7 +153,7 @@ export function BulgariaMap({
         </defs>
 
         <g ref={layerRef} onClick={pinAt}>
-          {/* Catches pins dropped on the sea or just over the border. */}
+          {/* Catches pins dropped just past the coast or the border; they land on it. */}
           <rect
             className="map-catch"
             x={-MAP_WIDTH}
@@ -163,6 +165,7 @@ export function BulgariaMap({
             {seaLabel}
           </text>
           <path className="map-land" d={OUTLINE_PATH} filter="url(#land-shadow)" />
+          {view.imagery && <MapImagery pixelsPerUnit={pixelsPerUnit} onScreen={zoom.onScreen} />}
 
           <g>
             {interactive.map((region) => (

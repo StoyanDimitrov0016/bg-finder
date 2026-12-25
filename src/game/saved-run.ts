@@ -13,6 +13,8 @@ const ResultSchema = z.object({
 export const SavedRunSchema = z.object({
   index: z.number().int().nonnegative(),
   tries: z.number().int().nonnegative(),
+  /** Missing in runs saved before there was this hint. */
+  townsShown: z.boolean().default(false),
   results: z.record(z.string(), ResultSchema),
   /** A route's guesses. */
   guesses: z.array(z.string()),
@@ -24,6 +26,7 @@ export function savedRunOf(state: GameState): SavedRun {
   return {
     index: state.revealing ? state.index + 1 : state.index,
     tries: state.revealing ? 0 : state.tries,
+    townsShown: !state.revealing && state.townsShown,
     results: state.results,
     guesses: state.route?.guesses ?? [],
   };

@@ -7,8 +7,6 @@ import { Imagery, ResizeWatcher } from "./map-parts";
 
 /** How far out each zoom-out hint takes the view. */
 const HINT_STEP = 1.5;
-/** How far the view zooms out once the answer is shown. */
-const REVEAL_ZOOM = 11;
 /** How many screen pixels of image, at the starting zoom, you may pan past the edge of the view. */
 const PAN_SLACK_PX = 900;
 /** Bulgaria and its neighbours: as far as the free view and the answer view may go. */
@@ -19,7 +17,7 @@ interface SatelliteViewProps {
   city: City;
   /** Zoom-out hints used on this city. */
   hints: number;
-  /** The answer is shown: zoom out and let the player look around freely. */
+  /** The answer is shown: the view stays, and the player may look around freely. */
   revealed: boolean;
   /** Pan and zoom anywhere, not just near the city. */
   free: boolean;
@@ -57,14 +55,13 @@ function CityCamera({ city, hints, revealed, free }: SatelliteViewProps) {
 
   useEffect(
     function frameCity() {
-      const center = L.latLng(lat, lon);
       if (revealed) {
         map.setMaxBounds(REGION_BOUNDS);
         map.setMinZoom(FREE_MIN_ZOOM);
-        map.flyTo(center, REVEAL_ZOOM, { duration: 1.2 });
         return;
       }
 
+      const center = L.latLng(lat, lon);
       const zoom = startZoom(city) - hints * HINT_STEP;
       const isNew = shownCity.current !== city.id;
       shownCity.current = city.id;

@@ -1,3 +1,5 @@
+import { pointInCountry } from "~/data/border";
+import { nearestCity } from "~/data/cities";
 import { connects } from "./graph";
 import type { SavedRun } from "./saved-run";
 import {
@@ -14,6 +16,7 @@ import {
   PIN_RADIUS_KM,
   initialState,
   menuSettings,
+  triesUsed,
 } from "./state";
 
 /** Points for a pin on the spot; they halve about every 20 km. */
@@ -21,7 +24,7 @@ const PIN_POINTS = 1000;
 const PIN_FALLOFF_KM = 30;
 /** Points for the right name in "both" mode. */
 const NAME_POINTS = 500;
-/** Share of the points each satellite zoom-out costs. */
+/** Share of the points each hint costs. */
 const HINT_COST = 0.2;
 
 interface StartOptions {
@@ -56,8 +59,8 @@ export function start(state: GameState, options: StartOptions): GameState {
 /** Goes on with a run of this same deal, from before a reload; `now` is when it's resumed. */
 export function resume(state: GameState, run: SavedRun, now: number): GameState {
   const route = state.route ? { ...state.route, guesses: run.guesses } : null;
-  const { index, tries, results } = run;
-  const resumed = { ...state, index, tries, results, route };
+  const { index, tries, townsShown, results } = run;
+  const resumed = { ...state, index, tries, townsShown, results, route };
   const asks = state.settings.mode !== "all" && state.settings.mode !== "route";
   if (!asks || index < state.queue.length) {
     return resumed;
@@ -123,7 +126,7 @@ export function next(state: GameState, now: number): GameState {
     return finish({ ...state, index }, now, "complete");
   }
 
-  return { ...state, index, tries: 0, revealing: false, pin: null };
+  return { ...state, index, tries: 0, townsShown: false, revealing: false, pin: null };
 }
 
 function answerRight(state: GameState, target: string, now: number): GameState {
@@ -185,23 +188,49 @@ export function skip(state: GameState): GameState {
   return reveal(state, target);
 }
 
-/** Satellite hint: zooms the image out, at the cost of a try. The last try can't be spent. */
-export function widen(state: GameState): GameState {
-  if (!currentTarget(state) || state.revealing || state.tries >= MAX_TRIES - 1) {
-    return state;
-  }
-
-  return { ...state, tries: state.tries + 1 };
+/** Whether a question pins its city on the map. */
+export function isPinning(state: GameState) {
+  const { level, mode } = state.settings;
+  return state.phase === "playing" && level === "cities" && (mode === "find" || mode === "both");
 }
 
-/** Pinned city rounds: puts the pin down, or moves it; nothing counts until it's confirmed. */
-export function placePin(state: GameState, point: Point): GameState {
-  const pinning = state.settings.mode === "find" || state.settings.mode === "both";
-  if (!currentTarget(state) || state.revealing || !pinning) {
+/** A hint costs a try, and the last one can't be spent. */
+export function canTakeHint(state: GameState) {
+  return currentTarget(state) !== null && !state.revealing && triesUsed(state) < MAX_TRIES - 1;
+}
+
+/** Satellite hint: zooms the image out. */
+export function widen(state: GameState): GameState {
+  return canTakeHint(state) ? { ...state, tries: state.tries + 1 } : state;
+}
+
+/** Map hint: shows the towns, and the pin snaps to them, also one already down. */
+export function showTowns(state: GameState): GameState {
+  if (!isPinning(state) || state.townsShown || !canTakeHint(state)) {
     return state;
   }
 
-  return { ...state, pin: point };
+  return { ...state, townsShown: true, pin: state.pin && nearestCity(state.pin).point };
+}
+
+/** How far outside the country, in map units, a pin still lands: on the border, for the coast. */
+const PIN_SLACK = 30;
+
+/**
+ * Pinned city rounds: puts the pin down, or moves it; nothing counts until it's confirmed. A
+ * click outside the country changes nothing.
+ */
+export function placePin(state: GameState, point: Point): GameState {
+  if (!isPinning(state) || state.revealing) {
+    return state;
+  }
+
+  const inCountry = pointInCountry(point, PIN_SLACK);
+  if (!inCountry) {
+    return state;
+  }
+
+  return { ...state, pin: state.townsShown ? nearestCity(inCountry).point : inCountry };
 }
 
 function pinPoints(distanceKm: number) {
@@ -225,10 +254,10 @@ export function answerCity(state: GameState, answer: CityAnswer): GameState {
   const nameRight = answer.matches?.includes(target) ?? false;
   const correct = answer.matches ? nameRight : answer.distanceKm <= PIN_RADIUS_KM;
   const earned = pinPoints(answer.distanceKm) + (nameRight ? NAME_POINTS : 0);
-  const points = Math.round(earned * (1 - HINT_COST * state.tries));
+  const points = Math.round(earned * (1 - HINT_COST * triesUsed(state)));
   const result: Result = {
     correct,
-    tries: state.tries + 1,
+    tries: triesUsed(state) + 1,
     distanceKm: answer.distanceKm,
     points,
   };

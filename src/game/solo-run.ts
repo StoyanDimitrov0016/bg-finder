@@ -6,7 +6,7 @@ import type { GameAction } from "./reducer";
 import { SavedRunSchema, runFits, savedRunOf, secondPassed } from "./saved-run";
 import { sameLink } from "./search";
 import { SettingsSchema } from "./settings-schema";
-import type { GameState, Settings } from "./state";
+import { type GameState, type Settings, triesUsed } from "./state";
 
 /*
  * A solo game in progress, kept in the browser after every answer, so closing the page doesn't
@@ -62,8 +62,9 @@ export function keepRun({ previous, next, action }: GameChange) {
   const moved = next.results !== previous.results || next.route !== previous.route;
   // Without the clock, a reload would give back the time since the last answer.
   const run = savedRunOf(next);
-  const begun = run.tries > 0 || run.guesses.length > 0 || Object.keys(run.results).length > 0;
-  if (moved || next.tries !== previous.tries || (begun && secondPassed(previous, next))) {
+  const begun =
+    triesUsed(next) > 0 || run.guesses.length > 0 || Object.keys(run.results).length > 0;
+  if (moved || triesUsed(next) !== triesUsed(previous) || (begun && secondPassed(previous, next))) {
     writeStored(RUN_KEY, soloRunOf(next));
   }
 }

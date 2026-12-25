@@ -11,7 +11,7 @@ import type { GameChange } from "./game-context";
 import { dealGame } from "./new-game";
 import type { GameAction } from "./reducer";
 import { SavedRunSchema, runFits, savedRunOf, secondPassed } from "./saved-run";
-import type { GameState, MetroStyle } from "./state";
+import { type GameState, type MetroStyle, triesUsed } from "./state";
 
 /*
  * What this browser keeps of the daily challenge: the last result with its streak, and today's
@@ -90,7 +90,7 @@ export function keepDaily(day: string, change: GameChange): DailyRecord | null {
     return record;
   }
 
-  const moved = next.results !== previous.results || next.tries !== previous.tries;
+  const moved = next.results !== previous.results || triesUsed(next) !== triesUsed(previous);
   if (moved || secondPassed(previous, next) || (action.type === "started" && !action.game.resume)) {
     saveRun(day, next);
   }

@@ -58,6 +58,8 @@ export interface MapView {
   line: [Point, Point] | null;
   /** The answered city's rough extent, in map units. */
   area: { point: Point; radius: number } | null;
+  /** The country from space under the borders, to aim a pin by. */
+  imagery: boolean;
   /** Clicks drop a pin instead of choosing a region. */
   pinning: boolean;
   /** Plates rounds: the plate each answered province was asked with, drawn in its place. */
@@ -86,6 +88,7 @@ function setupView(state: GameState): MapView {
     points: [],
     line: null,
     area: null,
+    imagery: false,
     pinning: false,
     plates: {},
   };

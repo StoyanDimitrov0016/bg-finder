@@ -1,7 +1,7 @@
 import { ZoomOut } from "lucide-react";
 import { Suspense } from "react";
 import type { City } from "~/data/cities";
-import { MAX_TRIES } from "~/game/state";
+import { canTakeHint } from "~/game/engine";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { useLang } from "~/lib/lang-context";
 import { MapChip } from "~/ui/map-chip";
@@ -27,7 +27,7 @@ export function CityPane({ city }: CityPaneProps) {
         <MapChip
           icon={<ZoomOut />}
           onClick={() => dispatch({ type: "hintUsed" })}
-          disabled={state.revealing || state.tries >= MAX_TRIES - 1}
+          disabled={!canTakeHint(state)}
         >
           {t.zoomOut}
         </MapChip>
