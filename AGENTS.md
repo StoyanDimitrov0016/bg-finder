@@ -56,6 +56,11 @@ Wrangler file); `cf init` can't set up TanStack Router projects, so it was writt
   applies the choice before the first paint.
 - A panel over the game is a `Sheet` (`src/ui/sheet.tsx`): from the bottom on an upright phone,
   at the side elsewhere. Load it through `lazy-sheets.ts` and `OnceOpened`: its library is large.
+- Say it with an icon, the grouping and the order first; add a word only where those can't. An
+  icon that stands for a word still carries it as a `title` and for screen readers. The language
+  and the theme are switches in the header, not a settings panel.
+- An icon has no frame of its own. Floating over a map, the icons that belong together share one;
+  inside a panel or a field they are bare, with a ground only on hover or for the one selected.
 - Texts are in `src/messages/<lang>.json`, read as `t("key")` from `useLang` (use-intl). A text
   with a name or a number in it is one whole message with blanks and plurals, never glued words.
 

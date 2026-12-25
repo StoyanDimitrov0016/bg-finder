@@ -2,7 +2,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Users } from "lucide-react";
 import { useState } from "react";
-import { describeGame } from "~/features/dock/settings-summary";
 import { useGame } from "~/game/game-context";
 import { canStart } from "~/game/setup";
 import type { MessageKey } from "~/lib/i18n";
@@ -57,7 +56,6 @@ function FriendsForm() {
   const [refused, setRefused] = useState<CreateRefusal | null>(null);
 
   const named = PlayerNameSchema.safeParse(profile.name).success;
-  const game = describeGame(settings, lang, t);
 
   function goTo(room: string) {
     saveGuest(guest, { ...profile, name: profile.name.trim() });
@@ -81,11 +79,6 @@ function FriendsForm() {
 
   return (
     <div className="short:gap-2 flex flex-col gap-3">
-      <span className="text-foreground/85 truncate text-sm">
-        {game.title}
-        <span className="text-muted-foreground ml-2">{game.detail}</span>
-      </span>
-
       <ProfilePicker profile={profile} onChange={setProfile} />
 
       <Button

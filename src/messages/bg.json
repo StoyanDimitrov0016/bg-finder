@@ -23,7 +23,7 @@
   "learning": "Учите",
   "weak": "Сгрешени",
   "mode": "Режим",
-  "practiseWeak": "Упражни слабите места",
+  "practiseWeak": "Упражни",
   "dailyTitle": "Предизвикателство на деня",
   "dailyHint": "10 въпроса, един опит",
   "daysInRow": "{count, plural, one {# ден подред} other {# дни подред}}",
@@ -137,7 +137,6 @@
   "avatar": "Образ",
   "createRoom": "Създай стая",
   "haveCode": "Имате код?",
-  "roomCode": "Код на стаята",
   "join": "Влез",
   "joinTitle": "Покана за игра",
   "copyLink": "Копирай връзката",
@@ -180,7 +179,6 @@
   "pointWord": "{count, plural, one {точка} other {точки}}",
   "levelNumber": "Ниво {level}",
   "questionCount": "{count, plural, one {# въпрос} other {# въпроса}}",
-  "badgesWon": "Значки: {won}/{total}",
   "citiesOver": "Градове {count, number}+",
   "badge": {
     "firstGame": {

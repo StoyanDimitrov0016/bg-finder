@@ -39,7 +39,7 @@ function reserveRoom(sheet: HTMLElement | null) {
 interface SheetProps {
   open: boolean;
   onClose: () => void;
-  title: string;
+  title: ReactNode;
   closeLabel: string;
   /** The page behind stays in use, and the map makes room. */
   besideMap?: boolean;
@@ -102,7 +102,9 @@ export function Sheet({
               />
             )}
             <div className="flex shrink-0 items-center justify-between gap-2 pt-2 pr-3 pl-4">
-              <Drawer.Title className="truncate text-lg font-semibold">{title}</Drawer.Title>
+              <Drawer.Title className="flex min-w-0 items-center gap-2 truncate text-lg font-semibold">
+                {title}
+              </Drawer.Title>
               <Button
                 variant="ghost"
                 size="icon-sm"

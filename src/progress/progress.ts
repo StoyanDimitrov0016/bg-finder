@@ -125,6 +125,13 @@ export function levelOf(xp: number) {
   return { level, into, needed: level * LEVEL_STEP };
 }
 
+/** How many of a level's places are known, on the way, and missed last time. */
+export function gradeCounts(progress: Progress, level: Level) {
+  const grades = Object.values(progress.places[level]).map((place) => place.grade);
+  const having = (grade: Grade) => grades.filter((each) => each === grade).length;
+  return { known: having(2), learning: having(1), missed: having(0) };
+}
+
 /** How many of these places the player knows. */
 export function knownCount(progress: Progress, level: Level) {
   return Object.values(progress.places[level]).filter((place) => place.grade === 2).length;

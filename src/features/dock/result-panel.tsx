@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Clock, RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
+import { Clock, Crosshair, RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
 import { AwardLine } from "~/features/progress/award-line";
 import { summarize } from "~/game/engine";
 import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
@@ -109,7 +109,13 @@ export function QuizResult() {
 
       <div className="text-foreground/85 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
         {scored && summary.averageKm !== null && (
-          <span>{t("averageOff", { km: Math.round(summary.averageKm) })}</span>
+          <span
+            title={t("averageOff", { km: Math.round(summary.averageKm) })}
+            className="flex items-center gap-1.5 tabular-nums"
+          >
+            <Crosshair className="text-muted-foreground size-3.5" />
+            {t("km", { km: Math.round(summary.averageKm) })}
+          </span>
         )}
         {scored && (
           <span>
@@ -132,8 +138,12 @@ export function QuizResult() {
         </div>
       )}
       {!improved && previous && (
-        <div className="text-muted-foreground text-sm">
-          {t("best", { result: bestText, time: formatTime(previous.ms) })}
+        <div
+          title={t("best", { result: bestText, time: formatTime(previous.ms) })}
+          className="text-muted-foreground flex items-center gap-1.5 text-sm tabular-nums"
+        >
+          <Trophy className="size-3.5" />
+          {bestText}, {formatTime(previous.ms)}
         </div>
       )}
     </>

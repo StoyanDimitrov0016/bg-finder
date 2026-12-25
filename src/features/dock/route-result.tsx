@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Waypoints } from "lucide-react";
 import { Fragment } from "react";
 import { placeName } from "~/data/places";
 import type { Route } from "~/game/state";
@@ -36,16 +36,17 @@ export function RouteResult({ route, title }: RouteResultProps) {
         </span>
       </motion.div>
 
-      <div className="flex flex-col gap-1.5">
-        <div className="text-muted-foreground text-xs">{t("shortestWay")}</div>
-        <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-1 text-sm">
-          {names.map((name, i) => (
-            <Fragment key={route.path[i]}>
-              {i > 0 && <ArrowRight className="text-muted-foreground size-3.5" />}
-              <span className="bg-foreground/6 rounded-full px-2 py-0.5">{name}</span>
-            </Fragment>
-          ))}
-        </div>
+      <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-1 text-sm">
+        <span title={t("shortestWay")} className="text-muted-foreground mr-1">
+          <Waypoints className="size-4" />
+          <span className="sr-only">{t("shortestWay")}</span>
+        </span>
+        {names.map((name, i) => (
+          <Fragment key={route.path[i]}>
+            {i > 0 && <ArrowRight className="text-muted-foreground size-3.5" />}
+            <span className="bg-foreground/6 rounded-full px-2 py-0.5">{name}</span>
+          </Fragment>
+        ))}
       </div>
     </div>
   );

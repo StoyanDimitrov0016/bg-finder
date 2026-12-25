@@ -1,8 +1,19 @@
-import { Lock, LockOpen, MousePointerClick, X } from "lucide-react";
+import {
+  ListOrdered,
+  Lock,
+  LockOpen,
+  MousePointerClick,
+  X,
+  Map as MapIcon,
+  Route,
+  Satellite,
+  Timer,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { CITY_TIERS } from "~/data/city-tiers";
 import { type MetroLine, lines } from "~/data/metro";
 import { useChangeSettings, useGame } from "~/game/game-context";
+import type { Settings } from "~/game/state";
 import { placeCount, roundOf, roundSizesFor, timeLimitsFor, toggleLine } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
@@ -16,29 +27,48 @@ import { Toggle } from "~/ui/toggle-group";
  * then how. A line with nothing to choose says what applies, so nothing moves between levels.
  */
 export function SetupOptions() {
+  const { settings } = useGame();
   const { t } = useLang();
 
   return (
     <div className="flex flex-col gap-1.5 text-sm">
-      <OptionRow label={t("area")}>
+      <OptionRow icon={<MapIcon />} label={t("area")}>
         <AreaOption />
       </OptionRow>
-      <OptionRow label={t("rules")}>
+      <OptionRow icon={rulesIcon(settings)} label={t("rules")}>
         <RulesOption />
       </OptionRow>
     </div>
   );
 }
 
+/** What the second line chooses: the clock, how the city is seen, or how long the round is. */
+function rulesIcon(settings: Settings) {
+  if (timeLimitsFor(settings).length > 0) {
+    return <Timer />;
+  }
+
+  if (settings.level === "cities") {
+    return <Satellite />;
+  }
+
+  return settings.mode === "route" ? <Route /> : <ListOrdered />;
+}
+
 interface OptionRowProps {
+  icon: ReactNode;
+  /** For screen readers and as a tooltip. */
   label: string;
   children: ReactNode;
 }
 
-function OptionRow({ label, children }: OptionRowProps) {
+function OptionRow({ icon, label, children }: OptionRowProps) {
   return (
-    <div className="flex h-8 items-center gap-2 @md:gap-3">
-      <span className="text-muted-foreground w-14 shrink-0 text-xs">{label}</span>
+    <div className="flex h-8 items-center gap-3">
+      <span title={label} className="text-muted-foreground shrink-0 pl-1 [&>svg]:size-4.5">
+        {icon}
+        <span className="sr-only">{label}</span>
+      </span>
       <div className="flex min-w-0 flex-1 items-center">{children}</div>
     </div>
   );
@@ -186,21 +216,18 @@ function RulesOption() {
 
   if (roundSizes.length > 0) {
     return (
-      <>
-        <Segmented
-          size="sm"
-          label={t("questions")}
-          value={String(round)}
-          onChange={(value) =>
-            change({ roundSize: roundSizes.find((size) => String(size) === value) ?? null })
-          }
-          options={roundSizes.map((size) => ({
-            value: String(size),
-            label: size ? String(size) : t("allOfThem"),
-          }))}
-        />
-        {round && <span className="text-muted-foreground ml-2.5 truncate">{t("questions")}</span>}
-      </>
+      <Segmented
+        size="sm"
+        label={t("questions")}
+        value={String(round)}
+        onChange={(value) =>
+          change({ roundSize: roundSizes.find((size) => String(size) === value) ?? null })
+        }
+        options={roundSizes.map((size) => ({
+          value: String(size),
+          label: size ? String(size) : t("allOfThem"),
+        }))}
+      />
     );
   }
 

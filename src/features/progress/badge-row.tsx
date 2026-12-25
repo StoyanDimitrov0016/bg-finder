@@ -11,6 +11,7 @@ import {
   type LucideIcon,
   Route,
   TrainFront,
+  Trophy,
   Zap,
 } from "lucide-react";
 import { useState } from "react";
@@ -74,7 +75,10 @@ export function BadgeRow({ won }: BadgeRowProps) {
             {t(`badge.${open}.how`)}
           </>
         ) : (
-          t("badgesWon", { won: wonCount, total: BADGES.length })
+          <span title={t("badges")} className="inline-flex items-center gap-1.5 tabular-nums">
+            <Trophy aria-label={t("badges")} className="size-3.5" />
+            {wonCount}/{BADGES.length}
+          </span>
         )}
       </p>
     </div>

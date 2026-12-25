@@ -1,4 +1,4 @@
-import { Flag, LogOut, Play, SlidersHorizontal } from "lucide-react";
+import { Crown, Flag, LogOut, Play, SlidersHorizontal } from "lucide-react";
 import { PlayPanel } from "~/features/dock/play-panel";
 import { QuizResult } from "~/features/dock/result-panel";
 import { RouteResult } from "~/features/dock/route-result";
@@ -9,6 +9,7 @@ import { routeOutcome } from "~/game/scoreboard";
 import { canStart } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import type { RoomView } from "~/room/protocol";
+import { Avatar } from "./avatar";
 import { Leaderboard } from "./leaderboard";
 import { useRoom } from "./room-context";
 import type { RoomConnection } from "./use-room-connection";
@@ -134,6 +135,30 @@ function HostLobby({ onLeave }: LeaveProps) {
   );
 }
 
+interface HostBusyProps {
+  /** For screen readers and as a tooltip. */
+  label: string;
+}
+
+/** Everyone waits on the host: who that is, and that they are at it. */
+function HostBusy({ label }: HostBusyProps) {
+  const { room } = useRoom();
+  const host = room?.players.find((player) => player.id === room.hostId);
+
+  return (
+    <div
+      title={label}
+      className="text-foreground/85 flex items-center justify-center gap-2 py-1 text-sm"
+    >
+      {host && <Avatar name={host.avatar} className="size-6 text-sm" />}
+      <span className="max-w-40 truncate">{host?.name}</span>
+      <Crown aria-hidden="true" className="text-warning size-4" />
+      <Spinner className="text-muted-foreground" />
+      <span className="sr-only">{label}</span>
+    </div>
+  );
+}
+
 function GuestLobby() {
   const { room } = useRoom();
   const { lang, t } = useLang();
@@ -144,9 +169,7 @@ function GuestLobby() {
   const game = describeGame(room.settings, lang, t);
   return (
     <div className="flex flex-col items-center gap-1 py-3 text-center">
-      <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-        {t("hostChooses")}
-      </div>
+      <HostBusy label={t("hostChooses")} />
       <div className="text-foreground text-xl font-semibold">{game.title}</div>
       <div className="text-foreground/85 text-sm">{game.detail}</div>
     </div>
@@ -194,21 +217,14 @@ function Waiting() {
 function Results() {
   const { settings } = useGame();
   const { room, you, online, send } = useRoom();
-  const { lang, t } = useLang();
+  const { t } = useLang();
   if (!room) {
     return null;
   }
 
   const here = room.players.filter((player) => player.connected).length;
-  const game = describeGame(room.settings, lang, t);
   return (
     <div className="flex flex-col gap-3">
-      <div className="text-center">
-        <div className="text-foreground/85 text-sm">
-          {game.title}
-          <span className="text-muted-foreground ml-2">{game.detail}</span>
-        </div>
-      </div>
       <Leaderboard room={room} you={you} />
       {room.hostId === you ? (
         <div className="grid grid-cols-2 gap-2">
@@ -231,7 +247,7 @@ function Results() {
           </Button>
         </div>
       ) : (
-        <p className="text-muted-foreground py-2 text-center text-sm">{t("waitingHost")}</p>
+        <HostBusy label={t("waitingHost")} />
       )}
     </div>
   );

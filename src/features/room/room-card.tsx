@@ -118,13 +118,8 @@ function ShareCode({ code }: { code: string }) {
       title={t("copyLink")}
       className="bg-foreground/6 hover:bg-foreground/12 px-3 py-2 text-left max-lg:py-1"
     >
-      <span className="min-w-0 flex-1">
-        <span className="text-muted-foreground block text-[11px] max-lg:hidden">
-          {copied ? t("linkCopied") : t("roomCode")}
-        </span>
-        <span className="text-foreground block text-xl font-bold tracking-[0.18em] max-lg:text-sm">
-          {code}
-        </span>
+      <span className="text-foreground flex-1 text-xl font-bold tracking-[0.18em] max-lg:text-sm">
+        {code}
       </span>
       {copied ? (
         <Check className="text-success size-4 shrink-0" />

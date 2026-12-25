@@ -4,17 +4,18 @@ import { cn } from "cn";
 
 /** Also for links that look like buttons: `<Link className={buttonVariants({ ... })}>`. */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-transparent font-medium whitespace-nowrap transition outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border font-medium whitespace-nowrap transition outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         /** The main action of a panel or page: start, again, confirm, enter. */
         default:
-          "bg-primary font-semibold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90 active:scale-[0.98]",
+          "border-transparent bg-primary font-semibold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90 active:scale-[0.98]",
         /** The other action beside it: the menu, leave, change the game. */
         outline: "border-border text-foreground/85 hover:bg-foreground/8",
         /** Quiet ones, such as skip, back and the header's icons. */
-        ghost: "text-muted-foreground hover:bg-foreground/8 hover:text-foreground",
+        ghost:
+          "border-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground",
         /** A frosted pill on a map. */
         chip: "rounded-full border-foreground/15 bg-card/85 text-foreground backdrop-blur-md hover:bg-card",
         /** Practice, in the colour of what's still being learned. */

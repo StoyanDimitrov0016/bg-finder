@@ -89,7 +89,12 @@ export function PlayPanel() {
         {mode === "all" && <span className="w-20" />}
         {state.route && (
           <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
-            {t("guesses", { used: state.route.guesses.length, max: state.route.maxGuesses })}
+            <span aria-hidden="true">
+              {state.route.guesses.length}/{state.route.maxGuesses}
+            </span>
+            <span className="sr-only">
+              {t("guesses", { used: state.route.guesses.length, max: state.route.maxGuesses })}
+            </span>
           </span>
         )}
         {!endless && <TriesDots tries={triesUsed(state)} />}

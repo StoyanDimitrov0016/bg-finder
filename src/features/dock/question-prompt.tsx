@@ -1,4 +1,4 @@
-import { MousePointerClick } from "lucide-react";
+import { ArrowRight, MousePointerClick } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { plateFor } from "~/data/plates";
 import { placeById, placeName } from "~/data/places";
@@ -23,12 +23,13 @@ export function QuestionPrompt() {
     const { start, end } = state.route;
     return (
       <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-x-2 text-lg">
-        {t("routeFrom")}
+        <span className="sr-only">{t("routeFrom")}</span>
         <span className="text-foreground flex items-center gap-1.5 font-semibold">
           <span className="bg-route-start size-2.5 rounded-full" />
           {placeName(start, lang)}
         </span>
-        {t("routeTo")}
+        <ArrowRight aria-hidden="true" className="text-muted-foreground size-4" />
+        <span className="sr-only">{t("routeTo")}</span>
         <span className="text-foreground flex items-center gap-1.5 font-semibold">
           <span className="bg-route-end size-2.5 rounded-full" />
           {placeName(end, lang)}

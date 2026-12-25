@@ -3,6 +3,9 @@ import { summarize } from "./engine";
 import { isScored } from "./records";
 import type { GameState, MetroStyle, Settings } from "./state";
 
+/** How many questions a day's challenge asks. */
+export const DAILY_LENGTH = 10;
+
 /*
  * The daily challenge: ten questions, the same for everyone that day, played once. The date picks
  * the game and its seed, so no server is needed. A day runs from midnight to midnight in Sofia.
@@ -45,7 +48,7 @@ export function dailySettings(day: string, metroStyle: MetroStyle): Settings {
     provinces: [],
     lines: [],
     timeLimit: null,
-    roundSize: 10,
+    roundSize: DAILY_LENGTH,
     minPopulation: 50_000,
     freeView: false,
     metroStyle,

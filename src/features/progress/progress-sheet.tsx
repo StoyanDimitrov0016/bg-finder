@@ -1,10 +1,11 @@
-import { Target } from "lucide-react";
+import { cn } from "cn";
+import { Check, Sprout, Star, Target, X } from "lucide-react";
 import type { Level } from "~/data/regions";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { placeCount } from "~/game/setup";
 import { weakSpotsAction } from "~/game/new-game";
 import { useLang } from "~/lib/lang-context";
-import { type Progress as PlayerProgress, knownCount, levelOf } from "~/progress/progress";
+import { type Progress as PlayerProgress, gradeCounts, levelOf } from "~/progress/progress";
 import { useProgress } from "~/progress/progress-store";
 import { Segmented } from "~/ui/segmented";
 import { Sheet } from "~/ui/sheet";
@@ -38,7 +39,18 @@ export function ProgressSheet({ open, level, onLevelChange, onClose }: ProgressS
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title={t("progress")} closeLabel={t("close")} besideMap>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={
+        <>
+          <Star aria-hidden="true" className="text-fair size-5 fill-current" />
+          {t("levelNumber", { level: levelOf(progress.xp).level })}
+        </>
+      }
+      closeLabel={t("close")}
+      besideMap
+    >
       <div className="short:gap-1.5 flex flex-col gap-3">
         <LevelBar xp={progress.xp} />
 
@@ -66,9 +78,6 @@ function LevelBar({ xp }: { xp: number }) {
 
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <span className="text-foreground shrink-0 text-lg font-semibold">
-        {t("levelNumber", { level })}
-      </span>
       <Progress value={(into / needed) * 100} label={t("levelNumber", { level })} />
       <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
         {into}/{needed} XP
@@ -82,27 +91,52 @@ interface KnownProps {
   level: Level;
 }
 
-/** How many of the level's places are known, and what the colours on the map mean. */
+/** The level's places as one bar: known, being learned, missed, and the rest not met yet. */
 function Known({ progress, level }: KnownProps) {
   const { settings } = useGame();
   const { t } = useLang();
-  const all = { ...settings, level, mode: "all", provinces: [], lines: [] } as const;
-  const total = placeCount({ ...all, minPopulation: 10_000, provinces: [], lines: [] });
+  const total = placeCount({
+    ...settings,
+    level,
+    mode: "all",
+    provinces: [],
+    lines: [],
+    minPopulation: 10_000,
+  });
+  const counts = gradeCounts(progress, level);
+  const parts = [
+    { label: t("known"), count: counts.known, color: "bg-good", ink: "text-success", Icon: Check },
+    {
+      label: t("learning"),
+      count: counts.learning,
+      color: "bg-fair",
+      ink: "text-warning",
+      Icon: Sprout,
+    },
+    { label: t("weak"), count: counts.missed, color: "bg-bad", ink: "text-destructive", Icon: X },
+  ];
 
   return (
-    <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
-      <span className="text-foreground/85 flex items-center gap-1.5 text-sm tabular-nums">
-        <span className="bg-good size-2.5 rounded-full" />
-        {t("known")} {knownCount(progress, level)}/{total}
-      </span>
-      <span className="flex items-center gap-1.5">
-        <span className="bg-fair size-2.5 rounded-full" />
-        {t("learning")}
-      </span>
-      <span className="flex items-center gap-1.5">
-        <span className="bg-bad size-2.5 rounded-full" />
-        {t("weak")}
-      </span>
+    <div className="flex flex-col gap-1.5">
+      <div aria-hidden="true" className="bg-foreground/10 flex h-2 overflow-hidden rounded-full">
+        {parts.map(({ label, count, color }) => (
+          <span
+            key={label}
+            className={cn("transition-[width] duration-500 ease-out", color)}
+            style={{ width: `${(count / total) * 100}%` }}
+          />
+        ))}
+      </div>
+      <div className="text-foreground/85 flex items-center gap-4 text-sm tabular-nums">
+        {parts.map(({ label, count, ink, Icon }) => (
+          <span key={label} title={label} className="flex items-center gap-1.5">
+            <Icon aria-hidden="true" className={cn("size-4", ink)} />
+            <span className="sr-only">{label}</span>
+            {count}
+          </span>
+        ))}
+        <span className="text-muted-foreground ml-auto">{total}</span>
+      </div>
     </div>
   );
 }

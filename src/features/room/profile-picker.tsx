@@ -32,7 +32,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
           onClick={() => onChange({ ...profile, name: randomGuestName(lang, profile.name) })}
           aria-label={t("randomName")}
           title={t("randomName")}
-          variant="outline"
+          variant="ghost"
           size="icon"
           className="short:size-8"
         >

@@ -1,7 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, Flame, Play, Share2 } from "lucide-react";
+import {
+  ArrowLeft,
+  CalendarDays,
+  Heart,
+  ListOrdered,
+  Check,
+  Flame,
+  Play,
+  Share2,
+} from "lucide-react";
 import { describeGame } from "~/features/dock/settings-summary";
-import { type DailyRecord, type Mark, rightAnswers, shareText } from "~/game/daily";
+import { DAILY_LENGTH, type DailyRecord, type Mark, rightAnswers, shareText } from "~/game/daily";
 import type { Settings } from "~/game/state";
 import { useLang } from "~/lib/lang-context";
 import { useCopy } from "~/lib/use-copy";
@@ -23,13 +32,24 @@ export function DailyPanel({ settings, streak, started, onPlay }: DailyPanelProp
   return (
     <div className="flex flex-col gap-3 text-center">
       <div className="flex flex-col items-center gap-1 py-1">
-        <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-          {t("dailyTitle")}
-        </div>
+        <CalendarDays aria-label={t("dailyTitle")} className="text-success size-6" />
         <div className="text-foreground text-xl font-semibold">
           {describeGame(settings, lang, t).title}
         </div>
-        <div className="text-muted-foreground text-sm">{t("dailyHint")}</div>
+        <div
+          title={t("dailyHint")}
+          className="text-muted-foreground flex items-center gap-3 text-sm tabular-nums"
+        >
+          <span aria-hidden="true" className="flex items-center gap-1.5">
+            <ListOrdered className="size-4" />
+            {DAILY_LENGTH}
+          </span>
+          {/* One life, as games have it. */}
+          <span aria-hidden="true" className="flex items-center gap-1.5">
+            <Heart className="text-destructive size-4 fill-current" />1
+          </span>
+          <span className="sr-only">{t("dailyHint")}</span>
+        </div>
         {streak > 0 && <Streak days={streak} />}
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
@@ -57,9 +77,6 @@ export function DailyResult({ record, settings }: DailyResultProps) {
   return (
     <div className="short:gap-2 flex flex-col gap-3 text-center">
       <div className="short:gap-1.5 short:py-0 flex flex-col items-center gap-2 py-1">
-        <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-          {t("dailyTitle")}
-        </div>
         <div className="short:text-3xl text-foreground text-5xl font-bold tabular-nums">
           {rightAnswers(record)}
           <span className="short:text-lg text-muted-foreground text-2xl">
@@ -101,7 +118,8 @@ function Streak({ days }: { days: number }) {
   return (
     <div className="text-warning flex items-center gap-1.5 text-sm tabular-nums">
       <Flame className="size-4" />
-      {t("daysInRow", { count: days })}
+      <span aria-hidden="true">{days}</span>
+      <span className="sr-only">{t("daysInRow", { count: days })}</span>
     </div>
   );
 }

@@ -49,7 +49,7 @@ export function HeaderMenu({ onProgress }: HeaderMenuProps) {
         className="text-foreground/85 rounded-full py-1 font-normal"
       >
         <Star />
-        <span className="max-sm:sr-only">{t("level")}</span>
+        <span className="sr-only">{t("level")}</span>
         <span className="tabular-nums">{levelOf(progress.xp).level}</span>
       </Button>
     </nav>
