@@ -45,6 +45,7 @@ Wrangler file); `cf init` can't set up TanStack Router projects, so it was writt
 ## The interface
 
 - Controls are in `src/ui/`: shadcn's components on Base UI, cut down to what the game uses.
+  Buttons and toggles are native ones in the same look: Base UI's slowed the first load.
   `components.json` is set up, so `pnpm dlx shadcn@latest add <name>` fetches another; adapt it to
   the code style and the palette before using it. Classes are merged with shadcn's `cn` package.
 - Colours have one name each in `src/styles/app.css`, as `light-dark()` pairs; never write a raw

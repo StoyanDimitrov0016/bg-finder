@@ -1,6 +1,6 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { type VariantProps, cva } from "class-variance-authority";
 import { cn } from "cn";
+import type { ComponentProps } from "react";
 
 /** Also for links that look like buttons: `<Link className={buttonVariants({ ... })}>`. */
 export const buttonVariants = cva(
@@ -35,13 +35,12 @@ export const buttonVariants = cva(
   },
 );
 
-interface ButtonProps extends ButtonPrimitive.Props, VariantProps<typeof buttonVariants> {
-  className?: string;
-}
+interface ButtonProps extends ComponentProps<"button">, VariantProps<typeof buttonVariants> {}
 
 export function Button({ className = "", variant, size, ...props }: ButtonProps) {
   return (
-    <ButtonPrimitive
+    <button
+      type="button"
       data-slot="button"
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
