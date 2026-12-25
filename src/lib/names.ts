@@ -57,8 +57,17 @@ const ALIASES: Record<string, string[]> = {
 
 const NOISE = /община|област|obshtina|oblast|municipality|province/gu;
 
-/** Roman numerals people write after a name: Serdika II, Ovcha kupel II. */
-const ROMAN: Record<string, string> = { ii: "2", iii: "3" };
+/** How people write a number after a name, besides the digit: "Сердика II", "НДК две". */
+const NUMBER_WORDS = {
+  1: "едно един една първа първи първо one first edno edin edna parva parvi parvo purva purvi",
+  2: "две два втора втори второ ii two second dve dva vtora vtori vtoro",
+  3: "три трета трети трето iii three third tri treta treti treto",
+};
+const NUMBERS = new Map(
+  Object.entries(NUMBER_WORDS).flatMap(([digit, words]) =>
+    words.split(" ").map((word) => [word, digit] as const),
+  ),
+);
 
 /**
  * Reduces a name to a comparable key: lowercase Latin letters only. Accepts Cyrillic, Latin, and
@@ -66,11 +75,12 @@ const ROMAN: Record<string, string> = { ii: "2", iii: "3" };
  */
 function nameKey(input: string, keepNoise = false) {
   const lower = keepNoise ? input.toLowerCase() : input.toLowerCase().replaceAll(NOISE, "");
-  // A number standing on its own is part of the name ("Младост 1", "Сердика II"), so it stays
-  // as digits; inside a word, 4 and 6 are chat letters.
-  const numbered = lower.replaceAll(/(^|[\s.-])(ii|iii|\d+)(?=$|[\s.-])/gu, (_, before, n) => {
-    return `${before}${ROMAN[n] ?? n}`;
+  // A number after a name is part of it ("Младост 1", "Сердика II"), so it becomes digits. Not
+  // at the start, where the word belongs to the name: "Две могили".
+  const numbered = lower.replaceAll(/(?<=\S[\s.-]+)\p{L}+(?=$|[\s.-])/gu, (word) => {
+    return NUMBERS.get(word) ?? word;
   });
+  // Inside a word, 4 and 6 are chat letters.
   const chat = numbered
     .replaceAll(/(?<=\p{L})4|4(?=\p{L})/gu, "ch")
     .replaceAll(/(?<=\p{L})6|6(?=\p{L})/gu, "sh")
