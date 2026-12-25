@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   Crosshair,
   ListChecks,
@@ -13,6 +14,7 @@ import { modesFor } from "~/game/modes";
 import { canRoute, modeChange } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { MODE_TITLES, modeHint } from "./mode-hints";
+import { ToggleGroup, ToggleGroupItem } from "~/ui/toggle-group";
 
 const GRID_COLUMNS: Record<number, string> = {
   3: "grid-cols-3",
@@ -36,16 +38,19 @@ export function ModeCards() {
   const modes = modesFor(level);
 
   return (
-    <div className={`grid gap-2 ${GRID_COLUMNS[modes.length]}`}>
+    <ToggleGroup
+      label={t.mode}
+      value={mode}
+      onChange={(next) => next && change(modeChange(settings, next))}
+      className={cn("grid gap-2", GRID_COLUMNS[modes.length])}
+    >
       {modes.map((card) => (
-        <button
+        <ToggleGroupItem
           key={card}
-          type="button"
-          aria-pressed={mode === card}
+          value={card}
           title={modeHint(level, card, t)}
           disabled={card === "route" && !canRoute(settings)}
-          onClick={() => change(modeChange(settings, card))}
-          className="group border-border bg-foreground/3 hover:border-foreground/20 hover:bg-foreground/6 aria-pressed:border-good/60 aria-pressed:bg-good/10 flex h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-center transition"
+          className="group border-border bg-foreground/3 hover:border-foreground/20 hover:bg-foreground/6 aria-pressed:border-good/60 aria-pressed:bg-good/10 flex h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-center"
         >
           <span className="text-muted-foreground group-aria-pressed:text-success transition [&>svg]:size-5">
             {/* Cities are found by pin, not by clicking a shape. */}
@@ -54,8 +59,8 @@ export function ModeCards() {
           <span className="text-foreground max-w-full truncate text-sm font-semibold">
             {t[MODE_TITLES[card]]}
           </span>
-        </button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   );
 }

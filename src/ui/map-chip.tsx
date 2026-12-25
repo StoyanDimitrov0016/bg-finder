@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { keepFocus } from "~/lib/keep-focus";
+import { Button } from "./button";
 
 interface MapChipProps {
   icon: ReactNode;
@@ -16,15 +17,10 @@ export function MapChip({ icon, children, onClick, disabled = false }: MapChipPr
   return (
     // The wrapper catches the presses a disabled button lets through, or they'd reach the map.
     <div className="absolute top-3 left-3 z-1000" onMouseDown={keepFocus}>
-      <button
-        type="button"
-        onClick={onClick}
-        disabled={disabled}
-        className="border-foreground/15 bg-card/85 text-foreground hover:bg-card flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium backdrop-blur-md transition [&>svg]:size-4"
-      >
+      <Button variant="chip" size="sm" className="py-1.5" onClick={onClick} disabled={disabled}>
         {icon}
         {children}
-      </button>
+      </Button>
     </div>
   );
 }

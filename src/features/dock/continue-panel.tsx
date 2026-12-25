@@ -3,6 +3,7 @@ import type { SoloRun } from "~/game/solo-run";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import { describeGame } from "./settings-summary";
+import { Button } from "~/ui/button";
 
 interface ContinuePanelProps {
   saved: SoloRun;
@@ -31,17 +32,13 @@ export function ContinuePanel({ saved, onContinue, onNew }: ContinuePanelProps) 
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={onNew} className="btn-quiet py-3">
+        <Button onClick={onNew} variant="outline" size="lg">
           {t.newGame}
-        </button>
-        <button
-          type="button"
-          onClick={onContinue}
-          className="btn-primary flex items-center justify-center gap-2 py-3"
-        >
-          <Play className="size-4 fill-current" />
+        </Button>
+        <Button onClick={onContinue} size="lg">
+          <Play className="fill-current" />
           {t.continueGame}
-        </button>
+        </Button>
       </div>
     </div>
   );

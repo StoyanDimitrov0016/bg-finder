@@ -1,4 +1,4 @@
-import { Flag, LoaderCircle, LogOut, Play, SlidersHorizontal } from "lucide-react";
+import { Flag, LogOut, Play, SlidersHorizontal } from "lucide-react";
 import { PlayPanel } from "~/features/dock/play-panel";
 import { QuizResult } from "~/features/dock/result-panel";
 import { RouteResult } from "~/features/dock/route-result";
@@ -12,6 +12,8 @@ import type { RoomView } from "~/room/protocol";
 import { Leaderboard } from "./leaderboard";
 import { useRoom } from "./room-context";
 import type { RoomConnection } from "./use-room-connection";
+import { Button } from "~/ui/button";
+import { Spinner } from "~/ui/spinner";
 
 type RoomPanel = "connecting" | "host" | "guest" | "playing" | "waiting" | "results" | "alone";
 
@@ -84,16 +86,12 @@ function Connecting({ onLeave }: LeaveProps) {
   const { t } = useLang();
   return (
     <div className="text-foreground/85 flex items-center gap-2">
-      <LoaderCircle className="size-4 animate-spin" />
+      <Spinner />
       <span className="flex-1">{t.connecting}</span>
-      <button
-        type="button"
-        onClick={onLeave}
-        className="btn-quiet flex items-center gap-2 px-4 py-2.5 text-sm"
-      >
-        <LogOut className="size-4" />
+      <Button onClick={onLeave} variant="outline">
+        <LogOut />
         {t.leaveRoom}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -110,29 +108,24 @@ function HostLobby({ onLeave }: LeaveProps) {
     <div className="flex flex-col gap-3">
       <GamePicker />
       {company ? (
-        <button
-          type="button"
+        <Button
           onClick={() => send({ type: "start", settings })}
           disabled={!online || !canStart(settings)}
-          className="btn-primary flex items-center justify-center gap-2 py-3 text-base"
+          size="lg"
         >
-          <Play className="size-4 fill-current" />
+          <Play className="fill-current" />
           {t.startForAll}
           <span className="text-primary-foreground/75 text-sm font-medium tabular-nums">
             ({here})
           </span>
-        </button>
+        </Button>
       ) : (
         <div className="flex items-center gap-3">
           <p className="text-foreground/85 min-w-0 flex-1 text-sm text-balance">{t.needCompany}</p>
-          <button
-            type="button"
-            onClick={onLeave}
-            className="btn-quiet flex shrink-0 items-center gap-2 px-4 py-3"
-          >
-            <LogOut className="size-4" />
+          <Button onClick={onLeave} variant="outline" size="lg">
+            <LogOut />
             {t.playSolo}
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -182,18 +175,14 @@ function Waiting() {
     <div className="flex flex-col items-center gap-3 text-center">
       <OwnResult />
       <div className="text-foreground/85 flex items-center gap-2 text-sm">
-        <LoaderCircle className="size-4 animate-spin" />
+        <Spinner />
         {inRound ? t.waitingOthers : t.joinNext}
       </div>
       {room?.hostId === you && (
-        <button
-          type="button"
-          onClick={() => send({ type: "endRound" })}
-          className="btn-quiet flex items-center gap-2 px-4 py-2.5 text-sm"
-        >
-          <Flag className="size-4" />
+        <Button onClick={() => send({ type: "endRound" })} variant="outline">
+          <Flag />
           {t.endRound}
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -221,24 +210,23 @@ function Results() {
       <Leaderboard room={room} you={you} />
       {room.hostId === you ? (
         <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
+          <Button
             onClick={() => send({ type: "backToLobby" })}
             disabled={!online}
-            className="btn-quiet flex items-center justify-center gap-2 py-3"
+            variant="outline"
+            size="lg"
           >
-            <SlidersHorizontal className="size-4" />
+            <SlidersHorizontal />
             {t.changeGame}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             onClick={() => send({ type: "start", settings })}
             disabled={!online || here < 2 || !canStart(settings)}
-            className="btn-primary flex items-center justify-center gap-2 py-3"
+            size="lg"
           >
-            <Play className="size-4 fill-current" />
+            <Play className="fill-current" />
             {t.again}
-          </button>
+          </Button>
         </div>
       ) : (
         <p className="text-muted-foreground py-2 text-center text-sm">{t.waitingHost}</p>
@@ -253,9 +241,9 @@ function FinishedAlone({ onLeave }: LeaveProps) {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <OwnResult />
-      <button type="button" onClick={onLeave} className="btn-primary w-full py-3">
+      <Button onClick={onLeave} size="lg" className="w-full">
         {t.quit}
-      </button>
+      </Button>
     </div>
   );
 }

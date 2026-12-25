@@ -16,6 +16,8 @@ import {
 import { openRoom } from "~/room/open-room";
 import { enterRoom, loadGuest, saveGuest } from "./guest";
 import { ProfilePicker } from "./profile-picker";
+import { Button } from "~/ui/button";
+import { InputGroup, InputGroupInput } from "~/ui/input-group";
 
 const REFUSALS = {
   off: "refusedOff",
@@ -67,15 +69,9 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
   return (
     <div className="short:gap-2 flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label={t.back}
-          title={t.back}
-          className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground grid size-8 place-items-center rounded-full transition"
-        >
-          <ArrowLeft className="size-4" />
-        </button>
+        <Button onClick={onBack} aria-label={t.back} title={t.back} variant="ghost" size="icon-sm">
+          <ArrowLeft />
+        </Button>
         <span className="text-foreground/85 truncate text-sm">
           {game.title}
           <span className="text-muted-foreground ml-2">{game.detail}</span>
@@ -84,15 +80,14 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
 
       <ProfilePicker profile={profile} onChange={setProfile} />
 
-      <button
-        type="button"
+      <Button
         onClick={() => void create()}
         disabled={!named || creating || !canStart(settings)}
-        className="btn-primary short:py-2 flex items-center justify-center gap-2 py-3 text-base"
+        size="lg"
       >
-        <Users className="size-4" />
+        <Users />
         {t.createRoom}
-      </button>
+      </Button>
       {refused && (
         <p role="alert" className="text-warning text-center text-sm">
           {t[REFUSALS[refused]]}
@@ -106,23 +101,23 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
           goTo(code);
         }}
       >
-        <input
-          value={code}
-          onChange={(event) => setCode(readRoomCode(event.target.value))}
-          aria-label={t.haveCode}
-          placeholder={t.haveCode}
-          autoComplete="off"
-          spellCheck={false}
-          className="short:py-2 border-border bg-field text-foreground placeholder:text-muted-foreground focus:border-good/50 min-w-0 flex-1 rounded-xl border px-4 py-2.5 font-semibold tracking-widest outline-none placeholder:font-normal placeholder:tracking-normal"
-        />
-        <button
+        <InputGroup className="flex-1 px-4 py-1">
+          <InputGroupInput
+            value={code}
+            onChange={(event) => setCode(readRoomCode(event.target.value))}
+            aria-label={t.haveCode}
+            placeholder={t.haveCode}
+            className="short:py-1 text-base font-semibold tracking-widest placeholder:font-normal placeholder:tracking-normal"
+          />
+        </InputGroup>
+        <Button
           type="submit"
           disabled={!named || !RoomCodeSchema.safeParse(code).success}
-          className="btn-quiet short:py-2 flex items-center gap-2 px-4 py-2.5"
+          variant="outline"
         >
           {t.join}
-          <ArrowRight className="size-4" />
-        </button>
+          <ArrowRight />
+        </Button>
       </form>
     </div>
   );

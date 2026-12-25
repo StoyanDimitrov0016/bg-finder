@@ -10,6 +10,7 @@ import { AnswerInput } from "./answer-input";
 import { type FeedbackLine, feedbackLine } from "./feedback";
 import { QuestionPrompt } from "./question-prompt";
 import { useAnswerField } from "./use-answer-field";
+import { Button } from "~/ui/button";
 
 const TONES = {
   good: "text-success",
@@ -56,23 +57,20 @@ export function PlayPanel() {
   const confirmsPin = state.settings.level === "cities" && mode === "find";
   const endless = mode === "all" || mode === "route";
   const line = feedbackLine(state, lang, t);
-  const secondary =
-    "flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-muted-foreground transition hover:bg-foreground/8 hover:text-foreground";
 
   return (
     <div className="flex flex-col gap-2" onMouseDown={keepFocus}>
       <QuestionPrompt />
 
       {confirmsPin && (
-        <button
-          type="button"
+        <Button
           onClick={() => dispatch({ type: "pinConfirmed", now: Date.now() })}
           disabled={!state.pin || state.revealing}
-          className="btn-primary flex items-center justify-center gap-2 py-3"
+          size="lg"
         >
-          <MapPin className="size-4" />
+          <MapPin />
           {state.pin ? t.confirmPin : t.placePin}
-        </button>
+        </Button>
       )}
 
       {mode !== "find" && (
@@ -98,20 +96,20 @@ export function PlayPanel() {
         <FeedbackText line={line} />
 
         {endless ? (
-          <button
-            type="button"
-            className={`${secondary} w-auto`}
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => dispatch({ type: "gaveUp", now: Date.now() })}
             disabled={state.clockPending}
           >
-            <Flag className="size-4" />
+            <Flag />
             {t.giveUp}
-          </button>
+          </Button>
         ) : (
-          <button type="button" className={secondary} onClick={skip} disabled={state.revealing}>
+          <Button variant="ghost" size="sm" onClick={skip} disabled={state.revealing}>
             {t.skip}
-            <SkipForward className="size-4" />
-          </button>
+            <SkipForward />
+          </Button>
         )}
       </div>
     </div>

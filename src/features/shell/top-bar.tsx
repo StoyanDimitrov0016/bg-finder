@@ -7,6 +7,7 @@ import { formatTime } from "~/lib/i18n";
 import { keepFocus } from "~/lib/keep-focus";
 import { useLang } from "~/lib/lang-context";
 import { Brand, HEADER_ROW, LangSwitch } from "./brand";
+import { Button } from "~/ui/button";
 
 interface TopBarProps {
   /** In the header's middle while no game is on. */
@@ -26,8 +27,6 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
   const playing = state.phase === "playing";
   const route = state.route;
   const { answered, total, correct, progress, clockMs, lowTime } = scoreboard(state);
-  const iconButton =
-    "tap-area grid size-7 place-items-center rounded-full text-muted-foreground transition hover:bg-foreground/10 hover:text-foreground";
 
   return (
     <header
@@ -67,25 +66,27 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
               {formatTime(clockMs)}
             </span>
             {onRestart && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={onRestart}
                 aria-label={t.restart}
                 title={t.restart}
-                className={iconButton}
+                className="size-7"
               >
                 <RotateCcw className="size-3.5" />
-              </button>
+              </Button>
             )}
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon-sm"
               onClick={onQuit}
               aria-label={quitLabel}
               title={quitLabel}
-              className={iconButton}
+              className="size-7"
             >
-              <X className="size-4" />
-            </button>
+              <X />
+            </Button>
           </div>
         )}
 

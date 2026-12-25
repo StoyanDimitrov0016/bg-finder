@@ -115,16 +115,6 @@
   }
 }
 
-/* The main action of a panel or page (start, again, confirm, enter); padding stays with it. */
-@utility btn-primary {
-  @apply bg-primary text-primary-foreground shadow-primary/20 hover:bg-primary/90 rounded-xl font-semibold shadow-lg transition active:scale-[0.98];
-}
-
-/* The other action beside a primary one (the menu, leave, change the game). */
-@utility btn-quiet {
-  @apply border-border text-foreground/85 hover:bg-foreground/8 rounded-xl border font-medium transition;
-}
-
 /* Frosted controls floating over the map: the score, the language switch, the zoom buttons. */
 @utility glass {
   @apply border-border bg-card/75 border backdrop-blur-md;

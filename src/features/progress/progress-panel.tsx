@@ -4,10 +4,12 @@ import { useGame, useGameDispatch } from "~/game/game-context";
 import { placeCount } from "~/game/setup";
 import { weakSpotsAction } from "~/game/new-game";
 import { useLang } from "~/lib/lang-context";
-import { type Progress, knownCount, levelOf } from "~/progress/progress";
+import { type Progress as PlayerProgress, knownCount, levelOf } from "~/progress/progress";
 import { useProgress } from "~/progress/progress-store";
 import { Segmented } from "~/ui/segmented";
 import { BadgeRow } from "./badge-row";
+import { Button } from "~/ui/button";
+import { Progress } from "~/ui/progress";
 
 const LEVELS: Level[] = ["provinces", "municipalities", "plates", "cities", "metro"];
 
@@ -35,15 +37,9 @@ export function ProgressPanel({ level, onLevelChange, onBack }: ProgressPanelPro
   return (
     <div className="short:gap-1.5 flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label={t.back}
-          title={t.back}
-          className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground grid size-8 shrink-0 place-items-center rounded-full transition"
-        >
-          <ArrowLeft className="size-4" />
-        </button>
+        <Button onClick={onBack} aria-label={t.back} title={t.back} variant="ghost" size="icon-sm">
+          <ArrowLeft />
+        </Button>
         <LevelBar xp={progress.xp} />
       </div>
 
@@ -55,14 +51,10 @@ export function ProgressPanel({ level, onLevelChange, onBack }: ProgressPanelPro
       />
       <Known progress={progress} level={level} />
 
-      <button
-        type="button"
-        onClick={practise}
-        className="btn-primary short:py-2 flex items-center justify-center gap-2 py-3"
-      >
-        <Target className="size-4" />
+      <Button onClick={practise} size="lg">
+        <Target />
         {t.practiseWeak}
-      </button>
+      </Button>
       <BadgeRow won={progress.badges} />
     </div>
   );
@@ -77,12 +69,7 @@ function LevelBar({ xp }: { xp: number }) {
       <span className="text-foreground shrink-0 text-lg font-semibold">
         {t.level} {level}
       </span>
-      <div className="bg-foreground/10 h-2 min-w-0 flex-1 overflow-hidden rounded-full">
-        <div
-          className="bg-good h-full rounded-full"
-          style={{ width: `${(into / needed) * 100}%` }}
-        />
-      </div>
+      <Progress value={(into / needed) * 100} label={`${t.level} ${level}`} />
       <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
         {into}/{needed} XP
       </span>
@@ -91,7 +78,7 @@ function LevelBar({ xp }: { xp: number }) {
 }
 
 interface KnownProps {
-  progress: Progress;
+  progress: PlayerProgress;
   level: Level;
 }
 

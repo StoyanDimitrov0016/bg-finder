@@ -1,14 +1,16 @@
+import { cn } from "cn";
 import { motion } from "motion/react";
 import { useId } from "react";
+import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
 
-interface SegmentedOption<T extends string | number> {
+interface SegmentedOption<T extends string> {
   value: T;
   label: string;
   /** Small text after the label, such as a count. */
   detail?: string;
 }
 
-interface SegmentedProps<T extends string | number> {
+interface SegmentedProps<T extends string> {
   options: Array<SegmentedOption<T>>;
   value: T;
   onChange: (value: T) => void;
@@ -21,7 +23,7 @@ interface SegmentedProps<T extends string | number> {
  * A row of mutually exclusive choices with a sliding highlight. Inside a size container (the
  * dock), a narrow one tightens its padding and drops the counts.
  */
-export function Segmented<T extends string | number>({
+export function Segmented<T extends string>({
   options,
   value,
   onChange,
@@ -29,41 +31,47 @@ export function Segmented<T extends string | number>({
   size = "md",
 }: SegmentedProps<T>) {
   const layoutId = useId();
+  const small = size === "sm";
 
   return (
-    <fieldset
-      className="group/seg flex min-w-0 rounded-xl bg-foreground/6 p-1 data-sm:rounded-lg data-sm:p-0.5"
-      data-sm={size === "sm" ? "" : null}
+    <ToggleGroup
+      label={label}
+      value={value}
+      // One is always chosen: pressing it again changes nothing.
+      onChange={(next) => next !== null && onChange(next)}
+      className={cn("bg-foreground/6", small ? "rounded-lg p-0.5" : "rounded-xl p-1")}
     >
-      <legend className="sr-only">{label}</legend>
-      {options.map((option) => {
-        const active = option.value === value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange(option.value)}
-            className="tap-area min-w-8 flex-auto rounded-lg px-2 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors group-data-sm/seg:rounded-md group-data-sm/seg:py-1 group-data-sm/seg:text-xs hover:text-foreground aria-pressed:text-foreground @max-md:px-1 @max-md:text-[13px] @md:px-3 @md:group-data-sm/seg:px-2"
-          >
-            {active && (
-              <motion.span
-                layoutId={layoutId}
-                className="absolute inset-0 rounded-lg bg-selected shadow-sm group-data-sm/seg:rounded-md"
-                transition={{ type: "spring", stiffness: 500, damping: 38 }}
-              />
-            )}
-            <span className="relative block truncate">
-              {option.label}
-              {option.detail && (
-                <span className="ml-1.5 text-xs text-muted-foreground tabular-nums @max-md:hidden">
-                  {option.detail}
-                </span>
+      {options.map((option) => (
+        <ToggleGroupItem
+          key={option.value}
+          value={option.value}
+          className={cn(
+            "tap-area min-w-8 flex-auto px-2 font-medium whitespace-nowrap text-muted-foreground hover:text-foreground aria-pressed:text-foreground @max-md:px-1",
+            small
+              ? "rounded-md py-1 text-xs @md:px-2"
+              : "rounded-lg py-1.5 text-sm @max-md:text-[13px] @md:px-3",
+          )}
+        >
+          {option.value === value && (
+            <motion.span
+              layoutId={layoutId}
+              className={cn(
+                "absolute inset-0 bg-selected shadow-sm",
+                small ? "rounded-md" : "rounded-lg",
               )}
-            </span>
-          </button>
-        );
-      })}
-    </fieldset>
+              transition={{ type: "spring", stiffness: 500, damping: 38 }}
+            />
+          )}
+          <span className="relative block truncate">
+            {option.label}
+            {option.detail && (
+              <span className="text-muted-foreground ml-1.5 text-xs tabular-nums @max-md:hidden">
+                {option.detail}
+              </span>
+            )}
+          </span>
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
   );
 }

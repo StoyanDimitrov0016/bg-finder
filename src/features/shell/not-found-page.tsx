@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MapPinOff } from "lucide-react";
 import { useLang } from "~/lib/lang-context";
 import { StatusPage } from "./status-page";
+import { buttonVariants } from "~/ui/button";
 
 /** An address the app has no page for. */
 export function NotFoundPage() {
@@ -12,7 +13,7 @@ export function NotFoundPage() {
       icon={<MapPinOff className="text-muted-foreground size-8" />}
       title={t.notFoundTitle}
     >
-      <Link to="/" className="btn-primary w-full py-2.5">
+      <Link to="/" className={buttonVariants({ className: "w-full" })}>
         {t.notFoundBack}
       </Link>
     </StatusPage>

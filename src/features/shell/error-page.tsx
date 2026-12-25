@@ -3,6 +3,7 @@ import { RotateCcw, TriangleAlert } from "lucide-react";
 import { describeError } from "~/lib/app-error";
 import { useLangOrSaved } from "~/lib/lang-context";
 import { StatusPage } from "./status-page";
+import { Button } from "~/ui/button";
 
 /**
  * Shown when the game page fails to render. It sits inside the root layout, so the header and
@@ -34,21 +35,13 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
         {shown.message}
       </code>
       <div className="flex w-full gap-2">
-        <button
-          type="button"
-          onClick={retry}
-          className="btn-primary flex flex-1 items-center justify-center gap-2 py-2.5"
-        >
-          <RotateCcw className="size-4" />
+        <Button onClick={retry} className="flex-1">
+          <RotateCcw />
           {t.errorRetry}
-        </button>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="border-border text-foreground/85 hover:bg-foreground/5 flex-1 rounded-xl border py-2.5 font-semibold transition"
-        >
+        </Button>
+        <Button variant="outline" className="flex-1" onClick={() => window.location.reload()}>
           {t.errorReload}
-        </button>
+        </Button>
       </div>
     </StatusPage>
   );

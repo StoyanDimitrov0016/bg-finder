@@ -5,6 +5,7 @@ import { type DailyRecord, type Mark, rightAnswers, shareText } from "~/game/dai
 import type { Settings } from "~/game/state";
 import { useLang } from "~/lib/lang-context";
 import { useCopy } from "~/lib/use-copy";
+import { Button, buttonVariants } from "~/ui/button";
 
 interface DailyPanelProps {
   settings: Settings;
@@ -33,14 +34,10 @@ export function DailyPanel({ settings, streak, started, onPlay }: DailyPanelProp
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <BackToMenu />
-        <button
-          type="button"
-          onClick={onPlay}
-          className="btn-primary flex items-center justify-center gap-2 py-3"
-        >
-          <Play className="size-4 fill-current" />
+        <Button onClick={onPlay} size="lg">
+          <Play className="fill-current" />
           {started ? t.continueGame : t.start}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -80,14 +77,10 @@ export function DailyResult({ record, settings }: DailyResultProps) {
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <BackToMenu />
-        <button
-          type="button"
-          onClick={() => copy(shareText(record, title, window.location.href))}
-          className="btn-primary short:py-2 flex items-center justify-center gap-2 py-3"
-        >
-          {copied ? <Check className="size-4" /> : <Share2 className="size-4" />}
+        <Button onClick={() => copy(shareText(record, title, window.location.href))} size="lg">
+          {copied ? <Check /> : <Share2 />}
           {copied ? t.linkCopied : t.share}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -96,8 +89,8 @@ export function DailyResult({ record, settings }: DailyResultProps) {
 function BackToMenu() {
   const { t } = useLang();
   return (
-    <Link to="/" className="btn-quiet short:py-2 flex items-center justify-center gap-2 px-4 py-3">
-      <ArrowLeft className="size-4" />
+    <Link to="/" className={buttonVariants({ variant: "outline", size: "lg" })}>
+      <ArrowLeft />
       {t.menu}
     </Link>
   );

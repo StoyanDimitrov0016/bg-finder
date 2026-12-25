@@ -8,6 +8,7 @@ import { standings } from "~/room/standings";
 import { Avatar } from "./avatar";
 import { useRoom } from "./room-context";
 import { runLabel, shortRunLabel } from "./run-label";
+import { Button } from "~/ui/button";
 
 interface RoomCardProps {
   onLeave: () => void;
@@ -38,16 +39,17 @@ export function RoomCard({ onLeave }: RoomCardProps) {
         </output>
       )}
       {online && room.closesInMs !== null && <ClosingIn />}
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="sm"
         onClick={onLeave}
         aria-label={t.leaveRoom}
         title={t.leaveRoom}
-        className="text-muted-foreground hover:bg-foreground/8 hover:text-foreground flex shrink-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition"
+        className="justify-start rounded-lg px-2 py-1.5"
       >
-        <LogOut className="size-4" />
+        <LogOut />
         <span className="max-lg:hidden">{t.leaveRoom}</span>
-      </button>
+      </Button>
     </aside>
   );
 }
@@ -110,11 +112,11 @@ function ShareCode({ code }: { code: string }) {
   const { copied, copy } = useCopy();
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
       onClick={() => copy(`${window.location.origin}/room/${code}`)}
       title={t.copyLink}
-      className="bg-foreground/6 hover:bg-foreground/12 flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left transition max-lg:py-1"
+      className="bg-foreground/6 hover:bg-foreground/12 px-3 py-2 text-left max-lg:py-1"
     >
       <span className="min-w-0 flex-1">
         <span className="text-muted-foreground block text-[11px] max-lg:hidden">
@@ -130,7 +132,7 @@ function ShareCode({ code }: { code: string }) {
         <LinkIcon className="text-muted-foreground size-4 shrink-0" />
       )}
       <span className="sr-only">{copied ? t.linkCopied : t.copyLink}</span>
-    </button>
+    </Button>
   );
 }
 

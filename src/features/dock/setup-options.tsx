@@ -8,6 +8,8 @@ import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { modeHint } from "./mode-hints";
 import { provincesLabel } from "./settings-summary";
+import { Button } from "~/ui/button";
+import { Toggle } from "~/ui/toggle-group";
 
 /**
  * The menu's two lines under the modes, the same two on every level: which places are played,
@@ -62,9 +64,14 @@ function AreaOption() {
         <Segmented
           size="sm"
           label={t.population}
-          value={settings.minPopulation}
-          onChange={(minPopulation) => change({ minPopulation })}
-          options={CITY_TIERS.map((tier) => ({ value: tier, label: `${tier / 1000}k+` }))}
+          value={String(settings.minPopulation)}
+          onChange={(value) => {
+            const tier = CITY_TIERS.find((size) => String(size) === value);
+            if (tier) {
+              change({ minPopulation: tier });
+            }
+          }}
+          options={CITY_TIERS.map((tier) => ({ value: String(tier), label: `${tier / 1000}k+` }))}
         />
         <span className="text-muted-foreground ml-2.5 tabular-nums">{placeCount(settings)}</span>
       </>
@@ -98,17 +105,17 @@ function PickedProvinces() {
   }
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
       onClick={() => change({ provinces: [] })}
-      className="bg-good/15 text-success hover:bg-good/25 flex min-w-0 items-center gap-1.5 rounded-full py-1 pr-2 pl-3 transition"
+      className="bg-good/15 text-success hover:bg-good/25 hover:text-success min-w-0 shrink gap-1.5 rounded-full py-1 pr-2 pl-3"
     >
       <span className="truncate">
         {provincesLabel(settings, lang, t)}
         <span className="text-success ml-1.5 tabular-nums">{placeCount(settings)}</span>
       </span>
       <X className="size-3.5 shrink-0" />
-    </button>
+    </Button>
   );
 }
 
@@ -123,16 +130,15 @@ function LinePicker() {
     <fieldset className="flex min-w-0 items-center gap-1 @md:gap-1.5">
       <legend className="sr-only">{t.metroLines}</legend>
       {lines.map((line) => (
-        <button
+        <Toggle
           key={line.id}
-          type="button"
-          aria-pressed={isPlayed(line.id)}
-          onClick={() => change(toggleLine(settings, line.id))}
+          pressed={isPlayed(line.id)}
+          onPressedChange={() => change(toggleLine(settings, line.id))}
           className="tap-area border-border text-muted-foreground hover:bg-foreground/8 aria-pressed:border-foreground/25 aria-pressed:text-foreground flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold opacity-60 transition aria-pressed:opacity-100 @md:px-2.5"
         >
           <span className="h-1 w-2 rounded-full @md:w-3" style={{ backgroundColor: line.color }} />
           {line.id}
-        </button>
+        </Toggle>
       ))}
       <span className="text-muted-foreground ml-1 tabular-nums">{placeCount(settings)}</span>
     </fieldset>
@@ -166,16 +172,15 @@ function RulesOption() {
   if (settings.level === "cities" && settings.mode !== "all") {
     const free = settings.freeView;
     return (
-      <button
-        type="button"
-        aria-pressed={free}
+      <Toggle
+        pressed={free}
         title={free ? t.freeViewHint : t.lockedViewHint}
-        onClick={() => change({ freeView: !free })}
+        onPressedChange={() => change({ freeView: !free })}
         className="border-border text-foreground/85 hover:bg-foreground/8 aria-pressed:border-fair/40 aria-pressed:text-warning flex min-w-0 items-center gap-1.5 rounded-full border py-1 pr-3 pl-2.5 transition"
       >
         {free ? <LockOpen className="size-3.5 shrink-0" /> : <Lock className="size-3.5 shrink-0" />}
         <span className="truncate">{free ? t.freeView : t.lockedView}</span>
-      </button>
+      </Toggle>
     );
   }
 

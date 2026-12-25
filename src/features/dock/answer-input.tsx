@@ -1,5 +1,7 @@
 import { CornerDownLeft } from "lucide-react";
 import type { Ref } from "react";
+import { Button } from "~/ui/button";
+import { InputGroup, InputGroupInput } from "~/ui/input-group";
 
 interface AnswerInputProps {
   formRef: Ref<HTMLFormElement>;
@@ -27,7 +29,6 @@ export function AnswerInput({
   return (
     <form
       ref={formRef}
-      className="border-border bg-field focus-within:border-good/50 flex items-center gap-2 rounded-2xl border p-1.5 pl-4 shadow-inner transition"
       onSubmit={(event) => {
         event.preventDefault();
         if (!locked && text.trim()) {
@@ -35,26 +36,21 @@ export function AnswerInput({
         }
       }}
     >
-      <input
-        ref={inputRef}
-        data-locked={locked ? "" : null}
-        value={text}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        aria-label={placeholder}
-        autoComplete="off"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="go"
-        className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent py-2 text-lg transition-opacity outline-none data-locked:opacity-50"
-      />
-      <button
-        type="submit"
-        aria-label="Enter"
-        className="btn-primary grid size-10 shrink-0 place-items-center"
-      >
-        <CornerDownLeft className="size-4" />
-      </button>
+      <InputGroup className="pl-4 shadow-inner">
+        <InputGroupInput
+          ref={inputRef}
+          data-locked={locked ? "" : null}
+          value={text}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          aria-label={placeholder}
+          enterKeyHint="go"
+          className="py-2 transition-opacity data-locked:opacity-50"
+        />
+        <Button type="submit" aria-label="Enter" size="icon">
+          <CornerDownLeft />
+        </Button>
+      </InputGroup>
     </form>
   );
 }

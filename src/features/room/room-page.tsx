@@ -14,6 +14,7 @@ import { RoomCard } from "./room-card";
 import { RoomProvider, useRoom } from "./room-context";
 import { RoomDock, roomPanel } from "./room-dock";
 import type { RoomConnection } from "./use-room-connection";
+import { Button, buttonVariants } from "~/ui/button";
 
 interface RoomPageProps {
   code: string;
@@ -68,9 +69,9 @@ function Invitation({ guest, onJoin }: InvitationProps) {
         }}
       >
         <ProfilePicker profile={profile} onChange={setProfile} />
-        <button type="submit" disabled={!name.success} className="btn-primary py-3">
+        <Button type="submit" disabled={!name.success} size="lg">
           {t.join}
-        </button>
+        </Button>
       </form>
     </StatusPage>
   );
@@ -147,7 +148,7 @@ function RoomClosed({ reason }: { reason: Closed }) {
       title={t.roomClosed}
       hint={t[CLOSED_HINTS[reason]]}
     >
-      <Link to="/" search={searchFromSettings(settings)} className="btn-primary px-5 py-2.5">
+      <Link to="/" search={searchFromSettings(settings)} className={buttonVariants()}>
         {t.notFoundBack}
       </Link>
     </StatusPage>

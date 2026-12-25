@@ -8,6 +8,7 @@ import { quizOutcome, routeOutcome } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import { RouteResult } from "./route-result";
+import { Button } from "~/ui/button";
 
 /** The dock once a game ends: how it went, then the menu or the same game again. */
 export function ResultPanel() {
@@ -25,22 +26,14 @@ export function ResultPanel() {
       {!route && <PractiseMissed />}
 
       <div className="grid w-full grid-cols-2 gap-2">
-        <button
-          type="button"
-          onClick={() => dispatch({ type: "quit" })}
-          className="btn-quiet flex items-center justify-center gap-2 py-3"
-        >
-          <SlidersHorizontal className="size-4" />
+        <Button onClick={() => dispatch({ type: "quit" })} variant="outline" size="lg">
+          <SlidersHorizontal />
           {t.menu}
-        </button>
-        <button
-          type="button"
-          onClick={again}
-          className="btn-primary flex items-center justify-center gap-2 py-3"
-        >
-          <RotateCcw className="size-4" />
+        </Button>
+        <Button onClick={again} size="lg">
+          <RotateCcw />
           {t.again}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -64,17 +57,13 @@ export function PractiseMissed() {
   }
 
   return (
-    <button
-      type="button"
-      onClick={practise}
-      className="short:py-2 border-fair/30 bg-fair/8 text-warning hover:bg-fair/15 flex w-full items-center justify-center gap-2 rounded-xl border py-3 font-medium transition"
-    >
-      <Target className="size-4" />
+    <Button variant="practice" size="lg" className="w-full" onClick={practise}>
+      <Target />
       {t.practiseMissed}
       <span className="text-warning text-sm tabular-nums">
         ({Math.min(missed.length, PRACTICE_ROUND)})
       </span>
-    </button>
+    </Button>
   );
 }
 

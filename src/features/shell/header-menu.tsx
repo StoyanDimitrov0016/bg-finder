@@ -6,6 +6,7 @@ import { loadDaily } from "~/game/daily-run";
 import { levelOf } from "~/progress/progress";
 import { useProgress } from "~/progress/progress-store";
 import { useLang } from "~/lib/lang-context";
+import { Button } from "~/ui/button";
 
 interface HeaderMenuProps {
   onProgress: () => void;
@@ -40,16 +41,17 @@ export function HeaderMenu({ onProgress }: HeaderMenuProps) {
           </span>
         )}
       </Link>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="sm"
         onClick={onProgress}
         title={t.progress}
-        className="text-foreground/85 hover:bg-foreground/10 hover:text-foreground flex items-center gap-1.5 rounded-full px-3 py-1 transition"
+        className="text-foreground/85 rounded-full py-1 font-normal"
       >
-        <Star className="size-4" />
+        <Star />
         <span className="max-sm:sr-only">{t.level}</span>
         <span className="tabular-nums">{levelOf(progress.xp).level}</span>
-      </button>
+      </Button>
     </nav>
   );
 }

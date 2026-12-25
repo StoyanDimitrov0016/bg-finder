@@ -7,6 +7,7 @@ import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { ModeCards } from "./mode-cards";
 import { SetupOptions } from "./setup-options";
+import { Button } from "~/ui/button";
 
 interface SetupPanelProps {
   /** Opens the panel for playing in a room. */
@@ -23,23 +24,14 @@ export function SetupPanel({ onFriends }: SetupPanelProps) {
     <div className="flex flex-col gap-3">
       <GamePicker />
       <div className="grid grid-cols-2 gap-2 @md:grid-cols-[3fr_2fr]">
-        <button
-          type="button"
-          onClick={startGame}
-          disabled={!canStart(settings)}
-          className="btn-primary flex items-center justify-center gap-2 py-3 text-base"
-        >
-          <Play className="size-4 fill-current" />
+        <Button onClick={startGame} disabled={!canStart(settings)} size="lg">
+          <Play className="fill-current" />
           {t.start}
-        </button>
-        <button
-          type="button"
-          onClick={onFriends}
-          className="btn-quiet flex min-w-0 items-center justify-center gap-2 px-2 py-3"
-        >
-          <Users className="size-4 shrink-0" />
+        </Button>
+        <Button onClick={onFriends} variant="outline" size="lg">
+          <Users />
           <span className="truncate">{t.withFriends}</span>
-        </button>
+        </Button>
       </div>
     </div>
   );
