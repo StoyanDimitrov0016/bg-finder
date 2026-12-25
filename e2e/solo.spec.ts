@@ -214,3 +214,56 @@ test("a reload gives no time back", async ({ page }) => {
   await button(page, "Continue").click();
   await expect(page.locator("header")).toContainText(/0:2\d/);
 });
+
+test("the theme follows the system until one is chosen, and the choice stays", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const ground = () =>
+    page.evaluate(() => {
+      const [red = 0] =
+        getComputedStyle(document.documentElement).backgroundColor.match(/\d+/g) ?? [];
+      return Number(red) > 128 ? "light" : "dark";
+    });
+  await expect.poll(ground).toBe("dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect.poll(ground).toBe("light");
+
+  await button(page, "Settings").click();
+  await button(page, "Dark").click();
+  await expect.poll(ground).toBe("dark");
+  await page.reload();
+  await expect.poll(ground).toBe("dark");
+
+  await button(page, "Settings").click();
+  await expect(button(page, "Dark")).toHaveAttribute("aria-pressed", "true");
+  await button(page, "System").click();
+  await expect.poll(ground).toBe("light");
+});
+
+test("the language changes on the spot and is remembered", async ({ page }) => {
+  await page.goto("/");
+  await button(page, "Settings").click();
+  await button(page, "Български").click();
+  await expect(page.getByRole("dialog", { name: "Настройки" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "bg");
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.reload();
+  await expect(button(page, "Старт")).toBeVisible();
+});
+
+test("on a phone, a sheet keeps what was typed when the phone turns", async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 860 });
+  await page.goto("/");
+  await button(page, "With friends").click();
+  const sheet = page.getByRole("dialog", { name: "With friends" });
+  await expect(sheet).toHaveAttribute("data-place", "bottom");
+  await sheet.getByLabel("Your name").fill("Stork");
+
+  await page.setViewportSize({ width: 860, height: 412 });
+  await expect(sheet).toHaveAttribute("data-place", "side");
+  await expect(sheet.getByLabel("Your name")).toHaveValue("Stork");
+  await button(page, "Close").click();
+  await expect(sheet).toHaveCount(0);
+});

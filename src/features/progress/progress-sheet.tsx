@@ -1,4 +1,4 @@
-import { ArrowLeft, Target } from "lucide-react";
+import { Target } from "lucide-react";
 import type { Level } from "~/data/regions";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { placeCount } from "~/game/setup";
@@ -7,21 +7,23 @@ import { useLang } from "~/lib/lang-context";
 import { type Progress as PlayerProgress, knownCount, levelOf } from "~/progress/progress";
 import { useProgress } from "~/progress/progress-store";
 import { Segmented } from "~/ui/segmented";
+import { Sheet } from "~/ui/sheet";
 import { BadgeRow } from "./badge-row";
 import { Button } from "~/ui/button";
 import { Progress } from "~/ui/progress";
 
 const LEVELS: Level[] = ["provinces", "municipalities", "plates", "cities", "metro"];
 
-interface ProgressPanelProps {
+interface ProgressSheetProps {
+  open: boolean;
   /** Whose places the map shows. */
   level: Level;
   onLevelChange: (level: Level) => void;
-  onBack: () => void;
+  onClose: () => void;
 }
 
 /** What the player has built up: level, what they know of each map, and badges. */
-export function ProgressPanel({ level, onLevelChange, onBack }: ProgressPanelProps) {
+export function ProgressSheet({ open, level, onLevelChange, onClose }: ProgressSheetProps) {
   const state = useGame();
   const dispatch = useGameDispatch();
   const { progress } = useProgress();
@@ -30,33 +32,31 @@ export function ProgressPanel({ level, onLevelChange, onBack }: ProgressPanelPro
   function practise() {
     const action = weakSpotsAction(state, level, progress);
     if (action) {
+      onClose();
       dispatch(action);
     }
   }
 
   return (
-    <div className="short:gap-1.5 flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <Button onClick={onBack} aria-label={t.back} title={t.back} variant="ghost" size="icon-sm">
-          <ArrowLeft />
-        </Button>
+    <Sheet open={open} onClose={onClose} title={t.progress} closeLabel={t.close} besideMap>
+      <div className="short:gap-1.5 flex flex-col gap-3">
         <LevelBar xp={progress.xp} />
+
+        <Segmented
+          label={t.progress}
+          value={level}
+          onChange={onLevelChange}
+          options={LEVELS.map((value) => ({ value, label: t[value] }))}
+        />
+        <Known progress={progress} level={level} />
+
+        <Button onClick={practise} size="lg">
+          <Target />
+          {t.practiseWeak}
+        </Button>
+        <BadgeRow won={progress.badges} />
       </div>
-
-      <Segmented
-        label={t.progress}
-        value={level}
-        onChange={onLevelChange}
-        options={LEVELS.map((value) => ({ value, label: t[value] }))}
-      />
-      <Known progress={progress} level={level} />
-
-      <Button onClick={practise} size="lg">
-        <Target />
-        {t.practiseWeak}
-      </Button>
-      <BadgeRow won={progress.badges} />
-    </div>
+    </Sheet>
   );
 }
 
@@ -65,7 +65,7 @@ function LevelBar({ xp }: { xp: number }) {
   const { level, into, needed } = levelOf(xp);
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-3">
+    <div className="flex min-w-0 items-center gap-3">
       <span className="text-foreground shrink-0 text-lg font-semibold">
         {t.level} {level}
       </span>

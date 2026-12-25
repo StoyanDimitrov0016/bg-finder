@@ -1,9 +1,10 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
-import { type ReactNode, Suspense, lazy } from "react";
+import { MotionConfig } from "motion/react";
+import { type ReactNode, Suspense, lazy, useEffect } from "react";
 import { ErrorPage } from "~/features/shell/error-page";
 import { NotFoundPage } from "~/features/shell/not-found-page";
 import { LangProvider } from "~/lib/lang-context";
-import { THEME_COLORS, THEME_SCRIPT } from "~/lib/theme";
+import { THEME_COLORS, THEME_SCRIPT, paintBrowserBar, useTheme } from "~/lib/theme";
 import appCss from "~/styles/app.css?url";
 
 /** Where the game lives: a link's picture needs its full address. */
@@ -73,9 +74,21 @@ function Document({ children }: { children: ReactNode }) {
 }
 
 function Root() {
+  const theme = useTheme();
+
+  useEffect(
+    function followTheme() {
+      paintBrowserBar(theme);
+    },
+    [theme],
+  );
+
   return (
     <LangProvider>
-      <Outlet />
+      {/* Who asked their system for less motion gets fades instead of slides. */}
+      <MotionConfig reducedMotion="user">
+        <Outlet />
+      </MotionConfig>
       {RouterDevtools && (
         <Suspense>
           <RouterDevtools position="bottom-left" />

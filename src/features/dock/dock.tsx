@@ -14,7 +14,7 @@ interface DockProps {
  */
 export function Dock({ panelKey, ref, children }: DockProps) {
   return (
-    <div className="short:left-auto short:w-(--dock-w) short:items-end short:pl-0 pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div className="short:left-auto short:right-0 short:w-(--dock-w) short:items-end short:pl-0 pointer-events-none absolute right-(--sheet-w,0px) bottom-0 left-0 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[right] duration-500 ease-out">
       <motion.div
         ref={ref}
         layout

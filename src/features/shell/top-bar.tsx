@@ -6,7 +6,8 @@ import { scoreboard } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
 import { keepFocus } from "~/lib/keep-focus";
 import { useLang } from "~/lib/lang-context";
-import { Brand, HEADER_ROW, LangSwitch } from "./brand";
+import { Brand, HEADER_ROW } from "./brand";
+import { SettingsButton } from "./settings-button";
 import { Button } from "~/ui/button";
 
 interface TopBarProps {
@@ -20,7 +21,7 @@ interface TopBarProps {
   onHome: (() => void) | null;
 }
 
-/** The header: the name, the score and clock while playing, and the language switch. */
+/** The header: the name, the score and clock while playing, and the settings. */
 export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarProps) {
   const state = useGame();
   const { t } = useLang();
@@ -90,7 +91,7 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
           </div>
         )}
 
-        <LangSwitch />
+        <SettingsButton />
       </div>
     </header>
   );

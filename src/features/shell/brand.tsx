@@ -39,28 +39,6 @@ export function Brand({ compact = false, onHome = null }: BrandProps) {
   );
 }
 
-/** The language switch, at the header's right. */
-export function LangSwitch() {
-  const { lang, setLang } = useLangOrSaved();
-  return (
-    <div className="flex flex-1 justify-end">
-      <div className="glass flex rounded-full p-0.5 text-xs font-semibold">
-        {(["bg", "en"] as const).map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={lang === option}
-            onClick={() => setLang(option)}
-            className="tap-area text-muted-foreground hover:text-foreground aria-pressed:bg-foreground/12 aria-pressed:text-foreground rounded-full px-2.5 py-1 uppercase transition"
-          >
-            {option === "bg" ? "БГ" : "EN"}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** The header's frame: a strip that fades into the map below. */
 export const HEADER_ROW =
   "flex h-14 items-center gap-3 bg-linear-to-b from-background via-background/80 to-transparent px-4";

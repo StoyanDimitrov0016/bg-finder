@@ -63,12 +63,12 @@ export function GameScreen({
   );
 
   return (
-    <main className="bg-background text-foreground relative top-(--screen-top,0px) h-(--screen-h,100dvh) w-full overflow-hidden">
+    <main className="bg-background text-foreground relative top-(--screen-top,0px) isolate h-(--screen-h,100dvh) w-full overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,light-dark(#eef4f8,#16233a)_0%,var(--background)_65%)]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[radial-gradient(ellipse_at_100%_50%,light-dark(rgb(37_99_235/0.08),rgb(37_99_235/0.14)),transparent_70%)]" />
 
       <div
-        className="short:right-[calc(var(--dock-w)+0.75rem)] short:bottom-3 keyboard:portrait:flex-row short:keyboard:top-2 absolute inset-x-0 top-14 bottom-[calc(var(--dock-h)+1.5rem)] flex gap-3 transition-[bottom,right] duration-500 ease-out data-split:px-3 data-aside:max-lg:top-28 data-aside:lg:left-64 portrait:flex-col landscape:flex-row"
+        className="short:right-[calc(var(--dock-w)+0.75rem)] short:bottom-3 keyboard:portrait:flex-row short:keyboard:top-2 absolute top-14 right-(--sheet-w,0px) bottom-[calc(max(var(--dock-h),var(--sheet-h,0px))+1.5rem)] left-0 flex gap-3 transition-[bottom,right] duration-500 ease-out data-split:px-3 data-aside:max-lg:top-28 data-aside:lg:left-64 portrait:flex-col landscape:flex-row"
         data-split={framed ? "" : null}
         data-aside={aside ? "" : null}
         style={{ "--dock-h": `${dockHeight}px` } as CSSProperties}

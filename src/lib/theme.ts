@@ -47,10 +47,6 @@ export function setTheme(theme: Theme) {
     writeStored(THEME_KEY, theme);
   }
 
-  for (const bar of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-    const system = bar.media.includes("dark") ? "dark" : "light";
-    bar.content = THEME_COLORS[theme === "system" ? system : theme];
-  }
   for (const listener of listeners) {
     listener();
   }
@@ -58,6 +54,14 @@ export function setTheme(theme: Theme) {
 
 export function useTheme() {
   return useSyncExternalStore(subscribe, chosenTheme);
+}
+
+/** Colours the browser's own bar around the page. */
+export function paintBrowserBar(theme: Theme) {
+  for (const bar of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+    const system = bar.media.includes("dark") ? "dark" : "light";
+    bar.content = THEME_COLORS[theme === "system" ? system : theme];
+  }
 }
 
 /** Whether the page is dark now, for a canvas, which can't read CSS. */

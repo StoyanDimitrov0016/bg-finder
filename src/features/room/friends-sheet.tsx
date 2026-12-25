@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, ArrowRight, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import { useState } from "react";
 import { describeGame } from "~/features/dock/settings-summary";
 import { useGame } from "~/game/game-context";
@@ -14,6 +14,7 @@ import {
   readRoomCode,
 } from "~/room/protocol";
 import { openRoom } from "~/room/open-room";
+import { Sheet } from "~/ui/sheet";
 import { enterRoom, loadGuest, saveGuest } from "./guest";
 import { ProfilePicker } from "./profile-picker";
 import { Button } from "~/ui/button";
@@ -27,12 +28,24 @@ const REFUSALS = {
   failed: "refusedFailed",
 } as const satisfies Record<CreateRefusal, keyof Strings>;
 
-interface FriendsPanelProps {
-  onBack: () => void;
+interface FriendsSheetProps {
+  open: boolean;
+  onClose: () => void;
 }
 
-/** From the menu into a room: who you are, then a new room with this game, or a friend's code. */
-export function FriendsPanel({ onBack }: FriendsPanelProps) {
+/** From the menu into a room. */
+export function FriendsSheet({ open, onClose }: FriendsSheetProps) {
+  const { t } = useLang();
+
+  return (
+    <Sheet open={open} onClose={onClose} title={t.withFriends} closeLabel={t.close}>
+      <FriendsForm />
+    </Sheet>
+  );
+}
+
+/** Who you are, then a new room with this game, or a friend's code. */
+function FriendsForm() {
   const { settings } = useGame();
   const { lang, t } = useLang();
   const navigate = useNavigate();
@@ -68,15 +81,10 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
 
   return (
     <div className="short:gap-2 flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <Button onClick={onBack} aria-label={t.back} title={t.back} variant="ghost" size="icon-sm">
-          <ArrowLeft />
-        </Button>
-        <span className="text-foreground/85 truncate text-sm">
-          {game.title}
-          <span className="text-muted-foreground ml-2">{game.detail}</span>
-        </span>
-      </div>
+      <span className="text-foreground/85 truncate text-sm">
+        {game.title}
+        <span className="text-muted-foreground ml-2">{game.detail}</span>
+      </span>
 
       <ProfilePicker profile={profile} onChange={setProfile} />
 

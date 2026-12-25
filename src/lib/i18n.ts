@@ -4,6 +4,11 @@ export const LangSchema = z.enum(["bg", "en"]);
 
 export type Lang = z.infer<typeof LangSchema>;
 
+export const LANGS = LangSchema.options;
+
+/** Each language in its own words, so its speakers find it whatever the page speaks now. */
+export const LANG_NAMES: Record<Lang, string> = { bg: "Български", en: "English" };
+
 const strings = {
   bg: {
     provinces: "Области",
@@ -131,7 +136,13 @@ const strings = {
     freeView: "Свободен изглед",
     freeViewHint: "Местете и отдалечавайте снимката, колкото искате",
     withFriends: "С приятели",
-    back: "Назад",
+    close: "Затвори",
+    settings: "Настройки",
+    language: "Език",
+    appearance: "Изглед",
+    themeSystem: "Като системата",
+    themeLight: "Светъл",
+    themeDark: "Тъмен",
     area: "Обхват",
     rules: "Правила",
     allOfThem: "Всички",
@@ -308,7 +319,13 @@ const strings = {
     freeView: "Free view",
     freeViewHint: "Pan and zoom the image out as far as you like",
     withFriends: "With friends",
-    back: "Back",
+    close: "Close",
+    settings: "Settings",
+    language: "Language",
+    appearance: "Appearance",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
     area: "Area",
     rules: "Rules",
     allOfThem: "All",
