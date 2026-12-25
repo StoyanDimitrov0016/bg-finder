@@ -150,7 +150,7 @@ function HostBusy({ label }: HostBusyProps) {
       title={label}
       className="text-foreground/85 flex items-center justify-center gap-2 py-1 text-sm"
     >
-      {host && <Avatar name={host.avatar} className="size-6 text-sm" />}
+      {host && <Avatar name={host.avatar} className="size-8" />}
       <span className="max-w-40 truncate">{host?.name}</span>
       <Crown aria-hidden="true" className="text-warning size-4" />
       <Spinner className="text-muted-foreground" />

@@ -20,7 +20,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
   return (
     <div className="short:gap-2 flex w-full flex-col gap-3">
       <InputGroup className="short:p-1">
-        <Avatar name={profile.avatar} className="short:size-8 short:text-lg size-10 text-2xl" />
+        <Avatar name={profile.avatar} className="short:size-8 size-11" />
         <InputGroupInput
           value={profile.name}
           onChange={(event) => onChange({ ...profile, name: readPlayerName(event.target.value) })}
@@ -44,16 +44,16 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
         label={t("avatar")}
         value={profile.avatar}
         onChange={(avatar) => avatar && onChange({ ...profile, avatar })}
-        className="grid grid-cols-8 justify-items-center gap-1.5"
+        className="grid grid-cols-8 gap-2"
       >
         {AVATARS.map((avatar) => (
           <ToggleGroupItem
             key={avatar}
             value={avatar}
             aria-label={t(`avatars.${avatar}`)}
-            className="ring-good ring-offset-card rounded-full opacity-55 ring-offset-2 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2"
+            className="ring-good ring-offset-popover rounded-full ring-offset-2 transition hover:scale-110 aria-pressed:ring-3"
           >
-            <Avatar name={avatar} className="short:size-6 short:text-sm size-8 text-lg" />
+            <Avatar name={avatar} className="aspect-square size-full" />
           </ToggleGroupItem>
         ))}
       </ToggleGroup>

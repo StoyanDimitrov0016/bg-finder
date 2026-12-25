@@ -81,7 +81,7 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
       data-off={player.connected ? null : ""}
       title={player.name}
     >
-      <Avatar name={player.avatar} className="size-6 text-sm" />
+      <Avatar name={player.avatar} className="size-7" />
       {/* A narrow strip has room for names only before the results stand beside them. */}
       <span
         className="text-foreground min-w-0 flex-1 truncate max-lg:max-w-24 max-lg:data-playing:sr-only"

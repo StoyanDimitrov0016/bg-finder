@@ -1,39 +1,24 @@
+import { cn } from "cn";
 import type { Avatar as AvatarName } from "~/room/avatars";
-
-const LOOKS: Record<AvatarName, { face: string; ground: string }> = {
-  bear: { face: "🐻", ground: "#7c4a21" },
-  wolf: { face: "🐺", ground: "#475569" },
-  fox: { face: "🦊", ground: "#9a3412" },
-  eagle: { face: "🦅", ground: "#1d4ed8" },
-  owl: { face: "🦉", ground: "#4c1d95" },
-  hedgehog: { face: "🦔", ground: "#3f6212" },
-  deer: { face: "🦌", ground: "#166534" },
-  boar: { face: "🐗", ground: "#57534e" },
-  turtle: { face: "🐢", ground: "#0f766e" },
-  dolphin: { face: "🐬", ground: "#0369a1" },
-  duck: { face: "🦆", ground: "#0e7490" },
-  bee: { face: "🐝", ground: "#a16207" },
-  goat: { face: "🐐", ground: "#334155" },
-  cat: { face: "🐱", ground: "#86198f" },
-  frog: { face: "🐸", ground: "#14532d" },
-  lion: { face: "🦁", ground: "#b45309" },
-};
+import { LOOKS } from "./avatar-faces";
 
 interface AvatarProps {
   name: AvatarName;
-  className?: string;
+  className: string;
 }
 
 /** A preset avatar: an animal on a coloured disc. The name beside it says who it is. */
-export function Avatar({ name, className = "size-7 text-base" }: AvatarProps) {
+export function Avatar({ name, className }: AvatarProps) {
   const { face, ground } = LOOKS[name];
+
   return (
-    <span
+    <svg
+      viewBox="0 0 48 48"
       aria-hidden="true"
-      className={`grid shrink-0 place-items-center rounded-full leading-none ${className}`}
-      style={{ backgroundColor: ground }}
+      className={cn("shrink-0 overflow-hidden rounded-full", className)}
     >
+      <path fill={ground} d="M0 0h48v48H0z" />
       {face}
-    </span>
+    </svg>
   );
 }

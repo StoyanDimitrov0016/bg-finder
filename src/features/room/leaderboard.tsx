@@ -31,7 +31,7 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
           <span className="text-muted-foreground w-6 text-center font-bold tabular-nums">
             {run.score > 0 ? (MEDALS[place] ?? place) : "–"}
           </span>
-          <Avatar name={player.avatar} />
+          <Avatar name={player.avatar} className="size-8" />
           <span className="text-foreground min-w-0 flex-1 truncate text-left font-medium">
             {player.name}
             {player.id === you && <span className="text-muted-foreground"> ({t("you")})</span>}
