@@ -7,6 +7,7 @@ import type { Lang } from "~/lib/i18n";
 import { PALETTE } from "~/ui/palette";
 import { OUTLINE, OUTSIDE, ROADS, TRACK, latLng } from "./metro-geometry";
 import { lookOf } from "./station-looks";
+import { useSettledMap } from "./use-settled-map";
 
 /**
  * The drawn style's ground: the roads on one canvas (long lines draw faster there), and the
@@ -79,10 +80,10 @@ interface StationDotsProps {
 export function StationDots({ view, lang }: StationDotsProps) {
   const flash = view.flash;
   const labels = new Set(view.labels);
+  useSettledMap(`${view.frameKey} ${view.focus ?? ""} ${flash?.nonce ?? ""}`);
 
   return stations.map((station) => {
     const stationState = view.states[station.id] ?? "idle";
-    const hidden = stationState === "hidden";
     const look = lookOf(stationState);
     const flashing = flash?.regionId === station.id ? flash : null;
     let flashClass = "";
@@ -98,13 +99,7 @@ export function StationDots({ view, lang }: StationDotsProps) {
         center={latLng(station)}
         radius={look.radius}
         className={className}
-        pathOptions={{
-          fillColor: look.fill,
-          color: stationState === "solution" ? PALETTE.slate200 : PALETTE.ink,
-          weight: 2,
-          opacity: hidden ? 0 : 1,
-          fillOpacity: hidden ? 0 : 1,
-        }}
+        pathOptions={look.options}
         interactive={view.hoverNames}
       >
         {(labels.has(station.id) || view.hoverNames) && (

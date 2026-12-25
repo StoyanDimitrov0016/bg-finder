@@ -9,6 +9,8 @@ const SNAP_PX = 34;
 /** Fingers are less exact than a mouse. */
 const SNAP_TOUCH_PX = 44;
 
+const RING = { color: PALETTE.white, weight: 2.5, fill: false };
+
 interface SnapPickerProps {
   /** The stations in play: only these can be chosen. */
   stations: Station[];
@@ -53,11 +55,6 @@ export function SnapPicker({ stations, snapped, onSnap, onPick }: SnapPickerProp
   }
 
   return (
-    <CircleMarker
-      center={latLng(station)}
-      radius={12}
-      pathOptions={{ color: PALETTE.white, weight: 2.5, fill: false }}
-      interactive={false}
-    />
+    <CircleMarker center={latLng(station)} radius={12} pathOptions={RING} interactive={false} />
   );
 }

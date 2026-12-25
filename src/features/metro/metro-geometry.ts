@@ -9,8 +9,16 @@ function toLatLngs(points: LonLat[]) {
   return points.map((point) => L.latLng(point[1] ?? 0, point[0] ?? 0));
 }
 
-export function latLng(station: Station) {
-  return L.latLng(station.lonLat[1], station.lonLat[0]);
+const positions = new Map<string, L.LatLng>();
+
+/**
+ * A station's position: always the same object. react-leaflet takes a new one for a move and
+ * places the dot again, which in the middle of a flight puts it off the lines.
+ */
+export function latLng({ id, lonLat }: Station) {
+  const position = positions.get(id) ?? L.latLng(lonLat[1], lonLat[0]);
+  positions.set(id, position);
+  return position;
 }
 
 /** Every station: what a new game frames. */

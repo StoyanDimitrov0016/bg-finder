@@ -1,4 +1,5 @@
 import "leaflet/dist/leaflet.css";
+import L from "leaflet";
 import { Map as MapIcon, Satellite } from "lucide-react";
 import { useState } from "react";
 import { AttributionControl, MapContainer, ZoomControl } from "react-leaflet";
@@ -30,6 +31,8 @@ interface MetroMapProps {
  * one, before the click), so the answer is always a station, never a spot between two.
  */
 export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapProps) {
+  // Drawn a whole screen past each edge, so a flight doesn't run off the end of the lines.
+  const [renderer] = useState(() => L.svg({ padding: 1 }));
   const [snapped, setSnapped] = useState<string | null>(null);
   const t = stringsFor(lang);
   const other: MetroStyle = style === "drawn" ? "satellite" : "drawn";
@@ -42,6 +45,7 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
     >
       <MapContainer
         className="map-metro size-full"
+        renderer={renderer}
         bounds={NETWORK}
         boundsOptions={{ padding: FRAME_PADDING }}
         maxBounds={MAX_BOUNDS}
