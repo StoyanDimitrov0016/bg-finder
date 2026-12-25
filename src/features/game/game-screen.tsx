@@ -93,7 +93,7 @@ export function GameScreen({
       </Dock>
 
       <footer className="text-muted-foreground/60 pointer-events-none absolute right-4 bottom-2 text-[10px] max-lg:hidden">
-        {t.sources}
+        {t("sources")}
       </footer>
     </main>
   );

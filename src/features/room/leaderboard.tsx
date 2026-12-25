@@ -18,7 +18,7 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
   const { t } = useLang();
 
   return (
-    <ol aria-label={t.leaderboard} className="flex max-h-[38dvh] flex-col gap-1 overflow-y-auto">
+    <ol aria-label={t("leaderboard")} className="flex max-h-[38dvh] flex-col gap-1 overflow-y-auto">
       {standings(room.players).map(({ player, run, place }, index) => (
         <motion.li
           key={player.id}
@@ -34,7 +34,7 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
           <Avatar name={player.avatar} />
           <span className="text-foreground min-w-0 flex-1 truncate text-left font-medium">
             {player.name}
-            {player.id === you && <span className="text-muted-foreground"> ({t.you})</span>}
+            {player.id === you && <span className="text-muted-foreground"> ({t("you")})</span>}
           </span>
           <span className="text-foreground text-sm font-semibold tabular-nums">
             {runLabel(run, room.settings, t)}
@@ -42,7 +42,7 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
           {/* A route that got nowhere has no time worth showing. */}
           {(room.settings.mode !== "route" || run.score > 0) && (
             <span className="text-muted-foreground min-w-10 text-right text-sm tabular-nums @md:min-w-20">
-              {run.ms === null ? t.unfinished : formatTime(run.ms)}
+              {run.ms === null ? t("unfinished") : formatTime(run.ms)}
             </span>
           )}
         </motion.li>

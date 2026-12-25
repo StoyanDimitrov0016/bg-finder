@@ -11,10 +11,10 @@ export function NotFoundPage() {
   return (
     <StatusPage
       icon={<MapPinOff className="text-muted-foreground size-8" />}
-      title={t.notFoundTitle}
+      title={t("notFoundTitle")}
     >
       <Link to="/" className={buttonVariants({ className: "w-full" })}>
-        {t.notFoundBack}
+        {t("notFoundBack")}
       </Link>
     </StatusPage>
   );

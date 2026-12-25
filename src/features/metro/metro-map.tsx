@@ -7,7 +7,7 @@ import { stations } from "~/data/metro";
 import { Imagery } from "~/features/satellite/map-parts";
 import type { MetroStyle } from "~/game/state";
 import type { MetroView } from "~/game/metro-view";
-import { type Lang, stringsFor } from "~/lib/i18n";
+import { type Lang, translator } from "~/lib/i18n";
 import { MapChip } from "~/ui/map-chip";
 import { FRAME_PADDING, MetroCamera } from "./metro-camera";
 import { MAX_BOUNDS, NETWORK } from "./metro-geometry";
@@ -34,7 +34,7 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
   // Drawn a whole screen past each edge, so a flight doesn't run off the end of the lines.
   const [renderer] = useState(() => L.svg({ padding: 1 }));
   const [snapped, setSnapped] = useState<string | null>(null);
-  const t = stringsFor(lang);
+  const t = translator(lang);
   const other: MetroStyle = style === "drawn" ? "satellite" : "drawn";
 
   return (
@@ -71,12 +71,12 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
         <MetroCamera focus={view.focus} frameKey={view.frameKey} />
       </MapContainer>
 
-      <MetroLegend label={t.metroLines} playing={view.lines} />
+      <MetroLegend label={t("metroLines")} playing={view.lines} />
       <MapChip
         icon={other === "satellite" ? <Satellite /> : <MapIcon />}
         onClick={() => onStyleChange(other)}
       >
-        {other === "satellite" ? t.satelliteStyle : t.drawnStyle}
+        {other === "satellite" ? t("satelliteStyle") : t("drawnStyle")}
       </MapChip>
     </div>
   );

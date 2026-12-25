@@ -23,12 +23,12 @@ export function QuestionPrompt() {
     const { start, end } = state.route;
     return (
       <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-x-2 text-lg">
-        {t.routeFrom}
+        {t("routeFrom")}
         <span className="text-foreground flex items-center gap-1.5 font-semibold">
           <span className="bg-route-start size-2.5 rounded-full" />
           {placeName(start, lang)}
         </span>
-        {t.routeTo}
+        {t("routeTo")}
         <span className="text-foreground flex items-center gap-1.5 font-semibold">
           <span className="bg-route-end size-2.5 rounded-full" />
           {placeName(end, lang)}
@@ -38,10 +38,9 @@ export function QuestionPrompt() {
   }
 
   if (level === "cities" && mode === "all") {
-    const count = state.settings.minPopulation.toLocaleString(lang === "bg" ? "bg-BG" : "en-GB");
     return (
       <div className="text-foreground text-center text-lg font-semibold">
-        {t.cities} {count}+
+        {t("citiesOver", { count: state.settings.minPopulation })}
       </div>
     );
   }
@@ -51,7 +50,11 @@ export function QuestionPrompt() {
       return null;
     }
 
-    const titles = { find: t.cityFindPrompt, name: t.cityNamePrompt, both: t.cityBothPrompt };
+    const titles = {
+      find: t("cityFindPrompt"),
+      name: t("cityNamePrompt"),
+      both: t("cityBothPrompt"),
+    };
     const title = mode === "find" || mode === "name" || mode === "both" ? titles[mode] : "";
     return (
       <div
@@ -83,7 +86,7 @@ export function QuestionPrompt() {
         </div>
       )
     );
-  const title = t[questionTitleKey(state.settings)];
+  const title = t(questionTitleKey(state.settings));
 
   return (
     <div>

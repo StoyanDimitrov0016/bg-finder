@@ -4,7 +4,6 @@ import { AVATARS } from "~/room/avatars";
 import { randomGuestName } from "~/room/guest-names";
 import { MAX_NAME_LENGTH, type Profile, readPlayerName } from "~/room/protocol";
 import { Avatar } from "./avatar";
-import { AVATAR_NAMES } from "./avatar-names";
 import { Button } from "~/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "~/ui/toggle-group";
 import { InputGroup, InputGroupInput } from "~/ui/input-group";
@@ -26,13 +25,13 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
           value={profile.name}
           onChange={(event) => onChange({ ...profile, name: readPlayerName(event.target.value) })}
           maxLength={MAX_NAME_LENGTH}
-          aria-label={t.yourName}
-          placeholder={t.yourName}
+          aria-label={t("yourName")}
+          placeholder={t("yourName")}
         />
         <Button
           onClick={() => onChange({ ...profile, name: randomGuestName(lang, profile.name) })}
-          aria-label={t.randomName}
-          title={t.randomName}
+          aria-label={t("randomName")}
+          title={t("randomName")}
           variant="outline"
           size="icon"
           className="short:size-8"
@@ -42,7 +41,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
       </InputGroup>
 
       <ToggleGroup
-        label={t.avatar}
+        label={t("avatar")}
         value={profile.avatar}
         onChange={(avatar) => avatar && onChange({ ...profile, avatar })}
         className="grid grid-cols-8 justify-items-center gap-1.5"
@@ -51,7 +50,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
           <ToggleGroupItem
             key={avatar}
             value={avatar}
-            aria-label={AVATAR_NAMES[lang][avatar]}
+            aria-label={t(`avatars.${avatar}`)}
             className="ring-good ring-offset-card rounded-full opacity-55 ring-offset-2 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2"
           >
             <Avatar name={avatar} className="short:size-6 short:text-sm size-8 text-lg" />

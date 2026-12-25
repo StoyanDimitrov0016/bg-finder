@@ -69,7 +69,7 @@ export function DailyPage({ day, record, onNewDay }: DailyPageProps) {
       mapLocked
       onRestart={practising ? practiseAgain : null}
       onQuit={() => dispatch({ type: "quit" })}
-      quitLabel={t.quit}
+      quitLabel={t("quit")}
     >
       {panel === "intro" && (
         <DailyPanel

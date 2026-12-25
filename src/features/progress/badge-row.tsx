@@ -16,7 +16,6 @@ import {
 import { useState } from "react";
 import { useLang } from "~/lib/lang-context";
 import { BADGES, type Badge } from "~/progress/badges";
-import { BADGE_TEXT } from "./badge-text";
 import { ToggleGroup, ToggleGroupItem } from "~/ui/toggle-group";
 
 export const BADGE_ICONS: Record<Badge, LucideIcon> = {
@@ -41,15 +40,14 @@ interface BadgeRowProps {
 
 /** Every badge, the won ones lit; pressing one says what it takes. */
 export function BadgeRow({ won }: BadgeRowProps) {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const [open, setOpen] = useState<Badge | null>(null);
   const wonCount = BADGES.filter((badge) => won[badge]).length;
-  const text = open ? BADGE_TEXT[lang][open] : null;
 
   return (
     <div className="flex flex-col gap-1.5">
       <ToggleGroup
-        label={t.badges}
+        label={t("badges")}
         value={open}
         onChange={setOpen}
         className="grid grid-cols-6 gap-1 @md:grid-cols-12"
@@ -60,7 +58,7 @@ export function BadgeRow({ won }: BadgeRowProps) {
             <ToggleGroupItem
               key={badge}
               value={badge}
-              aria-label={BADGE_TEXT[lang][badge].name}
+              aria-label={t(`badge.${badge}.name`)}
               data-won={won[badge] ? "" : null}
               className="short:h-7 text-muted-foreground/60 hover:bg-foreground/8 aria-pressed:bg-foreground/10 data-won:text-warning grid h-9 place-items-center rounded-lg"
             >
@@ -70,12 +68,13 @@ export function BadgeRow({ won }: BadgeRowProps) {
         })}
       </ToggleGroup>
       <p className="short:min-h-4 short:truncate text-muted-foreground min-h-8 text-center text-xs text-balance">
-        {text ? (
+        {open ? (
           <>
-            <span className="text-foreground/85 font-semibold">{text.name}</span>: {text.how}
+            <span className="text-foreground/85 font-semibold">{t(`badge.${open}.name`)}</span>:{" "}
+            {t(`badge.${open}.how`)}
           </>
         ) : (
-          `${t.badges}: ${wonCount}/${BADGES.length}`
+          t("badgesWon", { won: wonCount, total: BADGES.length })
         )}
       </p>
     </div>

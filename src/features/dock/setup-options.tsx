@@ -20,10 +20,10 @@ export function SetupOptions() {
 
   return (
     <div className="flex flex-col gap-1.5 text-sm">
-      <OptionRow label={t.area}>
+      <OptionRow label={t("area")}>
         <AreaOption />
       </OptionRow>
-      <OptionRow label={t.rules}>
+      <OptionRow label={t("rules")}>
         <RulesOption />
       </OptionRow>
     </div>
@@ -63,7 +63,7 @@ function AreaOption() {
       <>
         <Segmented
           size="sm"
-          label={t.population}
+          label={t("population")}
           value={String(settings.minPopulation)}
           onChange={(value) => {
             const tier = CITY_TIERS.find((size) => String(size) === value);
@@ -80,7 +80,7 @@ function AreaOption() {
 
   return (
     <span className="text-foreground/85 truncate">
-      {t.wholeCountry}
+      {t("wholeCountry")}
       <span className="text-muted-foreground ml-1.5 tabular-nums">{placeCount(settings)}</span>
     </span>
   );
@@ -94,11 +94,11 @@ function PickedProvinces() {
   if (settings.provinces.length === 0) {
     return (
       <span className="text-foreground/85 flex min-w-0 items-center">
-        <span className="truncate">{t.wholeCountry}</span>
+        <span className="truncate">{t("wholeCountry")}</span>
         <span className="text-muted-foreground ml-1.5 tabular-nums">{placeCount(settings)}</span>
         <span className="text-success ml-3 flex shrink-0 items-center gap-1">
           <MousePointerClick className="size-3.5" />
-          {t.pickOnMap}
+          {t("pickOnMap")}
         </span>
       </span>
     );
@@ -128,7 +128,7 @@ function LinePicker() {
 
   return (
     <fieldset className="flex min-w-0 items-center gap-1 @md:gap-1.5">
-      <legend className="sr-only">{t.metroLines}</legend>
+      <legend className="sr-only">{t("metroLines")}</legend>
       {lines.map((line) => (
         <Toggle
           key={line.id}
@@ -158,12 +158,12 @@ function RulesOption() {
     return (
       <Segmented
         size="sm"
-        label={t.timeLimit}
+        label={t("timeLimit")}
         value={String(settings.timeLimit)}
         onChange={(value) => change({ timeLimit: value === "null" ? null : Number(value) })}
         options={timeLimits.map((limit) => ({
           value: String(limit),
-          label: limit ? `${limit / 60}′` : t.noLimit,
+          label: limit ? `${limit / 60}′` : t("noLimit"),
         }))}
       />
     );
@@ -174,12 +174,12 @@ function RulesOption() {
     return (
       <Toggle
         pressed={free}
-        title={free ? t.freeViewHint : t.lockedViewHint}
+        title={free ? t("freeViewHint") : t("lockedViewHint")}
         onPressedChange={() => change({ freeView: !free })}
         className="border-border text-foreground/85 hover:bg-foreground/8 aria-pressed:border-fair/40 aria-pressed:text-warning flex min-w-0 items-center gap-1.5 rounded-full border py-1 pr-3 pl-2.5 transition"
       >
         {free ? <LockOpen className="size-3.5 shrink-0" /> : <Lock className="size-3.5 shrink-0" />}
-        <span className="truncate">{free ? t.freeView : t.lockedView}</span>
+        <span className="truncate">{free ? t("freeView") : t("lockedView")}</span>
       </Toggle>
     );
   }
@@ -189,17 +189,17 @@ function RulesOption() {
       <>
         <Segmented
           size="sm"
-          label={t.questions}
+          label={t("questions")}
           value={String(round)}
           onChange={(value) =>
             change({ roundSize: roundSizes.find((size) => String(size) === value) ?? null })
           }
           options={roundSizes.map((size) => ({
             value: String(size),
-            label: size ? String(size) : t.allOfThem,
+            label: size ? String(size) : t("allOfThem"),
           }))}
         />
-        {round && <span className="text-muted-foreground ml-2.5 truncate">{t.questions}</span>}
+        {round && <span className="text-muted-foreground ml-2.5 truncate">{t("questions")}</span>}
       </>
     );
   }

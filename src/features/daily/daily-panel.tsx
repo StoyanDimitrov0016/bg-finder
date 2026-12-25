@@ -24,19 +24,19 @@ export function DailyPanel({ settings, streak, started, onPlay }: DailyPanelProp
     <div className="flex flex-col gap-3 text-center">
       <div className="flex flex-col items-center gap-1 py-1">
         <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-          {t.dailyTitle}
+          {t("dailyTitle")}
         </div>
         <div className="text-foreground text-xl font-semibold">
           {describeGame(settings, lang, t).title}
         </div>
-        <div className="text-muted-foreground text-sm">{t.dailyHint}</div>
+        <div className="text-muted-foreground text-sm">{t("dailyHint")}</div>
         {streak > 0 && <Streak days={streak} />}
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <BackToMenu />
         <Button onClick={onPlay} size="lg">
           <Play className="fill-current" />
-          {started ? t.continueGame : t.start}
+          {started ? t("continueGame") : t("start")}
         </Button>
       </div>
     </div>
@@ -58,7 +58,7 @@ export function DailyResult({ record, settings }: DailyResultProps) {
     <div className="short:gap-2 flex flex-col gap-3 text-center">
       <div className="short:gap-1.5 short:py-0 flex flex-col items-center gap-2 py-1">
         <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-          {t.dailyTitle}
+          {t("dailyTitle")}
         </div>
         <div className="short:text-3xl text-foreground text-5xl font-bold tabular-nums">
           {rightAnswers(record)}
@@ -70,7 +70,7 @@ export function DailyResult({ record, settings }: DailyResultProps) {
         <Marks marks={record.marks} />
         {record.points !== null && (
           <div className="text-foreground/85 text-sm tabular-nums">
-            {record.points} {t.points}
+            {t("points", { count: record.points })}
           </div>
         )}
         <Streak days={record.streak} />
@@ -79,7 +79,7 @@ export function DailyResult({ record, settings }: DailyResultProps) {
         <BackToMenu />
         <Button onClick={() => copy(shareText(record, title, window.location.href))} size="lg">
           {copied ? <Check /> : <Share2 />}
-          {copied ? t.linkCopied : t.share}
+          {copied ? t("linkCopied") : t("share")}
         </Button>
       </div>
     </div>
@@ -91,7 +91,7 @@ function BackToMenu() {
   return (
     <Link to="/" className={buttonVariants({ variant: "outline", size: "lg" })}>
       <ArrowLeft />
-      {t.menu}
+      {t("menu")}
     </Link>
   );
 }
@@ -101,7 +101,7 @@ function Streak({ days }: { days: number }) {
   return (
     <div className="text-warning flex items-center gap-1.5 text-sm tabular-nums">
       <Flame className="size-4" />
-      {days} {days === 1 ? t.dayInRow : t.daysInRow}
+      {t("daysInRow", { count: days })}
     </div>
   );
 }

@@ -24,7 +24,7 @@ export function Brand({ compact = false, onHome = null }: BrandProps) {
             onHome?.();
           }
         }}
-        aria-label={`BG Finder, ${t.home}`}
+        aria-label={`BG Finder, ${t("home")}`}
         className="flex min-w-0 items-center gap-2.5 rounded-xl py-1.5 pr-2"
       >
         <LogoMark className="size-8 shrink-0 drop-shadow-[0_2px_6px_rgb(0_0_0/0.5)]" />

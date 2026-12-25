@@ -38,21 +38,21 @@ export function ProgressSheet({ open, level, onLevelChange, onClose }: ProgressS
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title={t.progress} closeLabel={t.close} besideMap>
+    <Sheet open={open} onClose={onClose} title={t("progress")} closeLabel={t("close")} besideMap>
       <div className="short:gap-1.5 flex flex-col gap-3">
         <LevelBar xp={progress.xp} />
 
         <Segmented
-          label={t.progress}
+          label={t("progress")}
           value={level}
           onChange={onLevelChange}
-          options={LEVELS.map((value) => ({ value, label: t[value] }))}
+          options={LEVELS.map((value) => ({ value, label: t(value) }))}
         />
         <Known progress={progress} level={level} />
 
         <Button onClick={practise} size="lg">
           <Target />
-          {t.practiseWeak}
+          {t("practiseWeak")}
         </Button>
         <BadgeRow won={progress.badges} />
       </div>
@@ -67,9 +67,9 @@ function LevelBar({ xp }: { xp: number }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <span className="text-foreground shrink-0 text-lg font-semibold">
-        {t.level} {level}
+        {t("levelNumber", { level })}
       </span>
-      <Progress value={(into / needed) * 100} label={`${t.level} ${level}`} />
+      <Progress value={(into / needed) * 100} label={t("levelNumber", { level })} />
       <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
         {into}/{needed} XP
       </span>
@@ -93,15 +93,15 @@ function Known({ progress, level }: KnownProps) {
     <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
       <span className="text-foreground/85 flex items-center gap-1.5 text-sm tabular-nums">
         <span className="bg-good size-2.5 rounded-full" />
-        {t.known} {knownCount(progress, level)}/{total}
+        {t("known")} {knownCount(progress, level)}/{total}
       </span>
       <span className="flex items-center gap-1.5">
         <span className="bg-fair size-2.5 rounded-full" />
-        {t.learning}
+        {t("learning")}
       </span>
       <span className="flex items-center gap-1.5">
         <span className="bg-bad size-2.5 rounded-full" />
-        {t.weak}
+        {t("weak")}
       </span>
     </div>
   );

@@ -26,14 +26,14 @@ export function HeaderMenu({ onProgress }: HeaderMenuProps) {
     <nav className="glass flex items-center rounded-full p-0.5 text-sm">
       <Link
         to="/daily"
-        title={t.dailyTitle}
+        title={t("dailyTitle")}
         className="text-foreground/85 hover:bg-foreground/10 hover:text-foreground flex items-center gap-1.5 rounded-full px-3 py-1 transition"
       >
         <span className="relative">
           <CalendarDays className="size-4" />
           {!played && <span className="bg-fair absolute -top-0.5 -right-0.5 size-2 rounded-full" />}
         </span>
-        {t.daily}
+        {t("daily")}
         {streak > 0 && (
           <span className="text-warning flex items-center gap-0.5 tabular-nums">
             <Flame className="size-3.5" />
@@ -45,11 +45,11 @@ export function HeaderMenu({ onProgress }: HeaderMenuProps) {
         variant="ghost"
         size="sm"
         onClick={onProgress}
-        title={t.progress}
+        title={t("progress")}
         className="text-foreground/85 rounded-full py-1 font-normal"
       >
         <Star />
-        <span className="max-sm:sr-only">{t.level}</span>
+        <span className="max-sm:sr-only">{t("level")}</span>
         <span className="tabular-nums">{levelOf(progress.xp).level}</span>
       </Button>
     </nav>

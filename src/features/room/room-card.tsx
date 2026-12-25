@@ -35,7 +35,7 @@ export function RoomCard({ onLeave }: RoomCardProps) {
       </ul>
       {!online && (
         <output className="text-warning px-1 text-xs">
-          {closed ? t.playingOn : t.reconnecting}
+          {closed ? t("playingOn") : t("reconnecting")}
         </output>
       )}
       {online && room.closesInMs !== null && <ClosingIn />}
@@ -43,12 +43,12 @@ export function RoomCard({ onLeave }: RoomCardProps) {
         variant="ghost"
         size="sm"
         onClick={onLeave}
-        aria-label={t.leaveRoom}
-        title={t.leaveRoom}
+        aria-label={t("leaveRoom")}
+        title={t("leaveRoom")}
         className="justify-start rounded-lg px-2 py-1.5"
       >
         <LogOut />
-        <span className="max-lg:hidden">{t.leaveRoom}</span>
+        <span className="max-lg:hidden">{t("leaveRoom")}</span>
       </Button>
     </aside>
   );
@@ -90,9 +90,9 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
         {player.name}
       </span>
       {player.id === room.hostId && (
-        <Crown aria-label={t.host} className="text-warning size-3.5 shrink-0" />
+        <Crown aria-label={t("host")} className="text-warning size-3.5 shrink-0" />
       )}
-      {!player.connected && <WifiOff aria-label={t.away} className="size-3.5 shrink-0" />}
+      {!player.connected && <WifiOff aria-label={t("away")} className="size-3.5 shrink-0" />}
       {run && (
         <span className="text-foreground/85 flex shrink-0 items-center gap-1 text-xs font-semibold tabular-nums">
           {run.ended === "finished" && <Check className="text-success size-3.5" />}
@@ -115,12 +115,12 @@ function ShareCode({ code }: { code: string }) {
     <Button
       variant="ghost"
       onClick={() => copy(`${window.location.origin}/room/${code}`)}
-      title={t.copyLink}
+      title={t("copyLink")}
       className="bg-foreground/6 hover:bg-foreground/12 px-3 py-2 text-left max-lg:py-1"
     >
       <span className="min-w-0 flex-1">
         <span className="text-muted-foreground block text-[11px] max-lg:hidden">
-          {copied ? t.linkCopied : t.roomCode}
+          {copied ? t("linkCopied") : t("roomCode")}
         </span>
         <span className="text-foreground block text-xl font-bold tracking-[0.18em] max-lg:text-sm">
           {code}
@@ -131,7 +131,7 @@ function ShareCode({ code }: { code: string }) {
       ) : (
         <LinkIcon className="text-muted-foreground size-4 shrink-0" />
       )}
-      <span className="sr-only">{copied ? t.linkCopied : t.copyLink}</span>
+      <span className="sr-only">{copied ? t("linkCopied") : t("copyLink")}</span>
     </Button>
   );
 }
@@ -153,7 +153,7 @@ function ClosingIn() {
   return (
     <p className="text-muted-foreground shrink-0 px-1 text-xs tabular-nums">
       <Hourglass aria-hidden="true" className="mr-1 inline size-3 lg:hidden" />
-      <span className="max-lg:sr-only">{t.closesIn} </span>
+      <span className="max-lg:sr-only">{t("closesIn")} </span>
       {formatTime(left)}
     </p>
   );

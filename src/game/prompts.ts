@@ -1,7 +1,7 @@
-import type { Strings } from "~/lib/i18n";
+import type { MessageKey } from "~/lib/i18n";
 import type { Settings } from "./state";
 
-type StringKey = keyof Strings;
+type StringKey = MessageKey;
 
 /** The answer field's placeholder, as a key of the interface strings. */
 export function placeholderKey({ level, mode }: Settings): StringKey {

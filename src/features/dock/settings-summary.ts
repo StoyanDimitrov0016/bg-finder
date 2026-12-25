@@ -1,20 +1,20 @@
 import { regionById, regionName } from "~/data/regions";
 import { placeCount, roundOf, timeLimitsFor } from "~/game/setup";
 import type { Settings } from "~/game/state";
-import type { Lang, Strings } from "~/lib/i18n";
+import type { Lang, Translate } from "~/lib/i18n";
 import { MODE_TITLES } from "./mode-hints";
 
 /** The chosen provinces: the one by name, several by how many. */
-export function provincesLabel({ provinces }: Settings, lang: Lang, t: Strings) {
+export function provincesLabel({ provinces }: Settings, lang: Lang, t: Translate) {
   const only = provinces.length === 1 && provinces[0] ? regionById(provinces[0]) : null;
   if (only) {
-    return `${regionName(only, lang)} (${t.onePicked})`;
+    return t("onePicked", { name: regionName(only, lang) });
   }
 
-  return `${provinces.length} ${t.provincesPicked}`;
+  return t("provincesPicked", { count: provinces.length });
 }
 
-function areaLabel(settings: Settings, lang: Lang, t: Strings) {
+function areaLabel(settings: Settings, lang: Lang, t: Translate) {
   if (settings.level === "municipalities" && settings.provinces.length > 0) {
     return provincesLabel(settings, lang, t);
   }
@@ -23,18 +23,18 @@ function areaLabel(settings: Settings, lang: Lang, t: Strings) {
     return settings.lines.join(", ");
   }
 
-  return settings.level === "cities" ? `${settings.minPopulation / 1000}k+` : t.allOfThem;
+  return settings.level === "cities" ? `${settings.minPopulation / 1000}k+` : t("allOfThem");
 }
 
 /** A game in a few words, for a room's guests, who can't see the host's menu. */
-export function describeGame(settings: Settings, lang: Lang, t: Strings) {
+export function describeGame(settings: Settings, lang: Lang, t: Translate) {
   const limit = timeLimitsFor(settings).length > 0 ? settings.timeLimit : null;
   const round = roundOf(settings);
   return {
-    title: `${t[settings.level]}: ${t[MODE_TITLES[settings.mode]]}`,
+    title: `${t(settings.level)}: ${t(MODE_TITLES[settings.mode])}`,
     detail: [
       `${areaLabel(settings, lang, t)}: ${placeCount(settings)}`,
-      round ? `${round} ${t.questions}` : null,
+      round ? t("questionCount", { count: round }) : null,
       limit ? `${limit / 60}′` : null,
     ]
       .filter((part) => part !== null)

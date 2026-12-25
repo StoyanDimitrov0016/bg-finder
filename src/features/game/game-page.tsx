@@ -59,7 +59,7 @@ export function GamePage({ onHome }: GamePageProps) {
         panelKey={panel}
         onRestart={startGame}
         onQuit={() => dispatch({ type: "quit" })}
-        quitLabel={t.quit}
+        quitLabel={t("quit")}
         onHome={onHome}
         headerMenu={<HeaderMenu onProgress={showProgress} />}
         overview={sheet === "progress" ? overview : null}

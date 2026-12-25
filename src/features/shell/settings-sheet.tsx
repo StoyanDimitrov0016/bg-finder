@@ -22,25 +22,25 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
   const theme = useTheme();
 
   return (
-    <Sheet open={open} onClose={onClose} title={t.settings} closeLabel={t.close}>
+    <Sheet open={open} onClose={onClose} title={t("settings")} closeLabel={t("close")}>
       <div className="flex flex-col gap-4">
-        <Setting label={t.language}>
+        <Setting label={t("language")}>
           <Segmented
-            label={t.language}
+            label={t("language")}
             value={lang}
             onChange={setLang}
             options={LANGS.map((value) => ({ value, label: LANG_NAMES[value] }))}
           />
         </Setting>
-        <Setting label={t.appearance}>
+        <Setting label={t("appearance")}>
           <Segmented
-            label={t.appearance}
+            label={t("appearance")}
             value={theme}
             onChange={setTheme}
-            options={THEMES.map((value) => ({ value, label: t[THEME_LABELS[value]] }))}
+            options={THEMES.map((value) => ({ value, label: t(THEME_LABELS[value]) }))}
           />
         </Setting>
-        <p className="text-muted-foreground text-center text-xs text-balance">{t.sources}</p>
+        <p className="text-muted-foreground text-center text-xs text-balance">{t("sources")}</p>
       </div>
     </Sheet>
   );

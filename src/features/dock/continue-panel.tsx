@@ -23,7 +23,7 @@ export function ContinuePanel({ saved, onContinue, onNew }: ContinuePanelProps) 
       <div className="flex flex-col items-center gap-1 py-1">
         <div className="text-foreground flex items-center gap-2 text-xl font-semibold">
           {saved.kind === "practice" && (
-            <Target className="text-warning size-5" aria-label={t.practice} />
+            <Target className="text-warning size-5" aria-label={t("practice")} />
           )}
           {game.title}
         </div>
@@ -33,11 +33,11 @@ export function ContinuePanel({ saved, onContinue, onNew }: ContinuePanelProps) 
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Button onClick={onNew} variant="outline" size="lg">
-          {t.newGame}
+          {t("newGame")}
         </Button>
         <Button onClick={onContinue} size="lg">
           <Play className="fill-current" />
-          {t.continueGame}
+          {t("continueGame")}
         </Button>
       </div>
     </div>

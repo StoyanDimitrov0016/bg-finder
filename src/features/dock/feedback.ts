@@ -3,7 +3,7 @@ import { plateLabel } from "~/data/plates";
 import { type GameState, PIN_RADIUS_KM, type Route } from "~/game/state";
 import { routeFit } from "~/game/graph";
 import { GameStateError } from "~/game/game.errors";
-import type { Lang, Strings } from "~/lib/i18n";
+import type { Lang, Translate } from "~/lib/i18n";
 
 export interface FeedbackLine {
   tone: "good" | "bad" | "info" | "muted";
@@ -20,7 +20,7 @@ function nameOf(id: string | null, state: GameState, lang: Lang) {
 }
 
 /** How a pinned city round went: distance, the city, and the points it scored. */
-function pinnedLine(state: GameState, lang: Lang, t: Strings, nonce: number): FeedbackLine {
+function pinnedLine(state: GameState, lang: Lang, t: Translate, nonce: number): FeedbackLine {
   const id = state.feedback?.regionId ?? null;
   const result = id ? state.results[id] : undefined;
   // answerCity writes both, with the distance and points, before it shows this feedback.
@@ -29,7 +29,8 @@ function pinnedLine(state: GameState, lang: Lang, t: Strings, nonce: number): Fe
   }
 
   const both = state.settings.mode === "both";
-  const distance = result.distanceKm === 0 ? t.inCity : `${Math.round(result.distanceKm)} ${t.km}`;
+  const distance =
+    result.distanceKm === 0 ? t("inCity") : t("km", { km: Math.round(result.distanceKm) });
   const name = nameOf(id, state, lang);
   const parts = [
     distance,
@@ -46,21 +47,21 @@ function pinnedLine(state: GameState, lang: Lang, t: Strings, nonce: number): Fe
 }
 
 /** How direct a route guess was: on a shortest path, one step off, or further. */
-function routeTone(route: Route, regionId: string, t: Strings) {
+function routeTone(route: Route, regionId: string, t: Translate) {
   const fit = routeFit(route, regionId);
   if (fit === "onPath") {
-    return { tone: "good", word: t.onPath } as const;
+    return { tone: "good", word: t("onPath") } as const;
   }
 
   if (fit === "near") {
-    return { tone: "info", word: t.near } as const;
+    return { tone: "info", word: t("near") } as const;
   }
 
-  return { tone: "muted", word: t.offPath } as const;
+  return { tone: "muted", word: t("offPath") } as const;
 }
 
 /** The one line under the prompt that reacts to the last answer. */
-export function feedbackLine(state: GameState, lang: Lang, t: Strings): FeedbackLine | null {
+export function feedbackLine(state: GameState, lang: Lang, t: Translate): FeedbackLine | null {
   const feedback = state.feedback;
   if (!feedback || state.phase !== "playing") {
     return null;
@@ -81,7 +82,7 @@ export function feedbackLine(state: GameState, lang: Lang, t: Strings): Feedback
   }
 
   if (feedback.kind === "needPin") {
-    return { tone: "info", text: t.needPin, sticky: false, nonce };
+    return { tone: "info", text: t("needPin"), sticky: false, nonce };
   }
 
   if (feedback.kind === "right" && state.route && feedback.regionId) {
@@ -90,24 +91,29 @@ export function feedbackLine(state: GameState, lang: Lang, t: Strings): Feedback
   }
 
   if (feedback.kind === "right") {
-    return { tone: "good", text: mode === "all" ? `✓ ${name}` : t.correct, sticky: false, nonce };
+    return {
+      tone: "good",
+      text: mode === "all" ? `✓ ${name}` : t("correct"),
+      sticky: false,
+      nonce,
+    };
   }
 
   if (feedback.kind === "reveal") {
-    return { tone: "info", text: `${t.itWas} ${name}`, sticky: true, nonce };
+    return { tone: "info", text: t("itWas", { name }), sticky: true, nonce };
   }
 
   if (feedback.kind === "already") {
-    return { tone: "info", text: `${t.alreadyFound}: ${name}`, sticky: false, nonce };
+    return { tone: "info", text: t("alreadyFound", { name }), sticky: false, nonce };
   }
 
   if (feedback.kind === "unknown") {
-    return { tone: "bad", text: t.unknownName, sticky: false, nonce };
+    return { tone: "bad", text: t("unknownName"), sticky: false, nonce };
   }
 
-  let text = mode === "find" ? `${t.thatIs} ${name}` : `${t.notIt} ${name}`;
+  let text = t(mode === "find" ? "thatIs" : "notIt", { name });
   if (mode === "all") {
-    text = `${t.notInGame}: ${name}`;
+    text = t("notInGame", { name });
   }
 
   return { tone: "bad", text, sticky: false, nonce };

@@ -24,7 +24,7 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
   return (
     <StatusPage
       icon={<TriangleAlert className="text-warning size-8" />}
-      title={t.errorTitle}
+      title={t("errorTitle")}
       hint={shown.description}
     >
       <code
@@ -37,10 +37,10 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
       <div className="flex w-full gap-2">
         <Button onClick={retry} className="flex-1">
           <RotateCcw />
-          {t.errorRetry}
+          {t("errorRetry")}
         </Button>
         <Button variant="outline" className="flex-1" onClick={() => window.location.reload()}>
-          {t.errorReload}
+          {t("errorReload")}
         </Button>
       </div>
     </StatusPage>

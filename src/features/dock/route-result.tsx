@@ -3,12 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { Fragment } from "react";
 import { placeName } from "~/data/places";
 import type { Route } from "~/game/state";
-import type { Strings } from "~/lib/i18n";
+import type { MessageKey } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 
 interface RouteResultProps {
   route: Route;
-  title: keyof Strings | null;
+  title: MessageKey | null;
 }
 
 /** A finished route: how many guesses it took against the shortest way, which is spelled out. */
@@ -21,7 +21,7 @@ export function RouteResult({ route, title }: RouteResultProps) {
     <div className="flex flex-col items-center gap-3 text-center">
       {title && (
         <div className="text-muted-foreground text-sm font-medium tracking-wider uppercase">
-          {t[title]}
+          {t(title)}
         </div>
       )}
       <motion.div
@@ -32,12 +32,12 @@ export function RouteResult({ route, title }: RouteResultProps) {
       >
         {route.guesses.length}
         <span className="text-muted-foreground text-base font-medium">
-          {route.guesses.length === 1 ? t.guess : t.guesses}, {t.shortest} {shortest}
+          {t("guessWord", { count: route.guesses.length })}, {t("shortest", { count: shortest })}
         </span>
       </motion.div>
 
       <div className="flex flex-col gap-1.5">
-        <div className="text-muted-foreground text-xs">{t.shortestWay}</div>
+        <div className="text-muted-foreground text-xs">{t("shortestWay")}</div>
         <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-1 text-sm">
           {names.map((name, i) => (
             <Fragment key={route.path[i]}>

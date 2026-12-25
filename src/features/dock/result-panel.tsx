@@ -28,11 +28,11 @@ export function ResultPanel() {
       <div className="grid w-full grid-cols-2 gap-2">
         <Button onClick={() => dispatch({ type: "quit" })} variant="outline" size="lg">
           <SlidersHorizontal />
-          {t.menu}
+          {t("menu")}
         </Button>
         <Button onClick={again} size="lg">
           <RotateCcw />
-          {t.again}
+          {t("again")}
         </Button>
       </div>
     </div>
@@ -59,7 +59,7 @@ export function PractiseMissed() {
   return (
     <Button variant="practice" size="lg" className="w-full" onClick={practise}>
       <Target />
-      {t.practiseMissed}
+      {t("practiseMissed")}
       <span className="text-warning text-sm tabular-nums">
         ({Math.min(missed.length, PRACTICE_ROUND)})
       </span>
@@ -75,14 +75,14 @@ export function QuizResult() {
   const previous = state.best?.previous ?? null;
   const improved = state.best?.improved ?? false;
   const bestText = scored
-    ? `${previous?.correct ?? 0} ${t.points}`
+    ? t("points", { count: previous?.correct ?? 0 })
     : `${previous?.correct ?? 0} / ${summary.total}`;
 
   return (
     <>
       {title && (
         <div className="text-muted-foreground text-sm font-medium tracking-wider uppercase">
-          {t[title]}
+          {t(title)}
         </div>
       )}
       <motion.div
@@ -94,7 +94,10 @@ export function QuizResult() {
         {scored ? (
           <>
             {summary.points}
-            <span className="text-muted-foreground text-2xl"> {t.points}</span>
+            <span className="text-muted-foreground text-2xl">
+              {" "}
+              {t("pointWord", { count: summary.points })}
+            </span>
           </>
         ) : (
           <>
@@ -106,9 +109,7 @@ export function QuizResult() {
 
       <div className="text-foreground/85 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
         {scored && summary.averageKm !== null && (
-          <span>
-            {Math.round(summary.averageKm)} {t.km} {t.averageOff}
-          </span>
+          <span>{t("averageOff", { km: Math.round(summary.averageKm) })}</span>
         )}
         {scored && (
           <span>
@@ -116,12 +117,10 @@ export function QuizResult() {
           </span>
         )}
         {!scored && state.settings.mode !== "all" && (
-          <span>
-            {summary.firstTry} {t.firstTry}
-          </span>
+          <span>{t("firstTry", { count: summary.firstTry })}</span>
         )}
         <span className="flex items-center gap-1.5 tabular-nums">
-          <Clock className="text-muted-foreground size-3.5" aria-label={t.time} />
+          <Clock className="text-muted-foreground size-3.5" aria-label={t("time")} />
           {formatTime(summary.elapsedMs)}
         </span>
       </div>
@@ -129,12 +128,12 @@ export function QuizResult() {
       {improved && (
         <div className="text-warning flex items-center gap-1.5 text-sm">
           <Trophy className="size-4" />
-          {t.newBest}
+          {t("newBest")}
         </div>
       )}
       {!improved && previous && (
         <div className="text-muted-foreground text-sm">
-          {t.best}: {bestText}, {formatTime(previous.ms)}
+          {t("best", { result: bestText, time: formatTime(previous.ms) })}
         </div>
       )}
     </>

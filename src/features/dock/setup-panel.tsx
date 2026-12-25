@@ -26,11 +26,11 @@ export function SetupPanel({ onFriends }: SetupPanelProps) {
       <div className="grid grid-cols-2 gap-2 @md:grid-cols-[3fr_2fr]">
         <Button onClick={startGame} disabled={!canStart(settings)} size="lg">
           <Play className="fill-current" />
-          {t.start}
+          {t("start")}
         </Button>
         <Button onClick={onFriends} variant="outline" size="lg">
           <Users />
-          <span className="truncate">{t.withFriends}</span>
+          <span className="truncate">{t("withFriends")}</span>
         </Button>
       </div>
     </div>
@@ -59,15 +59,19 @@ function LevelPicker() {
 
   return (
     <Segmented
-      label={t.provinces}
+      label={t("provinces")}
       value={settings.level}
       onChange={(level) => change(levelChange(settings, level))}
       options={[
-        { value: "provinces", label: t.provinces, detail: String(provinces.length) },
-        { value: "municipalities", label: t.municipalities, detail: String(municipalities.length) },
-        { value: "plates", label: t.plates },
-        { value: "cities", label: t.cities },
-        { value: "metro", label: t.metro, detail: String(stations.length) },
+        { value: "provinces", label: t("provinces"), detail: String(provinces.length) },
+        {
+          value: "municipalities",
+          label: t("municipalities"),
+          detail: String(municipalities.length),
+        },
+        { value: "plates", label: t("plates") },
+        { value: "cities", label: t("cities") },
+        { value: "metro", label: t("metro"), detail: String(stations.length) },
       ]}
     />
   );

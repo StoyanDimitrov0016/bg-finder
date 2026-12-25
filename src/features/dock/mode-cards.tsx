@@ -39,7 +39,7 @@ export function ModeCards() {
 
   return (
     <ToggleGroup
-      label={t.mode}
+      label={t("mode")}
       value={mode}
       onChange={(next) => next && change(modeChange(settings, next))}
       className={cn("grid gap-2", GRID_COLUMNS[modes.length])}
@@ -57,7 +57,7 @@ export function ModeCards() {
             {level === "cities" && card === "find" ? <Crosshair /> : MODE_ICONS[card]}
           </span>
           <span className="text-foreground max-w-full truncate text-sm font-semibold">
-            {t[MODE_TITLES[card]]}
+            {t(MODE_TITLES[card])}
           </span>
         </ToggleGroupItem>
       ))}

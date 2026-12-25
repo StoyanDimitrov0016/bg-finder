@@ -71,8 +71,8 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
                 variant="ghost"
                 size="icon-sm"
                 onClick={onRestart}
-                aria-label={t.restart}
-                title={t.restart}
+                aria-label={t("restart")}
+                title={t("restart")}
                 className="size-7"
               >
                 <RotateCcw className="size-3.5" />

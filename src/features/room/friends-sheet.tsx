@@ -5,7 +5,7 @@ import { useState } from "react";
 import { describeGame } from "~/features/dock/settings-summary";
 import { useGame } from "~/game/game-context";
 import { canStart } from "~/game/setup";
-import type { Strings } from "~/lib/i18n";
+import type { MessageKey } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import {
   type CreateRefusal,
@@ -26,7 +26,7 @@ const REFUSALS = {
   yoursFull: "refusedYoursFull",
   tooFast: "refusedTooFast",
   failed: "refusedFailed",
-} as const satisfies Record<CreateRefusal, keyof Strings>;
+} as const satisfies Record<CreateRefusal, MessageKey>;
 
 interface FriendsSheetProps {
   open: boolean;
@@ -38,7 +38,7 @@ export function FriendsSheet({ open, onClose }: FriendsSheetProps) {
   const { t } = useLang();
 
   return (
-    <Sheet open={open} onClose={onClose} title={t.withFriends} closeLabel={t.close}>
+    <Sheet open={open} onClose={onClose} title={t("withFriends")} closeLabel={t("close")}>
       <FriendsForm />
     </Sheet>
   );
@@ -94,11 +94,11 @@ function FriendsForm() {
         size="lg"
       >
         <Users />
-        {t.createRoom}
+        {t("createRoom")}
       </Button>
       {refused && (
         <p role="alert" className="text-warning text-center text-sm">
-          {t[REFUSALS[refused]]}
+          {t(REFUSALS[refused])}
         </p>
       )}
 
@@ -113,8 +113,8 @@ function FriendsForm() {
           <InputGroupInput
             value={code}
             onChange={(event) => setCode(readRoomCode(event.target.value))}
-            aria-label={t.haveCode}
-            placeholder={t.haveCode}
+            aria-label={t("haveCode")}
+            placeholder={t("haveCode")}
             className="short:py-1 text-base font-semibold tracking-widest placeholder:font-normal placeholder:tracking-normal"
           />
         </InputGroup>
@@ -123,7 +123,7 @@ function FriendsForm() {
           disabled={!named || !RoomCodeSchema.safeParse(code).success}
           variant="outline"
         >
-          {t.join}
+          {t("join")}
           <ArrowRight />
         </Button>
       </form>

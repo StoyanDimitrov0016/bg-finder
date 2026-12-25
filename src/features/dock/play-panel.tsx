@@ -69,7 +69,7 @@ export function PlayPanel() {
           size="lg"
         >
           <MapPin />
-          {state.pin ? t.confirmPin : t.placePin}
+          {state.pin ? t("confirmPin") : t("placePin")}
         </Button>
       )}
 
@@ -79,7 +79,7 @@ export function PlayPanel() {
           inputRef={inputRef}
           text={field.text}
           onChange={field.setText}
-          placeholder={t[placeholderKey(state.settings)]}
+          placeholder={t(placeholderKey(state.settings))}
           locked={state.revealing}
           onSubmit={submit}
         />
@@ -89,7 +89,7 @@ export function PlayPanel() {
         {mode === "all" && <span className="w-20" />}
         {state.route && (
           <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
-            {state.route.guesses.length}/{state.route.maxGuesses} {t.guesses}
+            {t("guesses", { used: state.route.guesses.length, max: state.route.maxGuesses })}
           </span>
         )}
         {!endless && <TriesDots tries={triesUsed(state)} />}
@@ -103,11 +103,11 @@ export function PlayPanel() {
             disabled={state.clockPending}
           >
             <Flag />
-            {t.giveUp}
+            {t("giveUp")}
           </Button>
         ) : (
           <Button variant="ghost" size="sm" onClick={skip} disabled={state.revealing}>
-            {t.skip}
+            {t("skip")}
             <SkipForward />
           </Button>
         )}

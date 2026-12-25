@@ -87,10 +87,10 @@ function Connecting({ onLeave }: LeaveProps) {
   return (
     <div className="text-foreground/85 flex items-center gap-2">
       <Spinner />
-      <span className="flex-1">{t.connecting}</span>
+      <span className="flex-1">{t("connecting")}</span>
       <Button onClick={onLeave} variant="outline">
         <LogOut />
-        {t.leaveRoom}
+        {t("leaveRoom")}
       </Button>
     </div>
   );
@@ -114,17 +114,19 @@ function HostLobby({ onLeave }: LeaveProps) {
           size="lg"
         >
           <Play className="fill-current" />
-          {t.startForAll}
+          {t("startForAll")}
           <span className="text-primary-foreground/75 text-sm font-medium tabular-nums">
             ({here})
           </span>
         </Button>
       ) : (
         <div className="flex items-center gap-3">
-          <p className="text-foreground/85 min-w-0 flex-1 text-sm text-balance">{t.needCompany}</p>
+          <p className="text-foreground/85 min-w-0 flex-1 text-sm text-balance">
+            {t("needCompany")}
+          </p>
           <Button onClick={onLeave} variant="outline" size="lg">
             <LogOut />
-            {t.playSolo}
+            {t("playSolo")}
           </Button>
         </div>
       )}
@@ -143,7 +145,7 @@ function GuestLobby() {
   return (
     <div className="flex flex-col items-center gap-1 py-3 text-center">
       <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-        {t.hostChooses}
+        {t("hostChooses")}
       </div>
       <div className="text-foreground text-xl font-semibold">{game.title}</div>
       <div className="text-foreground/85 text-sm">{game.detail}</div>
@@ -176,12 +178,12 @@ function Waiting() {
       <OwnResult />
       <div className="text-foreground/85 flex items-center gap-2 text-sm">
         <Spinner />
-        {inRound ? t.waitingOthers : t.joinNext}
+        {inRound ? t("waitingOthers") : t("joinNext")}
       </div>
       {room?.hostId === you && (
         <Button onClick={() => send({ type: "endRound" })} variant="outline">
           <Flag />
-          {t.endRound}
+          {t("endRound")}
         </Button>
       )}
     </div>
@@ -217,7 +219,7 @@ function Results() {
             size="lg"
           >
             <SlidersHorizontal />
-            {t.changeGame}
+            {t("changeGame")}
           </Button>
           <Button
             onClick={() => send({ type: "start", settings })}
@@ -225,11 +227,11 @@ function Results() {
             size="lg"
           >
             <Play className="fill-current" />
-            {t.again}
+            {t("again")}
           </Button>
         </div>
       ) : (
-        <p className="text-muted-foreground py-2 text-center text-sm">{t.waitingHost}</p>
+        <p className="text-muted-foreground py-2 text-center text-sm">{t("waitingHost")}</p>
       )}
     </div>
   );
@@ -242,7 +244,7 @@ function FinishedAlone({ onLeave }: LeaveProps) {
     <div className="flex flex-col items-center gap-3 text-center">
       <OwnResult />
       <Button onClick={onLeave} size="lg" className="w-full">
-        {t.quit}
+        {t("quit")}
       </Button>
     </div>
   );

@@ -5,7 +5,7 @@ import { GameScreen } from "~/features/game/game-screen";
 import { StatusPage } from "~/features/shell/status-page";
 import { useGame, useGameDispatch } from "~/game/game-context";
 import { savedSettings, searchFromSettings } from "~/game/search";
-import type { Strings } from "~/lib/i18n";
+import type { MessageKey } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import { PlayerNameSchema } from "~/room/protocol";
 import { type Guest, enterRoom, forgetRoom, isInRoom, loadGuest, saveGuest } from "./guest";
@@ -58,7 +58,7 @@ function Invitation({ guest, onJoin }: InvitationProps) {
   const name = PlayerNameSchema.safeParse(profile.name);
 
   return (
-    <StatusPage icon={<Users className="text-success size-9" />} title={t.joinTitle}>
+    <StatusPage icon={<Users className="text-success size-9" />} title={t("joinTitle")}>
       <form
         className="flex w-full flex-col gap-4"
         onSubmit={(event) => {
@@ -70,7 +70,7 @@ function Invitation({ guest, onJoin }: InvitationProps) {
       >
         <ProfilePicker profile={profile} onChange={setProfile} />
         <Button type="submit" disabled={!name.success} size="lg">
-          {t.join}
+          {t("join")}
         </Button>
       </form>
     </StatusPage>
@@ -91,7 +91,7 @@ const CLOSED_HINTS = {
   invalid: "closedTooMuch",
   off: "refusedOff",
   unreachable: "closedUnreachable",
-} as const satisfies Record<Closed, keyof Strings>;
+} as const satisfies Record<Closed, MessageKey>;
 
 /** The room: its card and the game, or why it closed. */
 function RoomScreen() {
@@ -130,7 +130,7 @@ function RoomScreen() {
       mapLocked={room?.hostId !== you || room?.phase !== "lobby"}
       onRestart={null}
       onQuit={closed ? leaveRoom : giveUp}
-      quitLabel={closed ? t.leaveRoom : t.giveUp}
+      quitLabel={closed ? t("leaveRoom") : t("giveUp")}
     >
       <RoomDock panel={panel} onLeave={leaveRoom} />
     </GameScreen>
@@ -145,11 +145,11 @@ function RoomClosed({ reason }: { reason: Closed }) {
   return (
     <StatusPage
       icon={<DoorClosed className="text-muted-foreground size-9" />}
-      title={t.roomClosed}
-      hint={t[CLOSED_HINTS[reason]]}
+      title={t("roomClosed")}
+      hint={t(CLOSED_HINTS[reason])}
     >
       <Link to="/" search={searchFromSettings(settings)} className={buttonVariants()}>
-        {t.notFoundBack}
+        {t("notFoundBack")}
       </Link>
     </StatusPage>
   );

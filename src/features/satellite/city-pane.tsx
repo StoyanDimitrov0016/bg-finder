@@ -29,7 +29,7 @@ export function CityPane({ city }: CityPaneProps) {
           onClick={() => dispatch({ type: "hintUsed" })}
           disabled={!canTakeHint(state)}
         >
-          {t.zoomOut}
+          {t("zoomOut")}
         </MapChip>
       )}
     </section>

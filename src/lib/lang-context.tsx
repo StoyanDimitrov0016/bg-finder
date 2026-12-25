@@ -1,6 +1,6 @@
 import { type ReactNode, createContext, use, useEffect, useState } from "react";
 import { MissingProviderError } from "./app-error";
-import { type Lang, LangSchema, type Strings, stringsFor } from "./i18n";
+import { type Lang, LangSchema, type Translate, translator } from "./i18n";
 import { readStored, writeStored } from "./storage";
 
 const LANG_KEY = "lang";
@@ -12,7 +12,7 @@ function loadLang(): Lang {
 interface LangValue {
   lang: Lang;
   /** The interface's strings in `lang`. */
-  t: Strings;
+  t: Translate;
   setLang: (lang: Lang) => void;
 }
 
@@ -42,7 +42,7 @@ export function LangProvider({ children }: LangProviderProps) {
   // The React Compiler memoizes this object (it changes only with `lang`), which this rule
   // can't see.
   // oxlint-disable-next-line react/jsx-no-constructed-context-values
-  return <LangContext value={{ lang, t: stringsFor(lang), setLang }}>{children}</LangContext>;
+  return <LangContext value={{ lang, t: translator(lang), setLang }}>{children}</LangContext>;
 }
 
 /** The language, its strings, and the way to change it. */
@@ -69,7 +69,7 @@ export function useLangOrSaved(): LangValue {
   const lang = loadLang();
   return {
     lang,
-    t: stringsFor(lang),
+    t: translator(lang),
     setLang: (next) => {
       writeStored(LANG_KEY, next);
       window.location.reload();

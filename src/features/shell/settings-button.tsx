@@ -16,8 +16,8 @@ export function SettingsButton() {
         variant="ghost"
         size="icon-sm"
         className="glass size-9"
-        aria-label={t.settings}
-        title={t.settings}
+        aria-label={t("settings")}
+        title={t("settings")}
         onPointerEnter={() => void SettingsSheet.preload?.()}
         onClick={() => setOpen(true)}
       >

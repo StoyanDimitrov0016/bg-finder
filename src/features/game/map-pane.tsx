@@ -62,7 +62,7 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
               onClick={() => dispatch({ type: "townsShown" })}
               disabled={state.townsShown || !canTakeHint(state)}
             >
-              {t.showTowns}
+              {t("showTowns")}
             </MapChip>
           )}
           <BulgariaMap
@@ -70,7 +70,7 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
             showMunicipalities={level === "municipalities"}
             lang={lang}
             revealHover={state.phase !== "playing"}
-            seaLabel={t.blackSea}
+            seaLabel={t("blackSea")}
             onSelect={(regionId) => {
               if (!overview && (!locked || state.phase !== "setup")) {
                 dispatch({ type: "mapSelected", regionId, now: Date.now() });
