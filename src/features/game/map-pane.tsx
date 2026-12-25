@@ -70,7 +70,6 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
             showMunicipalities={level === "municipalities"}
             lang={lang}
             revealHover={state.phase !== "playing"}
-            seaLabel={t("blackSea")}
             onSelect={(regionId) => {
               if (!overview && (!locked || state.phase !== "setup")) {
                 dispatch({ type: "mapSelected", regionId, now: Date.now() });

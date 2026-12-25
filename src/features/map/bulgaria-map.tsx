@@ -1,6 +1,5 @@
 import { type MouseEvent, useRef, useState } from "react";
 import { cityById, cityName } from "~/data/cities";
-import { MissingRegionError } from "~/data/data.errors";
 import { hoverPlates, plateLabel } from "~/data/plates";
 import {
   MAP_HEIGHT,
@@ -23,19 +22,6 @@ import { MapMarker } from "./map-marker";
 import { MAP_PLATE_CLEARANCE, MAP_PLATE_WIDTH, MapPlate, MapPlateHover } from "./map-plate";
 import { useMapZoom } from "./use-map-zoom";
 
-/** The Black Sea's name runs down past the coast, level with Burgas (BG-02). */
-const SEA_X = MAP_WIDTH + 14;
-const SEA_Y = seaLabelY();
-
-function seaLabelY() {
-  const burgas = regionById("BG-02");
-  if (!burgas) {
-    throw new MissingRegionError("BG-02");
-  }
-
-  return (burgas.box[1] + burgas.box[3]) / 2 - 40;
-}
-
 /**
  * Municipalities take their province's colour, so a found one always shows which side of a
  * province border it lies on; their own slot only shades it (neighbours never share one).
@@ -52,7 +38,6 @@ interface BulgariaMapProps {
   lang: Lang;
   /** Name the hovered region (when names are not the point of the round). */
   revealHover: boolean;
-  seaLabel: string;
   onSelect: (id: string) => void;
   /** Clicks while `view.pinning`, in map units. */
   onPin: (point: Point) => void;
@@ -63,7 +48,6 @@ export function BulgariaMap({
   showMunicipalities,
   lang,
   revealHover,
-  seaLabel,
   onSelect,
   onPin,
 }: BulgariaMapProps) {
@@ -162,9 +146,6 @@ export function BulgariaMap({
             width={MAP_WIDTH * 3}
             height={MAP_HEIGHT * 3}
           />
-          <text className="map-sea" x={SEA_X} y={SEA_Y} transform={`rotate(90 ${SEA_X} ${SEA_Y})`}>
-            {seaLabel}
-          </text>
           <path className="map-land" d={OUTLINE_PATH} filter="url(#land-shadow)" />
           {view.imagery && <MapImagery pixelsPerUnit={pixelsPerUnit} onScreen={zoom.onScreen} />}
 
