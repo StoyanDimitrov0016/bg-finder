@@ -1,10 +1,10 @@
 import { type MouseEvent, useRef, useState } from "react";
+import { bordersFor } from "~/data/borders";
 import { cityById, cityName } from "~/data/cities";
 import { hoverPlates, plateLabel } from "~/data/plates";
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
-  OUTLINE_PATH,
   type Region,
   municipalities,
   provinces,
@@ -55,6 +55,7 @@ export function BulgariaMap({
   const svgRef = useRef<SVGSVGElement | null>(null);
   const layerRef = useRef<SVGGElement | null>(null);
   const zoom = useMapZoom({ svgRef, layerRef, focus: view.focus });
+  const borders = bordersFor(showMunicipalities);
   const interactive = view.interactive === "provinces" ? provinces : municipalities;
   const pixelsPerUnit = zoom.scale * zoom.pixelRatio;
 
@@ -146,7 +147,7 @@ export function BulgariaMap({
             width={MAP_WIDTH * 3}
             height={MAP_HEIGHT * 3}
           />
-          <path className="map-land" d={OUTLINE_PATH} filter="url(#land-shadow)" />
+          <path className="map-land" d={borders.country} filter="url(#land-shadow)" />
           {view.imagery && <MapImagery pixelsPerUnit={pixelsPerUnit} onScreen={zoom.onScreen} />}
 
           <g>
@@ -154,7 +155,7 @@ export function BulgariaMap({
               <path
                 key={region.id}
                 className="map-region"
-                d={region.path}
+                d={borders.regions.get(region.id)}
                 data-id={region.id}
                 data-state={view.states[region.id] ?? "idle"}
                 data-color={hueOf(region)}
@@ -169,7 +170,7 @@ export function BulgariaMap({
           {showMunicipalities && !view.blank && view.interactive === "provinces" && (
             <g className="map-inner-lines">
               {municipalities.map((region) => (
-                <path key={region.id} d={region.path} />
+                <path key={region.id} d={borders.regions.get(region.id)} />
               ))}
             </g>
           )}
@@ -178,17 +179,17 @@ export function BulgariaMap({
               {/* A dark band under a light line: it stands out over any colour beside it. */}
               <g className="map-province-casing">
                 {provinces.map((region) => (
-                  <path key={region.id} d={region.path} />
+                  <path key={region.id} d={borders.regions.get(region.id)} />
                 ))}
               </g>
               <g className="map-province-lines">
                 {provinces.map((region) => (
-                  <path key={region.id} d={region.path} />
+                  <path key={region.id} d={borders.regions.get(region.id)} />
                 ))}
               </g>
             </>
           )}
-          <path className="map-outline" d={OUTLINE_PATH} />
+          <path className="map-outline" d={borders.country} />
 
           <g className="map-labels">
             {labeled.map((region) => {

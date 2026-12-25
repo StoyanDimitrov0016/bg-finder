@@ -11,7 +11,7 @@ export interface Region {
   id: string;
   nameBg: string;
   nameEn: string;
-  /** SVG path in map coordinates. */
+  /** Its border as an SVG path of straight lines; borders.ts makes the curves the map draws. */
   path: string;
   /** Where a label fits best inside the shape. */
   label: [number, number];
@@ -55,6 +55,7 @@ function toRegion(raw: RawRegion): Region {
 
 export const MAP_WIDTH = data.width;
 export const MAP_HEIGHT = data.height;
+/** The country's border, as straight lines too. */
 export const OUTLINE_PATH = data.outline;
 
 export const provinces: Region[] = data.provinces.map(toRegion);

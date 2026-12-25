@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { OUTLINE_PATH } from "~/data/regions";
+import { bordersFor } from "~/data/borders";
 import type { Box } from "~/game/view";
 import { MAX_TILE_RETRIES, TILE_RETRY_MS } from "~/features/satellite/imagery-source";
 import { COARSE_TILES, FINE_TILES, type MapTile, overlap } from "./map-tiles";
@@ -25,7 +25,7 @@ export function MapImagery({ pixelsPerUnit, onScreen }: MapImageryProps) {
   return (
     <g className="map-imagery" clipPath="url(#country)">
       <clipPath id="country">
-        <path d={OUTLINE_PATH} />
+        <path d={bordersFor(false).country} />
       </clipPath>
       {COARSE_TILES.map((tile) => (
         <Tile key={tile.url} tile={tile} />
