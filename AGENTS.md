@@ -42,6 +42,23 @@ official skills are at github.com/cloudflare/skills. `cloudflare.config.ts` is t
 Wrangler file); `cf init` can't set up TanStack Router projects, so it was written by hand.
 `pnpm deploy` runs the checks, then `cf deploy`.
 
+## The interface
+
+- Controls are in `src/ui/`: shadcn's components on Base UI, cut down to what the game uses.
+  `components.json` is set up, so `pnpm dlx shadcn@latest add <name>` fetches another; adapt it to
+  the code style and the palette before using it. Classes are merged with shadcn's `cn` package.
+- Colours have one name each in `src/styles/app.css`, as `light-dark()` pairs; never write a raw
+  Tailwind colour or a `dark:` variant in a component. An area that is dark in both themes (over
+  satellite imagery) takes `scheme-dark`. Leaflet's SVG reads the same variables
+  (`src/ui/palette.ts`); only its canvas roads need real colours, by `useIsDark`.
+  `build.cssTarget` keeps the build from replacing `light-dark()`, which breaks `scheme-dark`.
+- The theme follows the system unless chosen (`src/lib/theme.ts`); a script in the page's head
+  applies the choice before the first paint.
+- A panel over the game is a `Sheet` (`src/ui/sheet.tsx`): from the bottom on an upright phone,
+  at the side elsewhere. Load it through `lazy-sheets.ts` and `OnceOpened`: its library is large.
+- Texts are in `src/messages/<lang>.json`, read as `t("key")` from `useLang` (use-intl). A text
+  with a name or a number in it is one whole message with blanks and plurals, never glued words.
+
 ## The map
 
 `src/data/bulgaria.json` is generated; don't edit it. `pnpm map` rebuilds it from `data/raw/`
