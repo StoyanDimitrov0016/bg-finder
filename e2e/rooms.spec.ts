@@ -42,6 +42,12 @@ test("two friends play a round, one of them through a reload", async ({ page, br
   await answer(friend, "Hadzhi Dimitar");
   await expect(friend.locator("header")).toContainText("2/");
 
+  // The logo leads home without leaving the room: the way back is still open.
+  await friend.getByRole("link", { name: /BG Finder/ }).click();
+  await expect(button(friend, "With friends")).toBeVisible();
+  await friend.goBack();
+  await expect(friend.locator("header")).toContainText("2/");
+
   await button(page, "Give up").first().click();
   await expect(page.getByText("Waiting for the others")).toBeVisible();
   await button(friend, "Give up").first().click();

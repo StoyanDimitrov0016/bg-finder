@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useGame } from "~/game/game-context";
 import { scoreboard } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
+import { keepFocus } from "~/lib/keep-focus";
 import { useLang } from "~/lib/lang-context";
 import { Brand, HEADER_ROW, LangSwitch } from "./brand";
 
@@ -14,10 +15,12 @@ interface TopBarProps {
   onRestart: (() => void) | null;
   onQuit: () => void;
   quitLabel: string;
+  /** See `Brand`. */
+  onHome: (() => void) | null;
 }
 
 /** The header: the name, the score and clock while playing, and the language switch. */
-export function TopBar({ menu, onRestart, onQuit, quitLabel }: TopBarProps) {
+export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarProps) {
   const state = useGame();
   const { t } = useLang();
   const playing = state.phase === "playing";
@@ -27,7 +30,10 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel }: TopBarProps) {
     "tap-area grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white";
 
   return (
-    <header className="short:keyboard:hidden absolute inset-x-0 top-0 z-10">
+    <header
+      className="short:keyboard:hidden absolute inset-x-0 top-0 z-10"
+      onMouseDown={playing ? keepFocus : undefined}
+    >
       {playing && (
         <div className="h-0.5 bg-white/5">
           <motion.div
@@ -40,7 +46,7 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel }: TopBarProps) {
 
       <div className={HEADER_ROW}>
         {/* On a phone, the score or the menu's links need the room: the pin alone stands in. */}
-        <Brand compact={playing || menu !== null} />
+        <Brand compact={playing || menu !== null} onHome={onHome} />
 
         {state.phase === "setup" && menu}
         {playing && (

@@ -1,68 +1,52 @@
-import { useAnimate } from "motion/react";
 import { CornerDownLeft } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import type { Ref } from "react";
 
 interface AnswerInputProps {
+  formRef: Ref<HTMLFormElement>;
+  inputRef: Ref<HTMLInputElement>;
+  text: string;
+  onChange: (text: string) => void;
   placeholder: string;
-  disabled: boolean;
-  /** Changes whenever the last answer was wrong, to shake the field. */
-  shake: number;
-  onSubmit: (text: string) => boolean;
+  /**
+   * The answer is being shown: nothing can be sent until the next question. The field isn't
+   * `disabled`, which would take its focus and close a phone's keyboard.
+   */
+  locked: boolean;
+  onSubmit: () => void;
 }
 
-export function AnswerInput({ placeholder, disabled, shake, onSubmit }: AnswerInputProps) {
-  const [text, setText] = useState("");
-  const [scope, animate] = useAnimate<HTMLFormElement>();
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(
-    function shakeAfterWrongAnswer() {
-      if (shake && scope.current) {
-        void animate(scope.current, { x: [0, -9, 8, -5, 4, 0] }, { duration: 0.4 });
-      }
-    },
-    [shake, animate, scope],
-  );
-
-  // Typing continues right after a revealed answer moves on.
-  useEffect(
-    function focusWhenEnabled() {
-      if (!disabled) {
-        inputRef.current?.focus();
-      }
-    },
-    [disabled],
-  );
-
+export function AnswerInput({
+  formRef,
+  inputRef,
+  text,
+  onChange,
+  placeholder,
+  locked,
+  onSubmit,
+}: AnswerInputProps) {
   return (
     <form
-      ref={scope}
+      ref={formRef}
       className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-1.5 pl-4 shadow-inner transition focus-within:border-emerald-400/50"
       onSubmit={(event) => {
         event.preventDefault();
-        if (!text.trim()) {
-          return;
-        }
-
-        if (onSubmit(text)) {
-          setText("");
-        } else {
-          inputRef.current?.select();
+        if (!locked && text.trim()) {
+          onSubmit();
         }
       }}
     >
       <input
         ref={inputRef}
+        data-locked={locked ? "" : null}
         value={text}
-        disabled={disabled}
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="go"
-        className="min-w-0 flex-1 bg-transparent py-2 text-lg text-white outline-none placeholder:text-slate-500 disabled:opacity-50"
+        className="min-w-0 flex-1 bg-transparent py-2 text-lg text-white transition-opacity outline-none placeholder:text-slate-500 data-locked:opacity-50"
       />
       <button
         type="submit"

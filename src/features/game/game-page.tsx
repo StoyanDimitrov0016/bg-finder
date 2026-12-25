@@ -14,8 +14,12 @@ import { GameScreen } from "./game-screen";
 /** What the dock shows while no game is on. */
 type MenuPanel = "menu" | "friends" | "continue" | "progress";
 
+interface GamePageProps {
+  onHome: () => void;
+}
+
 /** The solo game: the menu, the game and its result, and the way into a room. */
-export function GamePage() {
+export function GamePage({ onHome }: GamePageProps) {
   const { phase, settings } = useGame();
   const dispatch = useGameDispatch();
   const startGame = useStartGame();
@@ -51,6 +55,7 @@ export function GamePage() {
       onRestart={startGame}
       onQuit={() => dispatch({ type: "quit" })}
       quitLabel={t.quit}
+      onHome={onHome}
       headerMenu={<HeaderMenu onProgress={showProgress} />}
       overview={panel === "progress" ? overview : null}
     >

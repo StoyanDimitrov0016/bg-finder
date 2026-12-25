@@ -27,6 +27,8 @@ interface GameScreenProps {
   onRestart: (() => void) | null;
   onQuit: () => void;
   quitLabel: string;
+  /** On the menu's own page: opens the menu, as the logo does. */
+  onHome?: (() => void) | null;
 }
 
 /** The game's screen, solo or in a room: the map, the satellite image, the header and the dock. */
@@ -40,6 +42,7 @@ export function GameScreen({
   onRestart,
   onQuit,
   quitLabel,
+  onHome = null,
 }: GameScreenProps) {
   const state = useGame();
   const { t } = useLang();
@@ -77,7 +80,13 @@ export function GameScreen({
       {aside}
       {state.clockPending && <Countdown />}
 
-      <TopBar menu={headerMenu} onRestart={onRestart} onQuit={onQuit} quitLabel={quitLabel} />
+      <TopBar
+        menu={headerMenu}
+        onRestart={onRestart}
+        onQuit={onQuit}
+        quitLabel={quitLabel}
+        onHome={onHome}
+      />
 
       <Dock panelKey={panelKey} ref={dockRef}>
         {children}

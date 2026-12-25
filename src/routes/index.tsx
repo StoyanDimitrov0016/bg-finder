@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useState } from "react";
 import { GamePage } from "~/features/game/game-page";
 import { ErrorPage } from "~/features/shell/error-page";
 import { type GameChange, GameProvider } from "~/game/game-context";
@@ -31,6 +32,8 @@ export const Route = createFileRoute("/")({
 function Index() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
+  // The logo opens the page afresh: unlike quitting, that still offers an unfinished game.
+  const [visit, setVisit] = useState(0);
 
   /** Each tab keeps its settings in its address; the browser remembers the last ones used. */
   function remember({ previous, next, action }: GameChange) {
@@ -47,8 +50,12 @@ function Index() {
   }
 
   return (
-    <GameProvider initial={settingsFromSearch(savedSettings(), search)} onChange={remember}>
-      <GamePage />
+    <GameProvider
+      key={visit}
+      initial={settingsFromSearch(savedSettings(), search)}
+      onChange={remember}
+    >
+      <GamePage onHome={() => setVisit(visit + 1)} />
     </GameProvider>
   );
 }

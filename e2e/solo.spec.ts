@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { devices, expect, test } from "@playwright/test";
 import { button, controlTime, moveTimeBy, moveTimeTo, skipRound } from "./helpers";
 
 test("a short round, its missed places, and the menu as it was", async ({ page }) => {
@@ -30,6 +30,27 @@ test("a game goes on after a reload, but not in a link to another game", async (
   await page.goto("/?level=metro&mode=all&map=drawn");
   await button(page, "Continue").click();
   await expect(page.locator("header")).toContainText("1/50");
+});
+
+test("the logo leads home, and an unfinished game waits there", async ({ page }) => {
+  const logo = page.getByRole("link", { name: /BG Finder/ });
+  await page.goto("/?level=metro&mode=all&map=drawn");
+  await button(page, "Start").click();
+  await page.getByRole("textbox").fill("Serdika");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("header")).toContainText("1/50");
+
+  await logo.click();
+  await expect(button(page, "Continue")).toBeVisible();
+  await expect(page).toHaveURL(/level=metro&mode=all/);
+  await button(page, "Continue").click();
+  await expect(page.locator("header")).toContainText("1/50");
+
+  await page.goto("/daily");
+  await expect(page.getByText("one try")).toBeVisible();
+  await logo.click();
+  await expect(page).toHaveURL(/\/\?level=/);
+  await expect(page.getByRole("link", { name: /Daily/ })).toBeVisible();
 });
 
 test("the daily challenge counts once a day and builds a streak", async ({ page }) => {
@@ -71,6 +92,31 @@ test("progress grows with a right answer", async ({ page }) => {
   );
 });
 
+test("the clock leaves the metro's dots alone", async ({ page }) => {
+  await page.goto("/?level=metro&mode=name&map=drawn");
+  await button(page, "Start").click();
+  await expect(page.locator("header")).toContainText("0:02");
+
+  // Leaflet writes a dot's path again whenever it places it. Placed in the middle of a flight, a
+  // dot lands off the lines.
+  const placed = await page
+    .locator(".map-metro svg")
+    .first()
+    .evaluate(async (svg) => {
+      let count = 0;
+      const observer = new MutationObserver((changes) => {
+        count += changes.length;
+      });
+      observer.observe(svg, { subtree: true, attributeFilter: ["d"] });
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1_000);
+      });
+      observer.disconnect();
+      return count;
+    });
+  expect(placed).toBe(0);
+});
+
 test("missing satellite images are explained", async ({ page }) => {
   await page.route(/arcgisonline/, (route) => route.abort());
   await page.goto("/?level=cities&mode=name&pop=100000&view=near");
@@ -80,11 +126,75 @@ test("missing satellite images are explained", async ({ page }) => {
   });
 });
 
+test("a pin lands only in Bulgaria", async ({ page }) => {
+  await page.goto("/?level=cities&mode=find&pop=100000&view=near");
+  await button(page, "Start").click();
+  const map = page.getByRole("img", { name: "Bulgaria" });
+  await expect(button(page, "Drop a pin")).toBeVisible();
+
+  await map.click({ position: { x: 5, y: 5 } });
+  await expect(button(page, "Drop a pin")).toBeDisabled();
+
+  await map.click();
+  await expect(button(page, "Drop a pin")).toHaveCount(0);
+  await expect(page.locator(".map-pin")).toHaveCount(1);
+
+  // The towns are a hint: the dots appear, and the button is spent.
+  await expect(page.locator(".map-city")).toHaveCount(0);
+  await button(page, "Show towns").click();
+  await expect(page.locator(".map-city").first()).toBeAttached();
+  await expect(button(page, "Show towns")).toBeDisabled();
+  await expect(page.locator(".map-pin")).toHaveCount(1);
+});
+
 test("a link with a mode its level doesn't have still starts a game", async ({ page }) => {
   await page.goto("/?level=cities&mode=route&pop=50000");
   await expect(page).toHaveURL(/mode=find/);
   await button(page, "Start").click();
   await expect(button(page, "Drop a pin")).toBeVisible();
+});
+
+test("a phone's keyboard stays open from one question to the next", async ({ browser }) => {
+  const phone = await browser.newContext({ ...devices["Pixel 7"], locale: "en-GB" });
+  const page = await phone.newPage();
+  await controlTime(page);
+  await page.goto("/?level=provinces&mode=name");
+  await button(page, "Start").tap();
+
+  const field = page.getByRole("textbox");
+  await expect(field).toBeFocused();
+  // A phone closes its keyboard the moment the field loses focus, even if it gets it back.
+  await field.evaluate((input) => {
+    input.addEventListener("blur", () => document.body.setAttribute("data-blurred", ""));
+  });
+
+  await button(page, "Skip").tap();
+  await expect(button(page, "Skip")).toBeDisabled();
+  await button(page, "Skip").tap({ force: true });
+  await moveTimeBy(page, 3_000);
+  await expect(button(page, "Skip")).toBeEnabled();
+
+  for (const guess of ["first", "second", "third"]) {
+    // One after another: each guess is a try at the same question.
+    /* oxlint-disable no-await-in-loop */
+    await field.fill(guess);
+    await button(page, "Enter").tap();
+    /* oxlint-enable no-await-in-loop */
+  }
+  await expect(button(page, "Skip")).toBeDisabled();
+  await expect(field).toHaveValue("");
+
+  // Typed while the answer is still shown: it waits for the next question.
+  await page.keyboard.type("Varna");
+  await page.keyboard.press("Enter");
+  await expect(field).toHaveValue("Varna");
+  await moveTimeBy(page, 3_000);
+  await expect(button(page, "Skip")).toBeEnabled();
+  await expect(field).toHaveValue("Varna");
+
+  await expect(field).toBeFocused();
+  await expect(page.locator("body")).not.toHaveAttribute("data-blurred");
+  await phone.close();
 });
 
 test("a reload gives no time back", async ({ page }) => {
