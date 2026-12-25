@@ -271,3 +271,14 @@ test("on a phone, a sheet keeps what was typed when the phone turns", async ({ p
   await button(page, "Close").click();
   await expect(sheet).toHaveCount(0);
 });
+
+test("the map's credit unfolds from an icon", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/");
+  const credit = page.locator("details");
+  await expect(credit.getByText("OpenStreetMap")).toBeHidden();
+  await credit.getByLabel("Map data").click();
+  await expect(credit.getByText("OpenStreetMap")).toBeVisible();
+  await credit.getByLabel("Map data").click();
+  await expect(credit.getByText("OpenStreetMap")).toBeHidden();
+});

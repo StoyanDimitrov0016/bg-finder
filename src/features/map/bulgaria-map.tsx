@@ -16,6 +16,7 @@ import type { Point } from "~/game/state";
 import type { MapView } from "~/game/view";
 import type { Lang } from "~/lib/i18n";
 import { MapControls } from "./map-controls";
+import { MapCredit } from "./map-credit";
 import { MapImagery } from "./map-imagery";
 import { MapLabel, labelFits } from "./map-label";
 import { MapMarker } from "./map-marker";
@@ -127,7 +128,7 @@ export function BulgariaMap({
   }
 
   return (
-    <div className="relative size-full">
+    <div className="@container-size relative size-full">
       <svg
         ref={svgRef}
         className="map-svg size-full touch-none select-none"
@@ -259,6 +260,7 @@ export function BulgariaMap({
           </g>
         </g>
       </svg>
+      <MapCredit />
       <MapControls
         onZoomIn={() => zoom.zoomBy(1.6)}
         onZoomOut={() => zoom.zoomBy(1 / 1.6)}

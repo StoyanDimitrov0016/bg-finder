@@ -7,7 +7,6 @@ import { TopBar } from "~/features/shell/top-bar";
 import { useGame } from "~/game/game-context";
 import { screenLayout } from "~/game/layout";
 import type { Level } from "~/data/regions";
-import { useLang } from "~/lib/lang-context";
 import { useElementHeight } from "~/lib/use-element-height";
 import { useKeyboardFit } from "~/lib/use-keyboard-fit";
 import { MapPane } from "./map-pane";
@@ -45,7 +44,6 @@ export function GameScreen({
   onHome = null,
 }: GameScreenProps) {
   const state = useGame();
-  const { t } = useLang();
   const dockRef = useRef<HTMLDivElement | null>(null);
   const dockHeight = useElementHeight({ ref: dockRef });
   useKeyboardFit();
@@ -91,10 +89,6 @@ export function GameScreen({
       <Dock panelKey={panelKey} ref={dockRef}>
         {children}
       </Dock>
-
-      <footer className="text-muted-foreground/60 pointer-events-none absolute right-4 bottom-2 text-[10px] max-lg:hidden">
-        {t("sources")}
-      </footer>
     </main>
   );
 }

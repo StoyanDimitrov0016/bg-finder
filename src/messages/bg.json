@@ -59,6 +59,7 @@
   "best": "Най-добро: {result}, {time}",
   "newBest": "Нов рекорд!",
   "missed": "Пропуснати",
+  "mapData": "Данни за картата",
   "sources": "Данни: geoBoundaries, OpenStreetMap, Wikidata",
   "blackSea": "Черно море",
   "plates": "Номера",

@@ -59,6 +59,7 @@
   "best": "Best: {result}, {time}",
   "newBest": "New best!",
   "missed": "Missed",
+  "mapData": "Map data",
   "sources": "Data: geoBoundaries, OpenStreetMap, Wikidata",
   "blackSea": "Black Sea",
   "plates": "Plates",
