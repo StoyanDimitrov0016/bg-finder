@@ -7,11 +7,12 @@
   --land-centre: light-dark(#fdfcf8, #1e2b42);
   --land-edge: light-dark(#f1efe6, #141d2e);
   --region: light-dark(#fbfaf6, #1d2a42);
-  --region-line: light-dark(#a9b6c6, #334563);
+  --region-line: light-dark(#6d7f97, #8398bd);
+  --municipality-line: light-dark(#93a2b5, #5f7397);
   --region-mix: light-dark(#ffffff, #0b1220);
   --missed: light-dark(#fbd5da, #3a1a26);
   --missed-line: light-dark(#e11d48, #f87171);
-  --missed-edge: light-dark(#e58a99, #7f2a3a);
+  --missed-edge: light-dark(#be3a52, #d0647a);
   --halo: light-dark(rgb(255 255 255 / 0.9), rgb(11 18 32 / 0.85));
 
   --k: 1;
@@ -35,9 +36,9 @@
 .map-region {
   --slot: #34d399;
   --strength: 72%;
-  fill: color-mix(in oklab, var(--slot) 12%, var(--region));
+  fill: color-mix(in oklab, var(--slot) 20%, var(--region));
   stroke: var(--region-line);
-  stroke-width: 0.8px;
+  stroke-width: 1.2px;
   stroke-linejoin: round;
   cursor: pointer;
   transform-box: fill-box;
@@ -61,6 +62,12 @@
   --slot: #f472b6;
 }
 
+/* 265 of them: a lighter hand, so the provinces' borders over them still stand out. */
+.map-region[data-shade] {
+  stroke: var(--municipality-line);
+  stroke-width: 0.8px;
+}
+
 /* Municipalities share their province's colour; the shade tells neighbours apart. */
 .map-region[data-shade="0"] {
   --strength: 80%;
@@ -80,8 +87,8 @@
 
 @media (hover: hover) {
   .map-region:is([data-state="idle"], [data-state="selected"]):hover {
-    fill: color-mix(in oklab, var(--slot) 24%, var(--region));
-    stroke: light-dark(#64748b, #6f86ad);
+    fill: color-mix(in oklab, var(--slot) 38%, var(--region));
+    stroke: light-dark(#334155, #cbd5e1);
   }
 }
 
