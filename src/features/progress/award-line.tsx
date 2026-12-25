@@ -13,9 +13,9 @@ export function AwardLine() {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
-      <span className="font-semibold text-emerald-300 tabular-nums">+{award.xp} XP</span>
+      <span className="text-success font-semibold tabular-nums">+{award.xp} XP</span>
       {award.newLevel !== null && (
-        <span className="rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-semibold text-emerald-200">
+        <span className="bg-good/15 text-success rounded-full px-2.5 py-0.5 font-semibold">
           {t.newLevel} {award.newLevel}
         </span>
       )}
@@ -26,7 +26,7 @@ export function AwardLine() {
           <span
             key={badge}
             title={how}
-            className="flex items-center gap-1.5 rounded-full bg-amber-300/12 px-2.5 py-0.5 font-medium text-amber-200"
+            className="bg-fair/12 text-warning flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium"
           >
             <Icon className="size-3.5" />
             {name}

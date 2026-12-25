@@ -45,13 +45,13 @@ export function ModeCards() {
           title={modeHint(level, card, t)}
           disabled={card === "route" && !canRoute(settings)}
           onClick={() => change(modeChange(settings, card))}
-          className="group flex h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/8 bg-white/3 px-1 text-center transition hover:border-white/20 hover:bg-white/6 aria-pressed:border-emerald-400/60 aria-pressed:bg-emerald-400/10"
+          className="group border-border bg-foreground/3 hover:border-foreground/20 hover:bg-foreground/6 aria-pressed:border-good/60 aria-pressed:bg-good/10 flex h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-center transition"
         >
-          <span className="text-slate-400 transition group-aria-pressed:text-emerald-300 [&>svg]:size-5">
+          <span className="text-muted-foreground group-aria-pressed:text-success transition [&>svg]:size-5">
             {/* Cities are found by pin, not by clicking a shape. */}
             {level === "cities" && card === "find" ? <Crosshair /> : MODE_ICONS[card]}
           </span>
-          <span className="max-w-full truncate text-sm font-semibold text-slate-100">
+          <span className="text-foreground max-w-full truncate text-sm font-semibold">
             {t[MODE_TITLES[card]]}
           </span>
         </button>

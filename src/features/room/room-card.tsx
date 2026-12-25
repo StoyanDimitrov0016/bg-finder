@@ -33,7 +33,7 @@ export function RoomCard({ onLeave }: RoomCardProps) {
         ))}
       </ul>
       {!online && (
-        <output className="px-1 text-xs text-amber-200">
+        <output className="text-warning px-1 text-xs">
           {closed ? t.playingOn : t.reconnecting}
         </output>
       )}
@@ -43,7 +43,7 @@ export function RoomCard({ onLeave }: RoomCardProps) {
         onClick={onLeave}
         aria-label={t.leaveRoom}
         title={t.leaveRoom}
-        className="flex shrink-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-400 transition hover:bg-white/8 hover:text-white"
+        className="text-muted-foreground hover:bg-foreground/8 hover:text-foreground flex shrink-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition"
       >
         <LogOut className="size-4" />
         <span className="max-lg:hidden">{t.leaveRoom}</span>
@@ -74,7 +74,7 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
 
   return (
     <li
-      className="flex items-center gap-2 rounded-lg px-1.5 py-1 text-sm data-off:opacity-45 data-you:bg-white/8"
+      className="data-you:bg-foreground/8 flex items-center gap-2 rounded-lg px-1.5 py-1 text-sm data-off:opacity-45"
       data-you={isYou ? "" : null}
       data-off={player.connected ? null : ""}
       title={player.name}
@@ -82,18 +82,18 @@ function PlayerRow({ player, room, isYou }: PlayerRowProps) {
       <Avatar name={player.avatar} className="size-6 text-sm" />
       {/* A narrow strip has room for names only before the results stand beside them. */}
       <span
-        className="min-w-0 flex-1 truncate text-slate-100 max-lg:max-w-24 max-lg:data-playing:sr-only"
+        className="text-foreground min-w-0 flex-1 truncate max-lg:max-w-24 max-lg:data-playing:sr-only"
         data-playing={run ? "" : null}
       >
         {player.name}
       </span>
       {player.id === room.hostId && (
-        <Crown aria-label={t.host} className="size-3.5 shrink-0 text-amber-300" />
+        <Crown aria-label={t.host} className="text-warning size-3.5 shrink-0" />
       )}
       {!player.connected && <WifiOff aria-label={t.away} className="size-3.5 shrink-0" />}
       {run && (
-        <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-300 tabular-nums">
-          {run.ended === "finished" && <Check className="size-3.5 text-emerald-300" />}
+        <span className="text-foreground/85 flex shrink-0 items-center gap-1 text-xs font-semibold tabular-nums">
+          {run.ended === "finished" && <Check className="text-success size-3.5" />}
           <span className="max-lg:sr-only">{runLabel(run, room.settings, t)}</span>
           <span aria-hidden="true" className="lg:hidden">
             {shortRunLabel(run, room.settings)}
@@ -114,20 +114,20 @@ function ShareCode({ code }: { code: string }) {
       type="button"
       onClick={() => copy(`${window.location.origin}/room/${code}`)}
       title={t.copyLink}
-      className="flex shrink-0 items-center gap-2 rounded-xl bg-white/6 px-3 py-2 text-left transition hover:bg-white/12 max-lg:py-1"
+      className="bg-foreground/6 hover:bg-foreground/12 flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-left transition max-lg:py-1"
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] text-slate-400 max-lg:hidden">
+        <span className="text-muted-foreground block text-[11px] max-lg:hidden">
           {copied ? t.linkCopied : t.roomCode}
         </span>
-        <span className="block text-xl font-bold tracking-[0.18em] text-white max-lg:text-sm">
+        <span className="text-foreground block text-xl font-bold tracking-[0.18em] max-lg:text-sm">
           {code}
         </span>
       </span>
       {copied ? (
-        <Check className="size-4 shrink-0 text-emerald-300" />
+        <Check className="text-success size-4 shrink-0" />
       ) : (
-        <LinkIcon className="size-4 shrink-0 text-slate-400" />
+        <LinkIcon className="text-muted-foreground size-4 shrink-0" />
       )}
       <span className="sr-only">{copied ? t.linkCopied : t.copyLink}</span>
     </button>
@@ -149,7 +149,7 @@ function ClosingIn() {
 
   const left = (room?.closesInMs ?? 0) - Math.max(0, now - receivedAt);
   return (
-    <p className="shrink-0 px-1 text-xs text-slate-400 tabular-nums">
+    <p className="text-muted-foreground shrink-0 px-1 text-xs tabular-nums">
       <Hourglass aria-hidden="true" className="mr-1 inline size-3 lg:hidden" />
       <span className="max-lg:sr-only">{t.closesIn} </span>
       {formatTime(left)}

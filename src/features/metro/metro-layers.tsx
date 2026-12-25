@@ -4,31 +4,37 @@ import L from "leaflet";
 import { type MetroLine, stationName, stations } from "~/data/metro";
 import type { MetroView } from "~/game/metro-view";
 import type { Lang } from "~/lib/i18n";
+import { useIsDark } from "~/lib/theme";
 import { PALETTE } from "~/ui/palette";
 import { OUTLINE, OUTSIDE, ROADS, TRACK, latLng } from "./metro-geometry";
 import { lookOf } from "./station-looks";
 import { useSettledMap } from "./use-settled-map";
 
+/** Over the land outside Sofia. */
+const OUTSIDE_COLORS = { light: "#dfe9f1", dark: "#060b16" };
+
 /**
  * The drawn style's ground: the roads on one canvas (long lines draw faster there), and the
- * land outside the city darkened.
+ * land outside the city in the sea's colour.
  */
 export function DrawnBackground() {
   const [renderer] = useState(() => L.canvas({ padding: 0.5 }));
+  // A canvas can't read CSS variables, so these colours come from here.
+  const theme = useIsDark() ? "dark" : "light";
   return (
     <>
       {ROADS.map((look) => (
         <Polyline
           key={look.kind}
           positions={look.ways}
-          pathOptions={{ color: look.color, weight: look.weight, lineCap: "round" }}
+          pathOptions={{ color: look.colors[theme], weight: look.weight, lineCap: "round" }}
           renderer={renderer}
           interactive={false}
         />
       ))}
       <Polygon
         positions={OUTSIDE}
-        pathOptions={{ stroke: false, fillColor: PALETTE.inkDeep, fillOpacity: 0.85 }}
+        pathOptions={{ stroke: false, fillColor: OUTSIDE_COLORS[theme], fillOpacity: 0.85 }}
         renderer={renderer}
         interactive={false}
       />
@@ -41,7 +47,7 @@ export function SofiaOutline() {
   return (
     <Polyline
       positions={OUTLINE}
-      pathOptions={{ color: PALETTE.slate400, weight: 1.5, opacity: 0.7, lineJoin: "round" }}
+      pathOptions={{ color: PALETTE.outline, weight: 1.5, opacity: 0.7, lineJoin: "round" }}
       interactive={false}
     />
   );

@@ -26,17 +26,15 @@ export function HeaderMenu({ onProgress }: HeaderMenuProps) {
       <Link
         to="/daily"
         title={t.dailyTitle}
-        className="flex items-center gap-1.5 rounded-full px-3 py-1 text-slate-200 transition hover:bg-white/10 hover:text-white"
+        className="text-foreground/85 hover:bg-foreground/10 hover:text-foreground flex items-center gap-1.5 rounded-full px-3 py-1 transition"
       >
         <span className="relative">
           <CalendarDays className="size-4" />
-          {!played && (
-            <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-amber-300" />
-          )}
+          {!played && <span className="bg-fair absolute -top-0.5 -right-0.5 size-2 rounded-full" />}
         </span>
         {t.daily}
         {streak > 0 && (
-          <span className="flex items-center gap-0.5 text-amber-300 tabular-nums">
+          <span className="text-warning flex items-center gap-0.5 tabular-nums">
             <Flame className="size-3.5" />
             {streak}
           </span>
@@ -46,7 +44,7 @@ export function HeaderMenu({ onProgress }: HeaderMenuProps) {
         type="button"
         onClick={onProgress}
         title={t.progress}
-        className="flex items-center gap-1.5 rounded-full px-3 py-1 text-slate-200 transition hover:bg-white/10 hover:text-white"
+        className="text-foreground/85 hover:bg-foreground/10 hover:text-foreground flex items-center gap-1.5 rounded-full px-3 py-1 transition"
       >
         <Star className="size-4" />
         <span className="max-sm:sr-only">{t.level}</span>

@@ -20,7 +20,7 @@ export function MapChip({ icon, children, onClick, disabled = false }: MapChipPr
         type="button"
         onClick={onClick}
         disabled={disabled}
-        className="flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/75 px-3 py-1.5 text-sm font-medium text-slate-100 backdrop-blur-md transition hover:bg-slate-900 [&>svg]:size-4"
+        className="border-foreground/15 bg-card/85 text-foreground hover:bg-card flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium backdrop-blur-md transition [&>svg]:size-4"
       >
         {icon}
         {children}

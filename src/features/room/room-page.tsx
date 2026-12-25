@@ -57,7 +57,7 @@ function Invitation({ guest, onJoin }: InvitationProps) {
   const name = PlayerNameSchema.safeParse(profile.name);
 
   return (
-    <StatusPage icon={<Users className="size-9 text-emerald-300" />} title={t.joinTitle}>
+    <StatusPage icon={<Users className="text-success size-9" />} title={t.joinTitle}>
       <form
         className="flex w-full flex-col gap-4"
         onSubmit={(event) => {
@@ -143,7 +143,7 @@ function RoomClosed({ reason }: { reason: Closed }) {
 
   return (
     <StatusPage
-      icon={<DoorClosed className="size-9 text-slate-400" />}
+      icon={<DoorClosed className="text-muted-foreground size-9" />}
       title={t.roomClosed}
       hint={t[CLOSED_HINTS[reason]]}
     >

@@ -9,29 +9,29 @@ interface Look {
   className?: string;
 }
 
-function filled(fillColor: string, ring: string = PALETTE.ink): PathOptions {
+function filled(fillColor: string, ring: string = PALETTE.stationRing): PathOptions {
   return { fillColor, color: ring, weight: 2, opacity: 1, fillOpacity: 1 };
 }
 
-const IDLE: Look = { options: filled(PALETTE.slate200), radius: 4.5 };
+const IDLE: Look = { options: filled(PALETTE.station), radius: 4.5 };
 
 const LOOKS: Partial<Record<RegionState, Look>> = {
   idle: IDLE,
   hidden: { options: { opacity: 0, fillOpacity: 0 }, radius: IDLE.radius },
   // On a line that is not in play.
-  muted: { options: filled(PALETTE.slate700), radius: 3 },
-  target: { options: filled(PALETTE.amber400), radius: 7.5, className: "map-metro-target" },
-  found: { options: filled(PALETTE.emerald400), radius: 6 },
-  missed: { options: filled(PALETTE.rose400), radius: 6 },
-  known: { options: filled(PALETTE.emerald400), radius: 6 },
-  learning: { options: filled(PALETTE.amber400), radius: 6 },
-  weak: { options: filled(PALETTE.rose400), radius: 6 },
+  muted: { options: filled(PALETTE.faint), radius: 3 },
+  target: { options: filled(PALETTE.fair), radius: 7.5, className: "map-metro-target" },
+  found: { options: filled(PALETTE.good), radius: 6 },
+  missed: { options: filled(PALETTE.bad), radius: 6 },
+  known: { options: filled(PALETTE.good), radius: 6 },
+  learning: { options: filled(PALETTE.fair), radius: 6 },
+  weak: { options: filled(PALETTE.bad), radius: 6 },
   start: { options: filled(PALETTE.routeStart), radius: 8.5 },
   end: { options: filled(PALETTE.routeEnd), radius: 8.5 },
-  onPath: { options: filled(PALETTE.emerald400), radius: 6 },
-  near: { options: filled(PALETTE.amber400), radius: 6 },
-  off: { options: filled(PALETTE.slate400), radius: 6 },
-  solution: { options: filled(PALETTE.ink, PALETTE.slate200), radius: 5.5 },
+  onPath: { options: filled(PALETTE.good), radius: 6 },
+  near: { options: filled(PALETTE.fair), radius: 6 },
+  off: { options: filled(PALETTE.outline), radius: 6 },
+  solution: { options: filled(PALETTE.stationRing, PALETTE.station), radius: 5.5 },
 };
 
 /**

@@ -9,8 +9,8 @@ const PIN =
 
 /**
  * The BG Finder mark, the same as the favicon (`public/favicon.svg`): a slate map pin with a
- * light edge, the flag's three stripes in its round head. The header is dark, so the edge uses
- * the favicon's dark-theme shade.
+ * light edge, the flag's three stripes in its round head. On either theme
+ * the light edge parts the pin from the map behind it.
  */
 export function LogoMark({ className }: LogoMarkProps) {
   const flag = useId();

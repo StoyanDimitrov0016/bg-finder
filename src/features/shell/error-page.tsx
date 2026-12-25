@@ -22,15 +22,15 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
 
   return (
     <StatusPage
-      icon={<TriangleAlert className="size-8 text-amber-300" />}
+      icon={<TriangleAlert className="text-warning size-8" />}
       title={t.errorTitle}
       hint={shown.description}
     >
       <code
         title={shown.message}
-        className="w-full truncate rounded-lg bg-black/30 px-3 py-2 text-xs text-rose-300"
+        className="bg-field text-destructive w-full truncate rounded-lg px-3 py-2 text-xs"
       >
-        {shown.code && <span className="font-semibold text-rose-200">{shown.code}: </span>}
+        {shown.code && <span className="text-destructive font-semibold">{shown.code}: </span>}
         {shown.message}
       </code>
       <div className="flex w-full gap-2">
@@ -45,7 +45,7 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="flex-1 rounded-xl border border-white/10 py-2.5 font-semibold text-slate-200 transition hover:bg-white/5"
+          className="border-border text-foreground/85 hover:bg-foreground/5 flex-1 rounded-xl border py-2.5 font-semibold transition"
         >
           {t.errorReload}
         </button>

@@ -72,13 +72,13 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
           onClick={onBack}
           aria-label={t.back}
           title={t.back}
-          className="grid size-8 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
+          className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground grid size-8 place-items-center rounded-full transition"
         >
           <ArrowLeft className="size-4" />
         </button>
-        <span className="truncate text-sm text-slate-300">
+        <span className="text-foreground/85 truncate text-sm">
           {game.title}
-          <span className="ml-2 text-slate-500">{game.detail}</span>
+          <span className="text-muted-foreground ml-2">{game.detail}</span>
         </span>
       </div>
 
@@ -94,7 +94,7 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
         {t.createRoom}
       </button>
       {refused && (
-        <p role="alert" className="text-center text-sm text-amber-200">
+        <p role="alert" className="text-warning text-center text-sm">
           {t[REFUSALS[refused]]}
         </p>
       )}
@@ -113,7 +113,7 @@ export function FriendsPanel({ onBack }: FriendsPanelProps) {
           placeholder={t.haveCode}
           autoComplete="off"
           spellCheck={false}
-          className="short:py-2 min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5 font-semibold tracking-widest text-white outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-500 focus:border-emerald-400/50"
+          className="short:py-2 border-border bg-field text-foreground placeholder:text-muted-foreground focus:border-good/50 min-w-0 flex-1 rounded-xl border px-4 py-2.5 font-semibold tracking-widest outline-none placeholder:font-normal placeholder:tracking-normal"
         />
         <button
           type="submit"

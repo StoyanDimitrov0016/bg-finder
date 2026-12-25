@@ -12,10 +12,10 @@ import { QuestionPrompt } from "./question-prompt";
 import { useAnswerField } from "./use-answer-field";
 
 const TONES = {
-  good: "text-emerald-300",
-  bad: "text-rose-300",
-  info: "text-amber-200",
-  muted: "text-slate-300",
+  good: "text-success",
+  bad: "text-destructive",
+  info: "text-warning",
+  muted: "text-foreground/85",
 };
 
 /** Whether the last answer is done with: it was right, or its question is over. */
@@ -57,7 +57,7 @@ export function PlayPanel() {
   const endless = mode === "all" || mode === "route";
   const line = feedbackLine(state, lang, t);
   const secondary =
-    "flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-slate-400 transition hover:bg-white/8 hover:text-slate-100";
+    "flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm text-muted-foreground transition hover:bg-foreground/8 hover:text-foreground";
 
   return (
     <div className="flex flex-col gap-2" onMouseDown={keepFocus}>
@@ -90,7 +90,7 @@ export function PlayPanel() {
       <div className="flex min-h-9 items-center gap-2">
         {mode === "all" && <span className="w-20" />}
         {state.route && (
-          <span className="shrink-0 text-sm text-slate-400 tabular-nums">
+          <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
             {state.route.guesses.length}/{state.route.maxGuesses} {t.guesses}
           </span>
         )}
@@ -125,7 +125,7 @@ function TriesDots({ tries }: { tries: number }) {
       {Array.from({ length: MAX_TRIES }, (_, i) => (
         <span
           key={i}
-          className="size-2 rounded-full bg-white/15 transition-colors data-used:bg-rose-400"
+          className="bg-foreground/15 data-used:bg-bad size-2 rounded-full transition-colors"
           data-used={i < tries ? "" : null}
         />
       ))}

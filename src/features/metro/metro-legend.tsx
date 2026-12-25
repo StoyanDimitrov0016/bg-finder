@@ -11,11 +11,11 @@ export function MetroLegend({ label, playing }: MetroLegendProps) {
   return (
     <ul
       aria-label={label}
-      className="glass keyboard:hidden pointer-events-none absolute top-3 right-3 z-1000 flex flex-col items-start gap-1.5 rounded-2xl p-2 pr-3 text-xs font-semibold text-slate-100"
+      className="glass keyboard:hidden text-foreground pointer-events-none absolute top-3 right-3 z-1000 flex flex-col items-start gap-1.5 rounded-2xl p-2 pr-3 text-xs font-semibold"
     >
       <span
         aria-hidden="true"
-        className="grid size-6 place-items-center rounded-full bg-slate-100 text-sm font-bold text-slate-900"
+        className="bg-foreground text-background grid size-6 place-items-center rounded-full text-sm font-bold"
       >
         M
       </span>

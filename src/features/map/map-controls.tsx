@@ -8,7 +8,7 @@ interface MapControlsProps {
 
 export function MapControls({ onZoomIn, onZoomOut, onReset }: MapControlsProps) {
   const button =
-    "grid size-9 place-items-center text-slate-300 transition hover:bg-white/10 hover:text-white";
+    "grid size-9 place-items-center text-foreground/85 transition hover:bg-foreground/10 hover:text-foreground";
 
   return (
     <div className="glass short:hidden absolute top-1/2 right-3 flex -translate-y-1/2 flex-col overflow-hidden rounded-xl max-sm:hidden">

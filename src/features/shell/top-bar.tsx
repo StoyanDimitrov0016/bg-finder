@@ -27,7 +27,7 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
   const route = state.route;
   const { answered, total, correct, progress, clockMs, lowTime } = scoreboard(state);
   const iconButton =
-    "tap-area grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white";
+    "tap-area grid size-7 place-items-center rounded-full text-muted-foreground transition hover:bg-foreground/10 hover:text-foreground";
 
   return (
     <header
@@ -35,9 +35,9 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
       onMouseDown={playing ? keepFocus : undefined}
     >
       {playing && (
-        <div className="h-0.5 bg-white/5">
+        <div className="bg-foreground/5 h-0.5">
           <motion.div
-            className="h-full bg-emerald-400"
+            className="bg-good h-full"
             animate={{ width: `${progress * 100}%` }}
             transition={{ type: "spring", stiffness: 120, damping: 20 }}
           />
@@ -52,16 +52,16 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
         {playing && (
           <div className="glass flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-sm">
             {!route && (
-              <span className="flex items-center gap-1 text-emerald-300 tabular-nums">
+              <span className="text-success flex items-center gap-1 tabular-nums">
                 <Check className="size-3.5" />
                 {correct}
               </span>
             )}
-            <span className="mx-1 text-slate-500 tabular-nums">
+            <span className="text-muted-foreground mx-1 tabular-nums">
               {answered}/{total}
             </span>
             <span
-              className="w-12 text-center text-slate-200 tabular-nums data-low:animate-pulse data-low:text-rose-300"
+              className="text-foreground/85 data-low:text-destructive w-12 text-center tabular-nums data-low:animate-pulse"
               data-low={lowTime ? "" : null}
             >
               {formatTime(clockMs)}

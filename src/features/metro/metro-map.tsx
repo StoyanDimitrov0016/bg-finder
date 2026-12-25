@@ -41,7 +41,7 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
     <div
       data-style={style}
       data-snapped={view.picking && snapped ? "" : undefined}
-      className="map-metro-frame relative isolate size-full overflow-hidden rounded-2xl shadow-2xl ring-1 shadow-black/50 ring-white/10"
+      className="map-metro-frame shadow-shade ring-border relative isolate size-full overflow-hidden rounded-2xl shadow-2xl ring-1 data-[style=satellite]:scheme-dark"
     >
       <MapContainer
         className="map-metro size-full"

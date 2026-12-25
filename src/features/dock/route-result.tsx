@@ -20,29 +20,29 @@ export function RouteResult({ route, title }: RouteResultProps) {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       {title && (
-        <div className="text-sm font-medium tracking-wider text-slate-400 uppercase">
+        <div className="text-muted-foreground text-sm font-medium tracking-wider uppercase">
           {t[title]}
         </div>
       )}
       <motion.div
-        className="flex items-baseline gap-2 text-5xl font-bold text-white tabular-nums"
+        className="text-foreground flex items-baseline gap-2 text-5xl font-bold tabular-nums"
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 16 }}
       >
         {route.guesses.length}
-        <span className="text-base font-medium text-slate-400">
+        <span className="text-muted-foreground text-base font-medium">
           {route.guesses.length === 1 ? t.guess : t.guesses}, {t.shortest} {shortest}
         </span>
       </motion.div>
 
       <div className="flex flex-col gap-1.5">
-        <div className="text-xs text-slate-500">{t.shortestWay}</div>
-        <div className="flex flex-wrap items-center justify-center gap-1 text-sm text-slate-200">
+        <div className="text-muted-foreground text-xs">{t.shortestWay}</div>
+        <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-1 text-sm">
           {names.map((name, i) => (
             <Fragment key={route.path[i]}>
-              {i > 0 && <ArrowRight className="size-3.5 text-slate-500" />}
-              <span className="rounded-full bg-white/6 px-2 py-0.5">{name}</span>
+              {i > 0 && <ArrowRight className="text-muted-foreground size-3.5" />}
+              <span className="bg-foreground/6 rounded-full px-2 py-0.5">{name}</span>
             </Fragment>
           ))}
         </div>

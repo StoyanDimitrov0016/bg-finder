@@ -7,18 +7,95 @@
 @import "./map-pins.css";
 @import "./leaflet.css";
 
-@theme {
+/*
+ * The palette. Each colour is a pair, for the light and the dark theme: `light-dark()` picks one
+ * by the element's `color-scheme`, which follows the system until the player chooses (lib/theme.ts).
+ * An area can also keep one theme: over satellite images everything is `scheme-dark`.
+ * The names are shadcn's; below them are the game's own.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* The page, and the sea around the map. */
+  --background: light-dark(#dfe9f1, #0b1220);
+  --foreground: light-dark(#0f172a, #f1f5f9);
+  --card: light-dark(#ffffff, #111a2c);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(#047857, #10b981);
+  --primary-foreground: light-dark(#ffffff, #022c22);
+  --secondary: light-dark(#e8eef4, #1d283c);
+  --secondary-foreground: var(--foreground);
+  --muted: light-dark(#e8eef4, #18233a);
+  --muted-foreground: light-dark(#526074, #94a3b8);
+  --accent: light-dark(#e8eef4, #1f2b42);
+  --accent-foreground: var(--foreground);
+  --destructive: light-dark(#be123c, #fda4af);
+  --border: light-dark(rgb(15 23 42 / 0.12), rgb(255 255 255 / 0.1));
+  --input: light-dark(rgb(15 23 42 / 0.2), rgb(255 255 255 / 0.14));
+  --ring: light-dark(#059669, #34d399);
+
+  /* Right and "look out" in words; `destructive` is wrong. */
+  --success: light-dark(#047857, #6ee7b7);
+  --warning: light-dark(#a14a07, #fcd34d);
+  /* The same three as marks, on dots, bars and the map: brighter, they carry no text. */
+  --good: light-dark(#10b981, #34d399);
+  --fair: light-dark(#f59e0b, #fcd34d);
+  --bad: light-dark(#f43f5e, #fb7185);
+  /* Behind typed text. */
+  --field: light-dark(#f3f7fa, #080f1c);
+  /* The chosen option in a row of them. */
+  --selected: light-dark(#ffffff, #2a3850);
+  --shade: light-dark(rgb(30 58 95 / 0.18), rgb(0 0 0 / 0.5));
+  /*
+   * A route's two ends. Good and bad mean right and wrong everywhere else (found, missed, on
+   * the path), so the ends take colours of their own.
+   */
+  --route-start: light-dark(#0284c7, #38bdf8);
+  --route-end: light-dark(#7c3aed, #a78bfa);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
   --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
   /* Close to the DIN-style lettering on Bulgarian plates. */
   --font-plate: "Barlow Condensed", "Arial Narrow", sans-serif;
-  /* The app's ground: the page, the header's fade, the dots' outlines, the map's sea. */
-  --color-ink: #0b1220;
-  /*
-   * A route's two ends. Green and red mean right and wrong everywhere else (found, missed, on
-   * the path), so the ends take colours of their own. ui/palette.ts repeats them for Leaflet.
-   */
-  --color-route-start: #38bdf8;
-  --color-route-end: #a78bfa;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-good: var(--good);
+  --color-fair: var(--fair);
+  --color-bad: var(--bad);
+  --color-field: var(--field);
+  --color-selected: var(--selected);
+  --color-shade: var(--shade);
+  --color-route-start: var(--route-start);
+  --color-route-end: var(--route-end);
 }
 
 /* A phone held sideways: too short for the dock below the map, so it sits on the right. */
@@ -40,17 +117,17 @@
 
 /* The main action of a panel or page (start, again, confirm, enter); padding stays with it. */
 @utility btn-primary {
-  @apply rounded-xl bg-emerald-500 font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98];
+  @apply bg-primary text-primary-foreground shadow-primary/20 hover:bg-primary/90 rounded-xl font-semibold shadow-lg transition active:scale-[0.98];
 }
 
 /* The other action beside a primary one (the menu, leave, change the game). */
 @utility btn-quiet {
-  @apply rounded-xl border border-white/10 font-medium text-slate-200 transition hover:bg-white/8;
+  @apply border-border text-foreground/85 hover:bg-foreground/8 rounded-xl border font-medium transition;
 }
 
 /* Frosted controls floating over the map: the score, the language switch, the zoom buttons. */
 @utility glass {
-  @apply border border-white/10 bg-slate-900/70 backdrop-blur-md;
+  @apply border-border bg-card/75 border backdrop-blur-md;
 }
 
 @layer base {
@@ -60,8 +137,7 @@
   }
 
   html {
-    color-scheme: dark;
-    background: var(--color-ink);
+    background: var(--background);
     @apply font-sans antialiased;
   }
 
@@ -70,7 +146,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(52 211 153 / 0.7);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 

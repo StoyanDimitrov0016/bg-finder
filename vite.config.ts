@@ -10,6 +10,9 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   build: {
+    // The first browsers with `light-dark()` (spring 2024). For older ones the build would replace
+    // it with something that can't keep an area dark on a light page, as the satellite maps are.
+    cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"],
     rolldownOptions: {
       output: {
         codeSplitting: {

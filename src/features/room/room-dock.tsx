@@ -83,7 +83,7 @@ export function RoomDock({ panel, onLeave }: RoomDockProps) {
 function Connecting({ onLeave }: LeaveProps) {
   const { t } = useLang();
   return (
-    <div className="flex items-center gap-2 text-slate-300">
+    <div className="text-foreground/85 flex items-center gap-2">
       <LoaderCircle className="size-4 animate-spin" />
       <span className="flex-1">{t.connecting}</span>
       <button
@@ -118,11 +118,13 @@ function HostLobby({ onLeave }: LeaveProps) {
         >
           <Play className="size-4 fill-current" />
           {t.startForAll}
-          <span className="text-sm font-medium text-emerald-900/70 tabular-nums">({here})</span>
+          <span className="text-primary-foreground/75 text-sm font-medium tabular-nums">
+            ({here})
+          </span>
         </button>
       ) : (
         <div className="flex items-center gap-3">
-          <p className="min-w-0 flex-1 text-sm text-balance text-slate-300">{t.needCompany}</p>
+          <p className="text-foreground/85 min-w-0 flex-1 text-sm text-balance">{t.needCompany}</p>
           <button
             type="button"
             onClick={onLeave}
@@ -147,11 +149,11 @@ function GuestLobby() {
   const game = describeGame(room.settings, lang, t);
   return (
     <div className="flex flex-col items-center gap-1 py-3 text-center">
-      <div className="text-xs font-medium tracking-wider text-slate-400 uppercase">
+      <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
         {t.hostChooses}
       </div>
-      <div className="text-xl font-semibold text-white">{game.title}</div>
-      <div className="text-sm text-slate-300">{game.detail}</div>
+      <div className="text-foreground text-xl font-semibold">{game.title}</div>
+      <div className="text-foreground/85 text-sm">{game.detail}</div>
     </div>
   );
 }
@@ -179,7 +181,7 @@ function Waiting() {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <OwnResult />
-      <div className="flex items-center gap-2 text-sm text-slate-300">
+      <div className="text-foreground/85 flex items-center gap-2 text-sm">
         <LoaderCircle className="size-4 animate-spin" />
         {inRound ? t.waitingOthers : t.joinNext}
       </div>
@@ -211,9 +213,9 @@ function Results() {
   return (
     <div className="flex flex-col gap-3">
       <div className="text-center">
-        <div className="text-sm text-slate-300">
+        <div className="text-foreground/85 text-sm">
           {game.title}
-          <span className="ml-2 text-slate-500">{game.detail}</span>
+          <span className="text-muted-foreground ml-2">{game.detail}</span>
         </div>
       </div>
       <Leaderboard room={room} you={you} />
@@ -239,7 +241,7 @@ function Results() {
           </button>
         </div>
       ) : (
-        <p className="py-2 text-center text-sm text-slate-400">{t.waitingHost}</p>
+        <p className="text-muted-foreground py-2 text-center text-sm">{t.waitingHost}</p>
       )}
     </div>
   );

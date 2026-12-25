@@ -22,13 +22,13 @@ export function DailyPanel({ settings, streak, started, onPlay }: DailyPanelProp
   return (
     <div className="flex flex-col gap-3 text-center">
       <div className="flex flex-col items-center gap-1 py-1">
-        <div className="text-xs font-medium tracking-wider text-slate-400 uppercase">
+        <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
           {t.dailyTitle}
         </div>
-        <div className="text-xl font-semibold text-white">
+        <div className="text-foreground text-xl font-semibold">
           {describeGame(settings, lang, t).title}
         </div>
-        <div className="text-sm text-slate-400">{t.dailyHint}</div>
+        <div className="text-muted-foreground text-sm">{t.dailyHint}</div>
         {streak > 0 && <Streak days={streak} />}
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
@@ -60,16 +60,19 @@ export function DailyResult({ record, settings }: DailyResultProps) {
   return (
     <div className="short:gap-2 flex flex-col gap-3 text-center">
       <div className="short:gap-1.5 short:py-0 flex flex-col items-center gap-2 py-1">
-        <div className="text-xs font-medium tracking-wider text-slate-400 uppercase">
+        <div className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
           {t.dailyTitle}
         </div>
-        <div className="short:text-3xl text-5xl font-bold text-white tabular-nums">
+        <div className="short:text-3xl text-foreground text-5xl font-bold tabular-nums">
           {rightAnswers(record)}
-          <span className="short:text-lg text-2xl text-slate-500"> / {record.marks.length}</span>
+          <span className="short:text-lg text-muted-foreground text-2xl">
+            {" "}
+            / {record.marks.length}
+          </span>
         </div>
         <Marks marks={record.marks} />
         {record.points !== null && (
-          <div className="text-sm text-slate-300 tabular-nums">
+          <div className="text-foreground/85 text-sm tabular-nums">
             {record.points} {t.points}
           </div>
         )}
@@ -103,7 +106,7 @@ function BackToMenu() {
 function Streak({ days }: { days: number }) {
   const { t } = useLang();
   return (
-    <div className="flex items-center gap-1.5 text-sm text-amber-300 tabular-nums">
+    <div className="text-warning flex items-center gap-1.5 text-sm tabular-nums">
       <Flame className="size-4" />
       {days} {days === 1 ? t.dayInRow : t.daysInRow}
     </div>
@@ -111,9 +114,9 @@ function Streak({ days }: { days: number }) {
 }
 
 const MARK_COLORS: Record<Mark, string> = {
-  first: "bg-emerald-400",
-  later: "bg-amber-300",
-  missed: "bg-rose-400",
+  first: "bg-good",
+  later: "bg-fair",
+  missed: "bg-bad",
 };
 
 /** A square for each question, in the order they were asked. */

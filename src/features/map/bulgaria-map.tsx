@@ -140,15 +140,15 @@ export function BulgariaMap({
       >
         <defs>
           <filter id="land-shadow" x="-10%" y="-10%" width="120%" height="130%">
-            <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#000" floodOpacity="0.5" />
+            <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="var(--shade)" />
           </filter>
           <radialGradient id="land-glow" cx="50%" cy="40%" r="70%">
-            <stop offset="0%" stopColor="#1e2b42" />
-            <stop offset="100%" stopColor="#141d2e" />
+            <stop offset="0%" stopColor="var(--land-centre)" />
+            <stop offset="100%" stopColor="var(--land-edge)" />
           </radialGradient>
           <pattern id="missed-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
-            <rect width="6" height="6" fill="#3a1a26" />
-            <path d="M0 6L6 0" stroke="#f87171" strokeWidth="1" strokeOpacity="0.4" />
+            <rect width="6" height="6" fill="var(--missed)" />
+            <path d="M0 6L6 0" stroke="var(--missed-line)" strokeWidth="1" strokeOpacity="0.4" />
           </pattern>
         </defs>
 

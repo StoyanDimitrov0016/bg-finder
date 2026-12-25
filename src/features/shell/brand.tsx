@@ -29,10 +29,10 @@ export function Brand({ compact = false, onHome = null }: BrandProps) {
       >
         <LogoMark className="size-8 shrink-0 drop-shadow-[0_2px_6px_rgb(0_0_0/0.5)]" />
         <h1
-          className="truncate text-base font-bold tracking-tight text-white data-compact:max-sm:hidden"
+          className="text-foreground truncate text-base font-bold tracking-tight data-compact:max-sm:hidden"
           data-compact={compact ? "" : null}
         >
-          <span className="text-emerald-300">BG</span> Finder
+          <span className="text-success">BG</span> Finder
         </h1>
       </Link>
     </div>
@@ -51,7 +51,7 @@ export function LangSwitch() {
             type="button"
             aria-pressed={lang === option}
             onClick={() => setLang(option)}
-            className="tap-area rounded-full px-2.5 py-1 text-slate-400 uppercase transition hover:text-white aria-pressed:bg-white/12 aria-pressed:text-white"
+            className="tap-area text-muted-foreground hover:text-foreground aria-pressed:bg-foreground/12 aria-pressed:text-foreground rounded-full px-2.5 py-1 uppercase transition"
           >
             {option === "bg" ? "БГ" : "EN"}
           </button>
@@ -63,4 +63,4 @@ export function LangSwitch() {
 
 /** The header's frame: a strip that fades into the map below. */
 export const HEADER_ROW =
-  "flex h-14 items-center gap-3 bg-linear-to-b from-ink via-ink/80 to-transparent px-4";
+  "flex h-14 items-center gap-3 bg-linear-to-b from-background via-background/80 to-transparent px-4";

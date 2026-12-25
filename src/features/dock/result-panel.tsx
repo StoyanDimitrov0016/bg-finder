@@ -67,11 +67,11 @@ export function PractiseMissed() {
     <button
       type="button"
       onClick={practise}
-      className="short:py-2 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/8 py-3 font-medium text-amber-200 transition hover:bg-amber-300/15"
+      className="short:py-2 border-fair/30 bg-fair/8 text-warning hover:bg-fair/15 flex w-full items-center justify-center gap-2 rounded-xl border py-3 font-medium transition"
     >
       <Target className="size-4" />
       {t.practiseMissed}
-      <span className="text-sm text-amber-200/70 tabular-nums">
+      <span className="text-warning text-sm tabular-nums">
         ({Math.min(missed.length, PRACTICE_ROUND)})
       </span>
     </button>
@@ -92,12 +92,12 @@ export function QuizResult() {
   return (
     <>
       {title && (
-        <div className="text-sm font-medium tracking-wider text-slate-400 uppercase">
+        <div className="text-muted-foreground text-sm font-medium tracking-wider uppercase">
           {t[title]}
         </div>
       )}
       <motion.div
-        className="text-5xl font-bold text-white tabular-nums"
+        className="text-foreground text-5xl font-bold tabular-nums"
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 16 }}
@@ -105,17 +105,17 @@ export function QuizResult() {
         {scored ? (
           <>
             {summary.points}
-            <span className="text-2xl text-slate-500"> {t.points}</span>
+            <span className="text-muted-foreground text-2xl"> {t.points}</span>
           </>
         ) : (
           <>
             {summary.correct}
-            <span className="text-2xl text-slate-500"> / {summary.total}</span>
+            <span className="text-muted-foreground text-2xl"> / {summary.total}</span>
           </>
         )}
       </motion.div>
 
-      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-300">
+      <div className="text-foreground/85 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
         {scored && summary.averageKm !== null && (
           <span>
             {Math.round(summary.averageKm)} {t.km} {t.averageOff}
@@ -132,19 +132,19 @@ export function QuizResult() {
           </span>
         )}
         <span className="flex items-center gap-1.5 tabular-nums">
-          <Clock className="size-3.5 text-slate-500" aria-label={t.time} />
+          <Clock className="text-muted-foreground size-3.5" aria-label={t.time} />
           {formatTime(summary.elapsedMs)}
         </span>
       </div>
 
       {improved && (
-        <div className="flex items-center gap-1.5 text-sm text-amber-300">
+        <div className="text-warning flex items-center gap-1.5 text-sm">
           <Trophy className="size-4" />
           {t.newBest}
         </div>
       )}
       {!improved && previous && (
-        <div className="text-sm text-slate-400">
+        <div className="text-muted-foreground text-sm">
           {t.best}: {bestText}, {formatTime(previous.ms)}
         </div>
       )}

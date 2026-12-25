@@ -20,13 +20,13 @@ export function ContinuePanel({ saved, onContinue, onNew }: ContinuePanelProps) 
   return (
     <div className="flex flex-col gap-3 text-center">
       <div className="flex flex-col items-center gap-1 py-1">
-        <div className="flex items-center gap-2 text-xl font-semibold text-white">
+        <div className="text-foreground flex items-center gap-2 text-xl font-semibold">
           {saved.kind === "practice" && (
-            <Target className="size-5 text-amber-200" aria-label={t.practice} />
+            <Target className="text-warning size-5" aria-label={t.practice} />
           )}
           {game.title}
         </div>
-        <div className="text-sm text-slate-300 tabular-nums">
+        <div className="text-foreground/85 text-sm tabular-nums">
           {answered}/{saved.total}, {formatTime(saved.elapsedMs)}
         </div>
       </div>

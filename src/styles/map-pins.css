@@ -4,9 +4,18 @@
   cursor: crosshair;
 }
 
-/* Over the satellite image the regions are only borders. */
+/* Over the satellite image the regions are only borders, and its colours are the dark theme's. */
+.map-svg[data-imagery] {
+  color-scheme: dark;
+}
+
 .map-imagery {
   opacity: 0.88;
+}
+
+/* While its pieces load: about the colour they turn out to be. */
+.map-svg[data-imagery] .map-land {
+  fill: #3a4134;
 }
 
 .map-svg[data-imagery] .map-region {
@@ -24,7 +33,7 @@
 }
 
 .map-pin-line {
-  stroke: #fbbf24;
+  stroke: light-dark(#d97706, #fbbf24);
   stroke-width: 1.6px;
   stroke-dasharray: 4 4;
   vector-effect: non-scaling-stroke;
@@ -47,7 +56,7 @@
 
 .map-city-dot {
   fill: #94a3b8;
-  stroke: var(--color-ink);
+  stroke: var(--region-mix);
   stroke-width: 1.5px;
 }
 
@@ -56,24 +65,24 @@
 }
 
 .map-city[data-kind="found"] .map-city-dot {
-  fill: #34d399;
+  fill: var(--good);
 }
 
 .map-city[data-kind="learning"] .map-city-dot {
-  fill: #fbbf24;
+  fill: var(--fair);
 }
 
 .map-city[data-kind="missed"] .map-city-dot {
-  fill: #fb7185;
+  fill: var(--bad);
 }
 
 .map-city[data-kind="answer"] .map-city-dot {
-  fill: #fff;
+  fill: var(--foreground);
 }
 
 .map-city-ring {
   fill: none;
-  stroke: #fff;
+  stroke: var(--foreground);
   stroke-width: 2px;
   animation: map-ring 1.2s ease-out infinite;
 }
@@ -81,10 +90,10 @@
 .map-city-label {
   font-size: 11px;
   font-weight: 600;
-  fill: #e2e8f0;
+  fill: var(--foreground);
   text-anchor: middle;
   paint-order: stroke;
-  stroke: rgb(11 18 32 / 0.9);
+  stroke: var(--halo);
   stroke-width: 3px;
   stroke-linejoin: round;
   animation: map-label-in 0.4s ease-out;
@@ -92,7 +101,6 @@
 
 .map-city[data-kind="answer"] .map-city-label {
   font-size: 13px;
-  fill: #fff;
 }
 
 @keyframes map-pin-drop {

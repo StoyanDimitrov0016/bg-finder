@@ -17,7 +17,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
 
   return (
     <div className="short:gap-2 flex w-full flex-col gap-3">
-      <div className="short:p-1 flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-1.5 transition focus-within:border-emerald-400/50">
+      <div className="short:p-1 border-border bg-field focus-within:border-good/50 flex items-center gap-2 rounded-2xl border p-1.5 transition">
         <Avatar name={profile.avatar} className="short:size-8 short:text-lg size-10 text-2xl" />
         <input
           value={profile.name}
@@ -27,7 +27,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
           placeholder={t.yourName}
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent py-1.5 text-lg text-white outline-none placeholder:text-slate-500"
+          className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent py-1.5 text-lg outline-none"
         />
         <button
           type="button"
@@ -49,7 +49,7 @@ export function ProfilePicker({ profile, onChange }: ProfilePickerProps) {
             aria-label={AVATAR_NAMES[lang][avatar]}
             aria-pressed={profile.avatar === avatar}
             onClick={() => onChange({ ...profile, avatar })}
-            className="rounded-full opacity-55 ring-emerald-400 ring-offset-2 ring-offset-slate-900 transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2"
+            className="ring-good ring-offset-card rounded-full opacity-55 ring-offset-2 transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2"
           >
             <Avatar name={avatar} className="short:size-6 short:text-sm size-8 text-lg" />
           </button>

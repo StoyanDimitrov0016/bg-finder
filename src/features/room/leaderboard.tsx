@@ -25,23 +25,23 @@ export function Leaderboard({ room, you }: LeaderboardProps) {
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: index * 0.08 }}
-          className="flex items-center gap-3 rounded-xl bg-white/4 px-3 py-2 data-you:bg-emerald-400/12"
+          className="bg-foreground/4 data-you:bg-good/12 flex items-center gap-3 rounded-xl px-3 py-2"
           data-you={player.id === you ? "" : null}
         >
-          <span className="w-6 text-center font-bold text-slate-400 tabular-nums">
+          <span className="text-muted-foreground w-6 text-center font-bold tabular-nums">
             {run.score > 0 ? (MEDALS[place] ?? place) : "–"}
           </span>
           <Avatar name={player.avatar} />
-          <span className="min-w-0 flex-1 truncate text-left font-medium text-white">
+          <span className="text-foreground min-w-0 flex-1 truncate text-left font-medium">
             {player.name}
-            {player.id === you && <span className="text-slate-400"> ({t.you})</span>}
+            {player.id === you && <span className="text-muted-foreground"> ({t.you})</span>}
           </span>
-          <span className="text-sm font-semibold text-slate-100 tabular-nums">
+          <span className="text-foreground text-sm font-semibold tabular-nums">
             {runLabel(run, room.settings, t)}
           </span>
           {/* A route that got nowhere has no time worth showing. */}
           {(room.settings.mode !== "route" || run.score > 0) && (
-            <span className="min-w-10 text-right text-sm text-slate-400 tabular-nums @md:min-w-20">
+            <span className="text-muted-foreground min-w-10 text-right text-sm tabular-nums @md:min-w-20">
               {run.ms === null ? t.unfinished : formatTime(run.ms)}
             </span>
           )}

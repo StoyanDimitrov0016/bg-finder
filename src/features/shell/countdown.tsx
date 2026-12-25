@@ -15,7 +15,7 @@ export function Countdown() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.6, opacity: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 22 }}
-          className="text-9xl font-bold text-white tabular-nums drop-shadow-[0_8px_24px_rgb(0_0_0/0.6)]"
+          className="text-foreground text-9xl font-bold tabular-nums drop-shadow-[0_8px_24px_rgb(0_0_0/0.6)]"
         >
           {left}
         </motion.div>

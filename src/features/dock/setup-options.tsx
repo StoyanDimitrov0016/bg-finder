@@ -36,7 +36,7 @@ interface OptionRowProps {
 function OptionRow({ label, children }: OptionRowProps) {
   return (
     <div className="flex h-8 items-center gap-2 @md:gap-3">
-      <span className="w-14 shrink-0 text-xs text-slate-500">{label}</span>
+      <span className="text-muted-foreground w-14 shrink-0 text-xs">{label}</span>
       <div className="flex min-w-0 flex-1 items-center">{children}</div>
     </div>
   );
@@ -66,15 +66,15 @@ function AreaOption() {
           onChange={(minPopulation) => change({ minPopulation })}
           options={CITY_TIERS.map((tier) => ({ value: tier, label: `${tier / 1000}k+` }))}
         />
-        <span className="ml-2.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
+        <span className="text-muted-foreground ml-2.5 tabular-nums">{placeCount(settings)}</span>
       </>
     );
   }
 
   return (
-    <span className="truncate text-slate-300">
+    <span className="text-foreground/85 truncate">
       {t.wholeCountry}
-      <span className="ml-1.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
+      <span className="text-muted-foreground ml-1.5 tabular-nums">{placeCount(settings)}</span>
     </span>
   );
 }
@@ -86,10 +86,10 @@ function PickedProvinces() {
 
   if (settings.provinces.length === 0) {
     return (
-      <span className="flex min-w-0 items-center text-slate-300">
+      <span className="text-foreground/85 flex min-w-0 items-center">
         <span className="truncate">{t.wholeCountry}</span>
-        <span className="ml-1.5 text-slate-400 tabular-nums">{placeCount(settings)}</span>
-        <span className="ml-3 flex shrink-0 items-center gap-1 text-emerald-300/80">
+        <span className="text-muted-foreground ml-1.5 tabular-nums">{placeCount(settings)}</span>
+        <span className="text-success ml-3 flex shrink-0 items-center gap-1">
           <MousePointerClick className="size-3.5" />
           {t.pickOnMap}
         </span>
@@ -101,11 +101,11 @@ function PickedProvinces() {
     <button
       type="button"
       onClick={() => change({ provinces: [] })}
-      className="flex min-w-0 items-center gap-1.5 rounded-full bg-emerald-400/15 py-1 pr-2 pl-3 text-emerald-200 transition hover:bg-emerald-400/25"
+      className="bg-good/15 text-success hover:bg-good/25 flex min-w-0 items-center gap-1.5 rounded-full py-1 pr-2 pl-3 transition"
     >
       <span className="truncate">
         {provincesLabel(settings, lang, t)}
-        <span className="ml-1.5 text-emerald-300/70 tabular-nums">{placeCount(settings)}</span>
+        <span className="text-success ml-1.5 tabular-nums">{placeCount(settings)}</span>
       </span>
       <X className="size-3.5 shrink-0" />
     </button>
@@ -128,13 +128,13 @@ function LinePicker() {
           type="button"
           aria-pressed={isPlayed(line.id)}
           onClick={() => change(toggleLine(settings, line.id))}
-          className="tap-area flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-1 text-xs font-semibold text-slate-500 opacity-60 transition hover:bg-white/8 aria-pressed:border-white/25 aria-pressed:text-slate-100 aria-pressed:opacity-100 @md:px-2.5"
+          className="tap-area border-border text-muted-foreground hover:bg-foreground/8 aria-pressed:border-foreground/25 aria-pressed:text-foreground flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold opacity-60 transition aria-pressed:opacity-100 @md:px-2.5"
         >
           <span className="h-1 w-2 rounded-full @md:w-3" style={{ backgroundColor: line.color }} />
           {line.id}
         </button>
       ))}
-      <span className="ml-1 text-slate-400 tabular-nums">{placeCount(settings)}</span>
+      <span className="text-muted-foreground ml-1 tabular-nums">{placeCount(settings)}</span>
     </fieldset>
   );
 }
@@ -171,7 +171,7 @@ function RulesOption() {
         aria-pressed={free}
         title={free ? t.freeViewHint : t.lockedViewHint}
         onClick={() => change({ freeView: !free })}
-        className="flex min-w-0 items-center gap-1.5 rounded-full border border-white/10 py-1 pr-3 pl-2.5 text-slate-300 transition hover:bg-white/8 aria-pressed:border-amber-300/40 aria-pressed:text-amber-200"
+        className="border-border text-foreground/85 hover:bg-foreground/8 aria-pressed:border-fair/40 aria-pressed:text-warning flex min-w-0 items-center gap-1.5 rounded-full border py-1 pr-3 pl-2.5 transition"
       >
         {free ? <LockOpen className="size-3.5 shrink-0" /> : <Lock className="size-3.5 shrink-0" />}
         <span className="truncate">{free ? t.freeView : t.lockedView}</span>
@@ -194,12 +194,14 @@ function RulesOption() {
             label: size ? String(size) : t.allOfThem,
           }))}
         />
-        {round && <span className="ml-2.5 truncate text-slate-400">{t.questions}</span>}
+        {round && <span className="text-muted-foreground ml-2.5 truncate">{t.questions}</span>}
       </>
     );
   }
 
   return (
-    <span className="truncate text-slate-400">{modeHint(settings.level, settings.mode, t)}</span>
+    <span className="text-muted-foreground truncate">
+      {modeHint(settings.level, settings.mode, t)}
+    </span>
   );
 }

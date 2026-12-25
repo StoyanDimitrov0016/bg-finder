@@ -19,8 +19,8 @@ export function CityPane({ city }: CityPaneProps) {
   const { freeView } = state.settings;
 
   return (
-    <section className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl bg-slate-900 shadow-2xl ring-1 shadow-black/50 ring-white/10">
-      <Suspense fallback={<div className="size-full animate-pulse bg-slate-800/60" />}>
+    <section className="bg-card shadow-shade ring-border relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl scheme-dark shadow-2xl ring-1">
+      <Suspense fallback={<div className="bg-muted size-full animate-pulse" />}>
         <SatelliteView city={city} hints={state.tries} revealed={state.revealing} free={freeView} />
       </Suspense>
       {!freeView && (

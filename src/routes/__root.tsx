@@ -3,6 +3,7 @@ import { type ReactNode, Suspense, lazy } from "react";
 import { ErrorPage } from "~/features/shell/error-page";
 import { NotFoundPage } from "~/features/shell/not-found-page";
 import { LangProvider } from "~/lib/lang-context";
+import { THEME_COLORS, THEME_SCRIPT } from "~/lib/theme";
 import appCss from "~/styles/app.css?url";
 
 /** Where the game lives: a link's picture needs its full address. */
@@ -23,7 +24,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#0b1220" },
+      { name: "theme-color", content: THEME_COLORS.light, media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: THEME_COLORS.dark, media: "(prefers-color-scheme: dark)" },
       { title: "BG Finder" },
       { name: "description", content: DESCRIPTION },
       // The card a chat shows for a link. Every address serves the same page, so it's one card.
@@ -59,6 +61,7 @@ function Document({ children }: { children: ReactNode }) {
   return (
     <html lang="bg" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

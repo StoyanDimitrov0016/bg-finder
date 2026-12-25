@@ -39,9 +39,7 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
       data-hidden={hidden ? "" : null}
     >
       {level === "metro" ? (
-        <Suspense
-          fallback={<div className="size-full animate-pulse rounded-2xl bg-slate-800/60" />}
-        >
+        <Suspense fallback={<div className="bg-muted size-full animate-pulse rounded-2xl" />}>
           <MetroMap
             view={overview ? knowledgeMetro(progress) : metroView(state)}
             lang={lang}

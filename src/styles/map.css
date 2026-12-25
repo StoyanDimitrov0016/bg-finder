@@ -2,6 +2,18 @@
    their data-state, and every border keeps one screen width at any zoom. */
 
 .map-svg {
+  /* The land under the regions, a region nobody has answered, and what an answered one's colour
+     is mixed with. */
+  --land-centre: light-dark(#fdfcf8, #1e2b42);
+  --land-edge: light-dark(#f1efe6, #141d2e);
+  --region: light-dark(#fbfaf6, #1d2a42);
+  --region-line: light-dark(#a9b6c6, #334563);
+  --region-mix: light-dark(#ffffff, #0b1220);
+  --missed: light-dark(#fbd5da, #3a1a26);
+  --missed-line: light-dark(#e11d48, #f87171);
+  --missed-edge: light-dark(#e58a99, #7f2a3a);
+  --halo: light-dark(rgb(255 255 255 / 0.9), rgb(11 18 32 / 0.85));
+
   --k: 1;
   --s: 1;
   overflow: visible;
@@ -23,8 +35,8 @@
 .map-region {
   --slot: #34d399;
   --strength: 72%;
-  fill: color-mix(in oklab, var(--slot) 5%, #1d2a42);
-  stroke: #334563;
+  fill: color-mix(in oklab, var(--slot) 12%, var(--region));
+  stroke: var(--region-line);
   stroke-width: 0.8px;
   stroke-linejoin: round;
   cursor: pointer;
@@ -68,47 +80,47 @@
 
 @media (hover: hover) {
   .map-region:is([data-state="idle"], [data-state="selected"]):hover {
-    fill: color-mix(in oklab, var(--slot) 22%, #22314a);
-    stroke: #6f86ad;
+    fill: color-mix(in oklab, var(--slot) 24%, var(--region));
+    stroke: light-dark(#64748b, #6f86ad);
   }
 }
 
 .map-region[data-state="muted"] {
-  fill: #0e1522;
-  stroke: #1a2436;
+  fill: light-dark(#e6ecf1, #0e1522);
+  stroke: light-dark(#cfd8e2, #1a2436);
   pointer-events: none;
 }
 
 .map-region[data-state="selected"] {
-  fill: color-mix(in oklab, #34d399 30%, #172234);
-  stroke: #6ee7b7;
+  fill: color-mix(in oklab, var(--good) 32%, var(--region));
+  stroke: var(--success);
 }
 
 .map-region[data-state="found"] {
-  fill: color-mix(in oklab, var(--slot) var(--strength), var(--color-ink));
-  stroke: color-mix(in oklab, var(--slot) 40%, var(--color-ink));
+  fill: color-mix(in oklab, var(--slot) var(--strength), var(--region-mix));
+  stroke: color-mix(in oklab, var(--slot) 40%, var(--region-mix));
   animation: map-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .map-region[data-state="missed"] {
   fill: url(#missed-hatch);
-  stroke: #7f2a3a;
+  stroke: var(--missed-edge);
 }
 
 /* The progress map: one colour for each grade, the same as the legend's. */
 .map-region[data-state="known"] {
-  fill: color-mix(in oklab, #34d399 62%, var(--color-ink));
-  stroke: #064e3b;
+  fill: color-mix(in oklab, var(--good) 62%, var(--region-mix));
+  stroke: light-dark(#ffffff, #064e3b);
 }
 
 .map-region[data-state="learning"] {
-  fill: color-mix(in oklab, #fbbf24 55%, var(--color-ink));
-  stroke: #78350f;
+  fill: color-mix(in oklab, var(--fair) 55%, var(--region-mix));
+  stroke: light-dark(#ffffff, #78350f);
 }
 
 .map-region[data-state="weak"] {
   fill: url(#missed-hatch);
-  stroke: #7f2a3a;
+  stroke: var(--missed-edge);
 }
 
 /* Route mode. Hidden regions keep their shape for clicks but show nothing, not even borders. */
@@ -119,12 +131,12 @@
 }
 
 .map-region[data-state="start"] {
-  fill: var(--color-route-start);
+  fill: var(--route-start);
   stroke: #e0f2fe;
 }
 
 .map-region[data-state="end"] {
-  fill: var(--color-route-end);
+  fill: var(--route-end);
   stroke: #ede9fe;
 }
 
@@ -134,31 +146,31 @@
 }
 
 .map-region[data-state="onPath"] {
-  fill: #34d399;
+  fill: var(--good);
   fill-opacity: 0.75;
-  stroke: #064e3b;
+  stroke: light-dark(#ffffff, #064e3b);
 }
 
 .map-region[data-state="near"] {
-  fill: #fbbf24;
+  fill: var(--fair);
   fill-opacity: 0.75;
-  stroke: #78350f;
+  stroke: light-dark(#ffffff, #78350f);
 }
 
 .map-region[data-state="off"] {
-  fill: #64748b;
+  fill: light-dark(#94a3b8, #64748b);
   fill-opacity: 0.8;
-  stroke: #1e293b;
+  stroke: light-dark(#ffffff, #1e293b);
 }
 
 .map-region[data-state="solution"] {
-  fill: color-mix(in oklab, #34d399 18%, #1d2a42);
-  stroke: #34d399;
+  fill: color-mix(in oklab, var(--good) 20%, var(--region));
+  stroke: var(--good);
   stroke-dasharray: 4 3;
 }
 
 .map-region[data-state="target"] {
-  stroke: #fff;
+  stroke: var(--foreground);
   animation: map-target 1.6s ease-in-out infinite;
 }
 
@@ -178,14 +190,14 @@
 
 @keyframes map-reveal-0 {
   50% {
-    fill: #fca5a5;
-    stroke: #fff;
+    fill: light-dark(#fb7185, #fca5a5);
+    stroke: var(--foreground);
   }
 }
 @keyframes map-reveal-1 {
   50% {
-    fill: #fca5a5;
-    stroke: #fff;
+    fill: light-dark(#fb7185, #fca5a5);
+    stroke: var(--foreground);
   }
 }
 
@@ -205,10 +217,10 @@
 @keyframes map-target {
   0%,
   100% {
-    fill: #64748b;
+    fill: light-dark(#cbd5e1, #64748b);
   }
   50% {
-    fill: #e2e8f0;
+    fill: light-dark(#475569, #e2e8f0);
   }
 }
 
@@ -218,11 +230,11 @@
   60%,
   85% {
     fill: #ef4444;
-    stroke: #fecaca;
+    stroke: light-dark(#7f1d1d, #fecaca);
   }
   15%,
   45% {
-    fill: #7f1d1d;
+    fill: light-dark(#fecaca, #7f1d1d);
   }
 }
 @keyframes map-wrong-1 {
@@ -231,11 +243,11 @@
   60%,
   85% {
     fill: #ef4444;
-    stroke: #fecaca;
+    stroke: light-dark(#7f1d1d, #fecaca);
   }
   15%,
   45% {
-    fill: #7f1d1d;
+    fill: light-dark(#fecaca, #7f1d1d);
   }
 }
 
@@ -247,30 +259,30 @@
 }
 
 .map-province-casing path {
-  stroke: var(--color-ink);
+  stroke: var(--region-mix);
   stroke-width: 5px;
 }
 
 .map-province-lines path {
-  stroke: #dbe4f3;
+  stroke: light-dark(#5b6b81, #dbe4f3);
   stroke-width: 1.4px;
 }
 
 .map-inner-lines path {
-  stroke: #94a3b8;
+  stroke: var(--muted-foreground);
   stroke-width: 0.5px;
-  stroke-opacity: 0.16;
+  stroke-opacity: 0.2;
 }
 
 .map-outline {
   fill: none;
-  stroke: #8194b8;
+  stroke: light-dark(#64748b, #8194b8);
   stroke-width: 1.6px;
   pointer-events: none;
 }
 
 .map-sea {
-  fill: #60a5fa;
+  fill: light-dark(#2563eb, #60a5fa);
   fill-opacity: 0.35;
   font-size: 15px;
   font-style: italic;
@@ -286,29 +298,29 @@
 .map-label {
   font-size: 12px;
   font-weight: 600;
-  fill: #f8fafc;
+  fill: var(--foreground);
   text-anchor: middle;
   dominant-baseline: central;
   paint-order: stroke;
-  stroke: rgb(11 18 32 / 0.85);
+  stroke: var(--halo);
   stroke-width: 3px;
   stroke-linejoin: round;
   animation: map-label-in 0.4s ease-out;
 }
 
 .map-label[data-state="missed"] {
-  fill: #fecaca;
+  fill: var(--destructive);
 }
 
 .map-hover-label > rect {
-  fill: rgb(15 23 42 / 0.92);
-  stroke: rgb(255 255 255 / 0.18);
+  fill: color-mix(in srgb, var(--card) 94%, transparent);
+  stroke: var(--input);
 }
 
 .map-hover-label > text {
   font-size: 13px;
   font-weight: 600;
-  fill: #fff;
+  fill: var(--foreground);
   text-anchor: middle;
   dominant-baseline: central;
 }

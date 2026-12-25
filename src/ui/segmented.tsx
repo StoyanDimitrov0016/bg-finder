@@ -32,7 +32,7 @@ export function Segmented<T extends string | number>({
 
   return (
     <fieldset
-      className="group/seg flex min-w-0 rounded-xl bg-white/5 p-1 data-sm:rounded-lg data-sm:p-0.5"
+      className="group/seg flex min-w-0 rounded-xl bg-foreground/6 p-1 data-sm:rounded-lg data-sm:p-0.5"
       data-sm={size === "sm" ? "" : null}
     >
       <legend className="sr-only">{label}</legend>
@@ -44,19 +44,19 @@ export function Segmented<T extends string | number>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(option.value)}
-            className="tap-area min-w-8 flex-auto rounded-lg px-2 py-1.5 text-sm font-medium whitespace-nowrap text-slate-400 transition-colors group-data-sm/seg:rounded-md group-data-sm/seg:py-1 group-data-sm/seg:text-xs hover:text-slate-100 aria-pressed:text-white @max-md:px-1 @max-md:text-[13px] @md:px-3 @md:group-data-sm/seg:px-2"
+            className="tap-area min-w-8 flex-auto rounded-lg px-2 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors group-data-sm/seg:rounded-md group-data-sm/seg:py-1 group-data-sm/seg:text-xs hover:text-foreground aria-pressed:text-foreground @max-md:px-1 @max-md:text-[13px] @md:px-3 @md:group-data-sm/seg:px-2"
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-lg bg-white/12 shadow-sm group-data-sm/seg:rounded-md"
+                className="absolute inset-0 rounded-lg bg-selected shadow-sm group-data-sm/seg:rounded-md"
                 transition={{ type: "spring", stiffness: 500, damping: 38 }}
               />
             )}
             <span className="relative block truncate">
               {option.label}
               {option.detail && (
-                <span className="ml-1.5 text-xs text-slate-500 tabular-nums @max-md:hidden">
+                <span className="ml-1.5 text-xs text-muted-foreground tabular-nums @max-md:hidden">
                   {option.detail}
                 </span>
               )}

@@ -22,14 +22,14 @@ export function QuestionPrompt() {
   if (state.route) {
     const { start, end } = state.route;
     return (
-      <div className="flex flex-wrap items-center justify-center gap-x-2 text-lg text-slate-300">
+      <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-x-2 text-lg">
         {t.routeFrom}
-        <span className="flex items-center gap-1.5 font-semibold text-white">
+        <span className="text-foreground flex items-center gap-1.5 font-semibold">
           <span className="bg-route-start size-2.5 rounded-full" />
           {placeName(start, lang)}
         </span>
         {t.routeTo}
-        <span className="flex items-center gap-1.5 font-semibold text-white">
+        <span className="text-foreground flex items-center gap-1.5 font-semibold">
           <span className="bg-route-end size-2.5 rounded-full" />
           {placeName(end, lang)}
         </span>
@@ -40,7 +40,7 @@ export function QuestionPrompt() {
   if (level === "cities" && mode === "all") {
     const count = state.settings.minPopulation.toLocaleString(lang === "bg" ? "bg-BG" : "en-GB");
     return (
-      <div className="text-center text-lg font-semibold text-white">
+      <div className="text-foreground text-center text-lg font-semibold">
         {t.cities} {count}+
       </div>
     );
@@ -54,7 +54,11 @@ export function QuestionPrompt() {
     const titles = { find: t.cityFindPrompt, name: t.cityNamePrompt, both: t.cityBothPrompt };
     const title = mode === "find" || mode === "name" || mode === "both" ? titles[mode] : "";
     return (
-      <div className={mode === "both" ? "text-center text-lg font-semibold text-white" : "sr-only"}>
+      <div
+        className={
+          mode === "both" ? "text-foreground text-center text-lg font-semibold" : "sr-only"
+        }
+      >
         {title}
       </div>
     );
@@ -73,8 +77,8 @@ export function QuestionPrompt() {
       />
     ) : (
       mode === "find" && (
-        <div className="flex items-center justify-center gap-2.5 text-2xl font-semibold text-white @md:text-3xl">
-          <MousePointerClick className="size-5 shrink-0 text-emerald-300" />
+        <div className="text-foreground flex items-center justify-center gap-2.5 text-2xl font-semibold @md:text-3xl">
+          <MousePointerClick className="text-success size-5 shrink-0" />
           <span className="truncate">{placeName(target.id, lang)}</span>
         </div>
       )

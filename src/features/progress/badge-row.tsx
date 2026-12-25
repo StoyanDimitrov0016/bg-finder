@@ -58,17 +58,17 @@ export function BadgeRow({ won }: BadgeRowProps) {
               aria-label={BADGE_TEXT[lang][badge].name}
               onClick={() => setOpen(open === badge ? null : badge)}
               data-won={won[badge] ? "" : null}
-              className="short:h-7 grid h-9 place-items-center rounded-lg text-slate-600 transition hover:bg-white/8 aria-pressed:bg-white/10 data-won:text-amber-300"
+              className="short:h-7 text-muted-foreground/60 hover:bg-foreground/8 aria-pressed:bg-foreground/10 data-won:text-warning grid h-9 place-items-center rounded-lg transition"
             >
               <Icon className="size-5" />
             </button>
           );
         })}
       </div>
-      <p className="short:min-h-4 short:truncate min-h-8 text-center text-xs text-balance text-slate-400">
+      <p className="short:min-h-4 short:truncate text-muted-foreground min-h-8 text-center text-xs text-balance">
         {text ? (
           <>
-            <span className="font-semibold text-slate-200">{text.name}</span>: {text.how}
+            <span className="text-foreground/85 font-semibold">{text.name}</span>: {text.how}
           </>
         ) : (
           `${t.badges}: ${wonCount}/${BADGES.length}`

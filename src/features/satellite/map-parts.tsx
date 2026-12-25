@@ -76,8 +76,8 @@ export function Imagery({ className = "" }: ImageryProps) {
       />
       {missing && (
         <output className="pointer-events-none absolute inset-0 z-1000 grid place-items-center p-6">
-          <p className="flex max-w-xs items-center gap-3 rounded-xl bg-slate-950/80 px-4 py-3 text-sm text-slate-200">
-            <WifiOff className="size-5 shrink-0 text-amber-300" />
+          <p className="bg-card/85 text-foreground/85 flex max-w-xs items-center gap-3 rounded-xl px-4 py-3 text-sm">
+            <WifiOff className="text-warning size-5 shrink-0" />
             {t.imageryMissing}
           </p>
         </output>

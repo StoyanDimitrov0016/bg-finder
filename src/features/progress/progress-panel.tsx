@@ -40,7 +40,7 @@ export function ProgressPanel({ level, onLevelChange, onBack }: ProgressPanelPro
           onClick={onBack}
           aria-label={t.back}
           title={t.back}
-          className="grid size-8 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
+          className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground grid size-8 shrink-0 place-items-center rounded-full transition"
         >
           <ArrowLeft className="size-4" />
         </button>
@@ -74,16 +74,16 @@ function LevelBar({ xp }: { xp: number }) {
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
-      <span className="shrink-0 text-lg font-semibold text-white">
+      <span className="text-foreground shrink-0 text-lg font-semibold">
         {t.level} {level}
       </span>
-      <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-white/10">
+      <div className="bg-foreground/10 h-2 min-w-0 flex-1 overflow-hidden rounded-full">
         <div
-          className="h-full rounded-full bg-emerald-400"
+          className="bg-good h-full rounded-full"
           style={{ width: `${(into / needed) * 100}%` }}
         />
       </div>
-      <span className="shrink-0 text-xs text-slate-400 tabular-nums">
+      <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
         {into}/{needed} XP
       </span>
     </div>
@@ -103,17 +103,17 @@ function Known({ progress, level }: KnownProps) {
   const total = placeCount({ ...all, minPopulation: 10_000, provinces: [], lines: [] });
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-400">
-      <span className="flex items-center gap-1.5 text-sm text-slate-200 tabular-nums">
-        <span className="size-2.5 rounded-full bg-emerald-400" />
+    <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
+      <span className="text-foreground/85 flex items-center gap-1.5 text-sm tabular-nums">
+        <span className="bg-good size-2.5 rounded-full" />
         {t.known} {knownCount(progress, level)}/{total}
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-full bg-amber-300" />
+        <span className="bg-fair size-2.5 rounded-full" />
         {t.learning}
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-full bg-rose-400" />
+        <span className="bg-bad size-2.5 rounded-full" />
         {t.weak}
       </span>
     </div>

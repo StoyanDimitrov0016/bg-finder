@@ -9,7 +9,7 @@ const SNAP_PX = 34;
 /** Fingers are less exact than a mouse. */
 const SNAP_TOUCH_PX = 44;
 
-const RING = { color: PALETTE.white, weight: 2.5, fill: false };
+const RING = { color: PALETTE.foreground, weight: 2.5, fill: false };
 
 interface SnapPickerProps {
   /** The stations in play: only these can be chosen. */

@@ -8,7 +8,10 @@ export function NotFoundPage() {
   const { t } = useLang();
 
   return (
-    <StatusPage icon={<MapPinOff className="size-8 text-slate-500" />} title={t.notFoundTitle}>
+    <StatusPage
+      icon={<MapPinOff className="text-muted-foreground size-8" />}
+      title={t.notFoundTitle}
+    >
       <Link to="/" className="btn-primary w-full py-2.5">
         {t.notFoundBack}
       </Link>

@@ -1,7 +1,6 @@
 import L from "leaflet";
 import background from "~/data/metro-background.json";
 import { type MetroLine, type Station, lineById, stations } from "~/data/metro";
-import { PALETTE } from "~/ui/palette";
 
 type LonLat = ArrayLike<number>;
 
@@ -37,12 +36,17 @@ export const OUTSIDE = [
 /** Roads for the drawn style, the smallest first so bigger roads cross over them. */
 export const ROADS = (
   [
-    ["secondary", "#1a2436", 1],
-    ["primary", PALETTE.slate800, 1.5],
-    ["trunk", "#27354a", 2.5],
-    ["motorway", PALETTE.slate700, 3.5],
+    ["secondary", { light: "#e3e2d9", dark: "#1a2436" }, 1],
+    ["primary", { light: "#d9d8ce", dark: "#1e293b" }, 1.5],
+    ["trunk", { light: "#cfcdc0", dark: "#27354a" }, 2.5],
+    ["motorway", { light: "#c3c0b0", dark: "#334155" }, 3.5],
   ] as const
-).map(([kind, color, weight]) => ({ kind, color, weight, ways: background[kind].map(toLatLngs) }));
+).map(([kind, colors, weight]) => ({
+  kind,
+  colors,
+  weight,
+  ways: background[kind].map(toLatLngs),
+}));
 
 function segmentKey(a: string, b: string) {
   return [a, b].toSorted().join("|");

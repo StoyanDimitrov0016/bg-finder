@@ -27,7 +27,7 @@ export function AnswerInput({
   return (
     <form
       ref={formRef}
-      className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-1.5 pl-4 shadow-inner transition focus-within:border-emerald-400/50"
+      className="border-border bg-field focus-within:border-good/50 flex items-center gap-2 rounded-2xl border p-1.5 pl-4 shadow-inner transition"
       onSubmit={(event) => {
         event.preventDefault();
         if (!locked && text.trim()) {
@@ -46,7 +46,7 @@ export function AnswerInput({
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="go"
-        className="min-w-0 flex-1 bg-transparent py-2 text-lg text-white transition-opacity outline-none placeholder:text-slate-500 data-locked:opacity-50"
+        className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent py-2 text-lg transition-opacity outline-none data-locked:opacity-50"
       />
       <button
         type="submit"
