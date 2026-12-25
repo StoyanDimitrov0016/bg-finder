@@ -9,6 +9,8 @@ import type { Box } from "~/game/view";
 const MAX_ZOOM = 16;
 /** Share of the screen a focused box may fill. */
 const FIT = 0.82;
+/** The map's size counts as settled after this long without a change. */
+const SETTLE_MS = 120;
 
 interface UseMapZoomOptions {
   svgRef: RefObject<SVGSVGElement | null>;
@@ -90,17 +92,34 @@ export function useMapZoom({ svgRef, layerRef, focus }: UseMapZoomOptions): MapZ
       select(svg).call(behavior).on("dblclick.zoom", null);
       behaviorRef.current = behavior;
 
+      const settle = (ratio: number) => {
+        setPixelRatio(ratio);
+        setOnScreen(boxOnScreen(layer));
+      };
+
+      // The map glides aside for a panel, a new size every frame. CSS follows each of them; React
+      // only draws the map again for the first size and the last.
+      let settling: ReturnType<typeof setTimeout> | null = null;
       const observer = new ResizeObserver(() => {
         const rect = svg.getBoundingClientRect();
         const ratio = Math.min(rect.width / MAP_WIDTH, rect.height / MAP_HEIGHT);
         svg.style.setProperty("--s", String(ratio));
-        setPixelRatio(ratio);
-        setOnScreen(boxOnScreen(layer));
+        if (settling === null) {
+          settle(ratio);
+        } else {
+          clearTimeout(settling);
+        }
+
+        settling = setTimeout(() => settle(ratio), SETTLE_MS);
       });
       observer.observe(svg);
 
       return function detachZoom() {
         observer.disconnect();
+        if (settling !== null) {
+          clearTimeout(settling);
+        }
+
         select(svg).on(".zoom", null);
       };
     },
