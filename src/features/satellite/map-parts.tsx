@@ -1,9 +1,8 @@
 import type L from "leaflet";
-import { WifiOff } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { TileLayer, useMap } from "react-leaflet";
-import { useLang } from "~/lib/lang-context";
 import { IMAGERY_URL, MAX_TILE_RETRIES, TILE_RETRY_MS } from "./imagery-source";
+import type { ImageryHealth } from "./use-imagery-health";
 
 const LOADED_TILE = ".leaflet-tile-loaded";
 const IMAGERY_ATTRIBUTION = "Imagery © Esri, Maxar, Earthstar Geographics";
@@ -36,17 +35,18 @@ function retryTile(event: L.TileErrorEvent) {
 interface ImageryProps {
   /** Goes on the tiles (to dim them, say). */
   className?: string;
+  /** See useImageryHealth. */
+  report: ImageryHealth["report"];
 }
 
-/** The satellite imagery. When none of it loads, it says so and keeps trying. */
-export function Imagery({ className = "" }: ImageryProps) {
-  const { t } = useLang();
+/** The satellite imagery. When none of it loads, it reports that and keeps trying. */
+export function Imagery({ className = "", report }: ImageryProps) {
   const layerRef = useRef<L.TileLayer | null>(null);
-  const [missing, setMissing] = useState(false);
+  const [gaveUp, setGaveUp] = useState(false);
 
   useEffect(
     function keepAsking() {
-      if (!missing) {
+      if (!gaveUp) {
         return;
       }
 
@@ -55,34 +55,30 @@ export function Imagery({ className = "" }: ImageryProps) {
         clearInterval(timer);
       };
     },
-    [missing],
+    [gaveUp],
   );
 
   function handleError(event: L.TileErrorEvent) {
     if (!retryTile(event) && !layerRef.current?.getContainer()?.querySelector(LOADED_TILE)) {
-      setMissing(true);
+      setGaveUp(true);
+      report(false);
     }
   }
 
+  function handleLoad() {
+    setGaveUp(false);
+    report(true);
+  }
+
   return (
-    <>
-      <TileLayer
-        ref={layerRef}
-        url={IMAGERY_URL}
-        attribution={IMAGERY_ATTRIBUTION}
-        maxZoom={18}
-        className={className}
-        eventHandlers={{ tileerror: handleError, tileload: () => setMissing(false) }}
-      />
-      {missing && (
-        <output className="pointer-events-none absolute inset-0 z-1000 grid place-items-center p-6">
-          <p className="bg-card/85 text-foreground/85 flex max-w-xs items-center gap-3 rounded-xl px-4 py-3 text-sm">
-            <WifiOff className="text-warning size-5 shrink-0" />
-            {t("imageryMissing")}
-          </p>
-        </output>
-      )}
-    </>
+    <TileLayer
+      ref={layerRef}
+      url={IMAGERY_URL}
+      attribution={IMAGERY_ATTRIBUTION}
+      maxZoom={18}
+      className={className}
+      eventHandlers={{ tileerror: handleError, tileload: handleLoad }}
+    />
   );
 }
 

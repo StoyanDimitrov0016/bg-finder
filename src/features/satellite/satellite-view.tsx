@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { AttributionControl, MapContainer, ZoomControl, useMap } from "react-leaflet";
 import type { City } from "~/data/cities";
 import { Imagery, ResizeWatcher } from "./map-parts";
+import { MissingImagery } from "./missing-imagery";
+import { useImageryHealth } from "./use-imagery-health";
 
 /** How far out each zoom-out hint takes the view. */
 const HINT_STEP = 1.5;
@@ -95,6 +97,8 @@ function CityCamera({ city, hints, revealed, free }: SatelliteViewProps) {
  * is limited, so the coast or a border can't give the answer away; each hint widens both.
  */
 export function SatelliteView(props: SatelliteViewProps) {
+  const { missing, report } = useImageryHealth(true);
+
   return (
     <MapContainer
       className="size-full"
@@ -106,7 +110,12 @@ export function SatelliteView(props: SatelliteViewProps) {
     >
       <AttributionControl prefix={false} />
       <ZoomControl position="bottomright" />
-      <Imagery />
+      <Imagery report={report} />
+      {missing && (
+        <div className="pointer-events-none absolute inset-0 z-1000 grid place-items-center p-6">
+          <MissingImagery />
+        </div>
+      )}
       <ResizeWatcher />
       <CityCamera {...props} />
     </MapContainer>
