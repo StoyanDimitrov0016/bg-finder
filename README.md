@@ -27,6 +27,7 @@ metro. Each has a few ways to play.
   a road by its number, or tell the number of one on the map.
 - **Trains.** The big stations on the country's railways. Find one, name one, or name
   them all, on the whole network or on the main lines you pick.
+- **Rivers and mountains.** 35 rivers and 34 mountains on a satellite image, to find, name, or name all.
 - **Metro.** Sofia's 50 metro stations on their own map, drawn or on satellite imagery. Find a
   station, name one, or name them all, on all four lines or just the ones you pick.
 
@@ -78,5 +79,7 @@ closes the round. A room with nobody else in it closes after three minutes.
 - Names, towns, metro stations: [Wikidata](https://www.wikidata.org) (CC0).
 - Populations: the National Statistical Institute's yearly numbers, through Wikidata.
 - Town centres, big roads, railways, metro tracks and Sofia's roads: OpenStreetMap contributors (ODbL).
+- Rivers and mountains: OpenStreetMap contributors, with some mountains outlined by hand; which
+  mountains there are: Wikipedia's article on Bulgaria's geography.
 - Satellite images: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
 - Plate series: a public spreadsheet kept by plate spotters.
