@@ -6,7 +6,8 @@
       "ref": "E70",
       "nameBg": "E70",
       "nameEn": "E70",
-      "aliases": []
+      "aliases": [],
+      "box": [578.6, 86.5, 875.6, 223.4]
     },
     {
       "id": "road-e772",
@@ -14,7 +15,8 @@
       "ref": "E772",
       "nameBg": "E772",
       "nameEn": "E772",
-      "aliases": []
+      "aliases": [],
+      "box": [291.7, 201.4, 722.5, 269.5]
     },
     {
       "id": "road-e773",
@@ -22,7 +24,8 @@
       "ref": "E773",
       "nameBg": "E773",
       "nameEn": "E773",
-      "aliases": []
+      "aliases": [],
+      "box": [463.2, 357.2, 812, 448.8]
     },
     {
       "id": "road-e79",
@@ -30,7 +33,8 @@
       "ref": "E79",
       "nameBg": "E79",
       "nameEn": "E79",
-      "aliases": []
+      "aliases": [],
+      "box": [78.9, 53.1, 245.8, 619]
     },
     {
       "id": "road-e80",
@@ -38,7 +42,8 @@
       "ref": "E80",
       "nameBg": "E80",
       "nameEn": "E80",
-      "aliases": []
+      "aliases": [],
+      "box": [91.1, 271.4, 643.8, 549.3]
     },
     {
       "id": "road-e83",
@@ -46,7 +51,8 @@
       "ref": "E83",
       "nameBg": "E83",
       "nameEn": "E83",
-      "aliases": []
+      "aliases": [],
+      "box": [244.7, 180.6, 531.4, 297.9]
     },
     {
       "id": "road-e85",
@@ -54,7 +60,8 @@
       "ref": "E85",
       "nameBg": "E85",
       "nameEn": "E85",
-      "aliases": []
+      "aliases": [],
+      "box": [477.1, 86.5, 615.2, 543.1]
     },
     {
       "id": "road-e87",
@@ -62,7 +69,8 @@
       "ref": "E87",
       "nameBg": "E87",
       "nameEn": "E87",
-      "aliases": []
+      "aliases": [],
+      "box": [811.1, 109.3, 978.5, 492.3]
     },
     {
       "id": "road-e871",
@@ -70,7 +78,8 @@
       "ref": "E871",
       "nameBg": "E871",
       "nameEn": "E871",
-      "aliases": []
+      "aliases": [],
+      "box": [27, 344.1, 155.8, 436.1]
     },
     {
       "id": "road-a1",
@@ -78,7 +87,8 @@
       "ref": "A1",
       "nameBg": "A1 Тракия",
       "nameEn": "A1 Trakia",
-      "aliases": ["A1", "Тракия", "Trakia"]
+      "aliases": ["A1", "Тракия", "Trakia"],
+      "box": [185.3, 351.6, 805.6, 448.9]
     },
     {
       "id": "road-a2",
@@ -86,7 +96,8 @@
       "ref": "A2",
       "nameBg": "A2 Хемус",
       "nameEn": "A2 Hemus",
-      "aliases": ["A2", "Хемус", "Hemus"]
+      "aliases": ["A2", "Хемус", "Hemus"],
+      "box": [185.9, 201.3, 874.8, 335.7]
     },
     {
       "id": "road-a3",
@@ -94,7 +105,8 @@
       "ref": "A3",
       "nameBg": "A3 Струма",
       "nameEn": "A3 Struma",
-      "aliases": ["A3", "Струма", "Struma"]
+      "aliases": ["A3", "Струма", "Struma"],
+      "box": [116.8, 333.1, 164.5, 615]
     },
     {
       "id": "road-a4",
@@ -102,7 +114,8 @@
       "ref": "A4",
       "nameBg": "A4 Марица",
       "nameEn": "A4 Maritsa",
-      "aliases": ["A4", "Марица", "Maritsa"]
+      "aliases": ["A4", "Марица", "Maritsa"],
+      "box": [463.2, 448.3, 643.8, 549.3]
     },
     {
       "id": "road-a5",
@@ -110,7 +123,8 @@
       "ref": "A5",
       "nameBg": "A5 Черно море",
       "nameEn": "A5 Cherno More",
-      "aliases": ["A5", "Черно море", "Cherno More"]
+      "aliases": ["A5", "Черно море", "Cherno More"],
+      "box": [868.2, 230.5, 877.2, 241]
     },
     {
       "id": "road-a6",
@@ -118,7 +132,8 @@
       "ref": "A6",
       "nameBg": "A6 Европа",
       "nameEn": "A6 Europe",
-      "aliases": ["A6", "Европа", "Europe"]
+      "aliases": ["A6", "Европа", "Europe"],
+      "box": [91, 271.4, 185.2, 335.7]
     },
     {
       "id": "road-1",
@@ -126,7 +141,8 @@
       "ref": "1",
       "nameBg": "Път 1",
       "nameEn": "Road 1",
-      "aliases": ["1"]
+      "aliases": ["1"],
+      "box": [76.4, 53.1, 243.2, 591.3]
     },
     {
       "id": "road-2",
@@ -134,7 +150,8 @@
       "ref": "2",
       "nameBg": "Път 2",
       "nameEn": "Road 2",
-      "aliases": ["2"]
+      "aliases": ["2"],
+      "box": [578.6, 86.5, 875.6, 223.7]
     },
     {
       "id": "road-3",
@@ -142,7 +159,8 @@
       "ref": "3",
       "nameBg": "Път 3",
       "nameEn": "Road 3",
-      "aliases": ["3"]
+      "aliases": ["3"],
+      "box": [237.7, 180.6, 531.4, 295.8]
     },
     {
       "id": "road-4",
@@ -150,7 +168,8 @@
       "ref": "4",
       "nameBg": "Път 4",
       "nameEn": "Road 4",
-      "aliases": ["4"]
+      "aliases": ["4"],
+      "box": [294.6, 201.7, 719.7, 269.5]
     },
     {
       "id": "road-5",
@@ -158,7 +177,8 @@
       "ref": "5",
       "nameBg": "Път 5",
       "nameEn": "Road 5",
-      "aliases": ["5"]
+      "aliases": ["5"],
+      "box": [477.1, 97.3, 578.8, 646.9]
     },
     {
       "id": "road-6",
@@ -166,7 +186,8 @@
       "ref": "6",
       "nameBg": "Път 6",
       "nameEn": "Road 6",
-      "aliases": ["6"]
+      "aliases": ["6"],
+      "box": [27, 331.2, 812, 436.1]
     },
     {
       "id": "road-7",
@@ -174,7 +195,8 @@
       "ref": "7",
       "nameBg": "Път 7",
       "nameEn": "Road 7",
-      "aliases": ["7"]
+      "aliases": ["7"],
+      "box": [670.6, 34.4, 784.4, 496.9]
     },
     {
       "id": "road-8",
@@ -182,7 +204,8 @@
       "ref": "8",
       "nameBg": "Път 8",
       "nameEn": "Road 8",
-      "aliases": ["8"]
+      "aliases": ["8"],
+      "box": [91, 271.4, 642.3, 548.9]
     },
     {
       "id": "road-9",
@@ -190,7 +213,8 @@
       "ref": "9",
       "nameBg": "Път 9",
       "nameEn": "Road 9",
-      "aliases": ["9"]
+      "aliases": ["9"],
+      "box": [811.1, 109.3, 978.5, 492.3]
     }
   ],
   "lines": {

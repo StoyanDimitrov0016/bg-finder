@@ -25,11 +25,11 @@ const railLines = RAIL_LINES.map((id) => {
     return !shared && track.ends.every((end) => along.has(end));
   });
   const longest = alone
-    .flatMap((track) => track.stretches)
+    .flatMap((track) => track.line.stretches)
     .reduce((a, b) => (b.length > a.length ? b : a));
   return {
     id,
-    stretches: own.flatMap((track) => track.stretches),
+    stretches: own.flatMap((track) => track.line.stretches),
     middle: longest[Math.floor(longest.length / 2)] ?? [0, 0],
   };
 });
@@ -61,7 +61,7 @@ export function Railways({ network, pixelsPerUnit, onSelect }: RailwaysProps) {
           <path
             key={track.ends.join()}
             className="map-track"
-            d={track.path}
+            d={track.line.path}
             data-state={stateOf(track)}
             data-travelled={track.ends.every((id) => travelled.has(id)) ? "" : null}
           />

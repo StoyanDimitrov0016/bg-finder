@@ -6,3 +6,9 @@ export type RailLine = (typeof RAIL_LINES)[number];
 export function railNumber(line: RailLine) {
   return line.slice(1);
 }
+
+/** A station on the way, for the lines that run between the same two cities. */
+export const RAIL_VIA: Partial<Record<RailLine, string>> = {
+  L2: "rail-gorna-oryahovitsa",
+  L3: "rail-karlovo",
+};

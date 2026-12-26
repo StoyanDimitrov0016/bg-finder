@@ -15,6 +15,8 @@ export interface Road {
   nameBg: string;
   nameEn: string;
   aliases: string[];
+  /** Bounding box: minX, minY, maxX, maxY. */
+  box: [number, number, number, number];
 }
 
 export interface TrainStation {
@@ -31,8 +33,9 @@ export interface TrainStation {
 
 const kindOf = (kind: string) => ROAD_KINDS.find((known) => known === kind) ?? "national";
 
-const roads: Road[] = data.roads.map(({ id, kind, ref, nameBg, nameEn, aliases }) => {
-  return { id, kind: kindOf(kind), ref, nameBg, nameEn, aliases };
+const roads: Road[] = data.roads.map(({ box, kind, ...road }) => {
+  const [x0 = 0, y0 = 0, x1 = 0, y1 = 0] = box;
+  return { ...road, kind: kindOf(kind), box: [x0, y0, x1, y1] };
 });
 
 export const trainStations: TrainStation[] = data.stations.map((raw) => {
