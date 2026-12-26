@@ -94,7 +94,7 @@
 
 .map-region[data-state="muted"] {
   fill: light-dark(#e6ecf1, #0e1522);
-  stroke: light-dark(#cfd8e2, #1a2436);
+  stroke: light-dark(#a9b7c8, #3a4b6b);
   pointer-events: none;
 }
 
@@ -132,10 +132,13 @@
 
 /* Under roads and railways: there to find one's way by, but nothing to answer with. */
 .map-region[data-state="ground"] {
-  fill: var(--region);
-  stroke: light-dark(#dde3ea, #2b3a55);
-  stroke-width: 1px;
+  fill: color-mix(in oklab, var(--slot) 16%, var(--region));
+  stroke: light-dark(#a3b1c3, #536890);
   pointer-events: none;
+}
+/* A little amber over the dark theme's blue would turn grey. */
+.map-region[data-state="ground"][data-color="3"] {
+  --slot: light-dark(#fbbf24, #f472b6);
 }
 
 /* Games about people: plain until a place's number is told. */
@@ -225,26 +228,6 @@
   animation: map-wrong-1 1.5s ease-in-out;
 }
 
-.map-region[data-flash="reveal-0"] {
-  animation: map-reveal-0 0.55s ease-in-out 4;
-}
-.map-region[data-flash="reveal-1"] {
-  animation: map-reveal-1 0.55s ease-in-out 4;
-}
-
-@keyframes map-reveal-0 {
-  50% {
-    fill: light-dark(#fb7185, #fca5a5);
-    stroke: var(--foreground);
-  }
-}
-@keyframes map-reveal-1 {
-  50% {
-    fill: light-dark(#fb7185, #fca5a5);
-    stroke: var(--foreground);
-  }
-}
-
 @keyframes map-pop {
   0% {
     transform: scale(1);
@@ -310,6 +293,15 @@
 .map-province-lines path {
   stroke: light-dark(#5b6b81, #dbe4f3);
   stroke-width: 1.4px;
+}
+
+/* Under roads and railways the borders are quieter than the lines. */
+.map-province-casing[data-under] path {
+  stroke-width: 4px;
+}
+.map-province-lines[data-under] path {
+  stroke: light-dark(#8b9bb1, #7186ae);
+  stroke-width: 1.2px;
 }
 
 .map-inner-lines path {
@@ -394,8 +386,8 @@
 }
 
 .map-city-area {
-  fill: rgb(255 255 255 / 0.12);
-  stroke: rgb(255 255 255 / 0.6);
+  fill: light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.12));
+  stroke: light-dark(rgb(15 23 42 / 0.5), rgb(255 255 255 / 0.6));
   stroke-width: 1px;
   stroke-dasharray: 3 3;
   vector-effect: non-scaling-stroke;

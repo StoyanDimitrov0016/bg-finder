@@ -21,6 +21,10 @@
   stroke-width: 4.5px;
 }
 
+/* The menu: a kind of road left out. */
+.map-road[data-state="muted"] {
+  opacity: 0.5;
+}
 .map-road:is([data-state="found"], [data-state="known"]) {
   stroke: var(--good);
 }
@@ -41,9 +45,6 @@
 }
 .map-road[data-flash="wrong-1"] {
   animation: map-road-wrong-1 1.5s ease-in-out;
-}
-.map-road[data-flash^="reveal"] {
-  stroke-width: 6px;
 }
 
 /* A click on a sign is meant for the road under it. */
@@ -74,11 +75,14 @@
 
 /* Thin, so that the stations on it stand out. */
 .map-track {
-  stroke: light-dark(#a3b0c2, #566a8f);
-  stroke-width: 2px;
+  stroke: light-dark(#4f6079, #b4c4e0);
+  stroke-width: 2.2px;
 }
+/* Not in play. Dashed, or it would pass for a border. */
 .map-track[data-state="muted"] {
-  stroke: light-dark(#dde3ea, #2f3f5c);
+  stroke: light-dark(#7d8ea5, #7d92b8);
+  stroke-width: 1.6px;
+  stroke-dasharray: 5 4;
 }
 .map-track[data-state="picked"] {
   stroke: var(--good);
