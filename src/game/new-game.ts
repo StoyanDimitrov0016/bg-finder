@@ -1,5 +1,6 @@
 import { citiesFor } from "~/data/cities";
 import { stationsFor } from "~/data/metro";
+import { mountains, rivers } from "~/data/nature";
 import { regionsFor } from "~/data/regions";
 import { roadsFor, trainStationsFor } from "~/data/transport";
 import { type Progress, weakSpots } from "~/progress/progress";
@@ -71,6 +72,14 @@ function placesOf(settings: Settings) {
 
   if (settings.level === "trains") {
     return trainStationsFor(settings.railways).map((station) => station.id);
+  }
+
+  if (settings.level === "rivers") {
+    return rivers.map(({ id }) => id);
+  }
+
+  if (settings.level === "mountains") {
+    return mountains.map(({ id }) => id);
   }
 
   return regionsFor(settings.level, settings.provinces).map((r) => r.id);

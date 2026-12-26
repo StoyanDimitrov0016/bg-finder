@@ -2,16 +2,24 @@ import { groupBy } from "~/lib/group-by";
 import { cityById } from "./cities";
 import { MissingPopulationError } from "./data.errors";
 import { stationById } from "./metro";
+import { natureById } from "./nature";
 import { roadById, trainStationById } from "./transport";
 import { municipalities, regionById, regionName } from "./regions";
 
-/** Whatever a game asks about, by id: a province, a municipality, a city, a road or a station. */
+/** Whatever a game asks about, by its id. */
 export function placeById(id: string | null) {
   if (!id) {
     return null;
   }
 
-  return regionById(id) ?? cityById(id) ?? stationById(id) ?? roadById(id) ?? trainStationById(id);
+  return (
+    regionById(id) ??
+    cityById(id) ??
+    stationById(id) ??
+    roadById(id) ??
+    trainStationById(id) ??
+    natureById(id)
+  );
 }
 
 /** How many people live in a province, a municipality or a city. */

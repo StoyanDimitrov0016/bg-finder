@@ -1,0 +1,86 @@
+/* The country's rivers and mountains, over the satellite image or, without it, drawn. */
+
+.map-river,
+.map-mountain,
+.map-nature-casing {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.map-river {
+  --shape: #7cc4ff;
+  fill: none;
+  stroke: var(--shape);
+  stroke-width: 2.5px;
+}
+/* The ground shows through, and says itself what is a mountain. */
+.map-mountain {
+  --shape: #ffffff;
+  fill: color-mix(in oklab, var(--shape) var(--filled, 50%), var(--ground, transparent));
+  stroke: var(--shape);
+  stroke-width: 1.8px;
+}
+.map-mountain[data-state="idle"] {
+  --filled: 9%;
+}
+/* The provinces' borders would pass for the mountains': they only dim the plains. */
+.map-svg[data-imagery] .map-region[data-state="ground"] {
+  fill: rgb(0 0 0 / 0.3);
+  stroke: none;
+}
+.map-nature-casing {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.45);
+  stroke-width: 4.5px;
+}
+
+/* Drawn, while the images are missing. */
+.map-svg:not([data-imagery]) .map-river[data-state="idle"] {
+  --shape: light-dark(#4b9ad6, #5fa8e0);
+}
+.map-svg:not([data-imagery]) .map-mountain {
+  --ground: var(--region);
+}
+.map-svg:not([data-imagery]) .map-mountain[data-state="idle"] {
+  --shape: light-dark(#a9804a, #d3ab74);
+  --filled: 34%;
+  /* Tan over the dark theme's blue would turn grey. */
+  --ground: light-dark(var(--region), #2a2420);
+}
+.map-svg:not([data-imagery]) .map-nature-casing {
+  display: none;
+}
+
+:is(.map-river, .map-mountain):is([data-state="found"], [data-state="known"]) {
+  --shape: var(--good);
+}
+:is(.map-river, .map-mountain)[data-state="learning"] {
+  --shape: var(--fair);
+}
+:is(.map-river, .map-mountain):is([data-state="missed"], [data-state="weak"]) {
+  --shape: var(--bad);
+}
+:is(.map-river, .map-mountain)[data-state="target"] {
+  --shape: var(--route-start);
+  animation: map-nature-asked 1.2s ease-in-out 3;
+}
+.map-river[data-state="target"] {
+  stroke-width: 6px;
+}
+.map-mountain[data-state="target"] {
+  stroke-width: 3px;
+}
+
+:is(.map-river, .map-mountain)[data-flash="wrong-0"] {
+  animation: map-road-wrong-0 1.5s ease-in-out;
+}
+:is(.map-river, .map-mountain)[data-flash="wrong-1"] {
+  animation: map-road-wrong-1 1.5s ease-in-out;
+}
+
+@keyframes map-nature-asked {
+  50% {
+    stroke: var(--foreground);
+  }
+}

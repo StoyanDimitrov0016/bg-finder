@@ -19,6 +19,8 @@ const LEVELS = [
   "cities",
   "roads",
   "trains",
+  "rivers",
+  "mountains",
   "metro",
 ] as const satisfies Level[];
 const MODES = [

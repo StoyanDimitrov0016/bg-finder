@@ -17,6 +17,10 @@ export function placeholderKey({ level, mode }: Settings): StringKey {
     return "roadPlaceholder";
   }
 
+  if (level === "rivers" || level === "mountains") {
+    return mode === "all" ? "allPlaceholder" : "naturePlaceholder";
+  }
+
   const station = level === "metro" || level === "trains";
   if (mode === "route") {
     return station ? "stationRoutePlaceholder" : "routePlaceholder";
@@ -37,6 +41,14 @@ export function questionTitleKey({ level, mode }: Settings): StringKey {
 
   if (level === "roads") {
     return mode === "find" ? "roadFindPrompt" : "roadNamePrompt";
+  }
+
+  if (level === "rivers") {
+    return mode === "find" ? "riverFindPrompt" : "riverNamePrompt";
+  }
+
+  if (level === "mountains") {
+    return mode === "find" ? "mountainFindPrompt" : "mountainNamePrompt";
   }
 
   if (level === "metro" || level === "trains") {

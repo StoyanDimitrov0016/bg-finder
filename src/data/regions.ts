@@ -5,7 +5,8 @@ import { readLines, shapePath } from "./lines";
 /**
  * "plates" plays the provinces by their registration plate codes; "cities" plays towns from
  * satellite images, on the province map; "roads" and "trains" play the country's big roads and
- * train stations; "metro" plays Sofia's metro stations, on its own map.
+ * train stations; "metro" plays Sofia's metro stations, on its own map; "rivers" and "mountains" play
+ * the country's nature.
  */
 export type Level =
   | "provinces"
@@ -14,7 +15,9 @@ export type Level =
   | "cities"
   | "roads"
   | "trains"
-  | "metro";
+  | "metro"
+  | "rivers"
+  | "mountains";
 
 export interface Region {
   id: string;

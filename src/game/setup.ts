@@ -1,5 +1,6 @@
 import { citiesFor } from "~/data/cities";
 import { type MetroLine, lines, stationsFor } from "~/data/metro";
+import { mountains, rivers } from "~/data/nature";
 import { provinces, regionsFor } from "~/data/regions";
 import { RAIL_LINES, type RailLine } from "~/data/rail-lines";
 import { ROAD_KINDS, type RoadKind } from "~/data/road-kinds";
@@ -18,6 +19,8 @@ const TIME_LIMITS: Record<Level, Array<number | null>> = {
   roads: [],
   trains: [null, 300, 600, 900],
   metro: [null, 120, 240, 360],
+  rivers: [null, 120, 240, 360],
+  mountains: [null, 60, 120, 180],
 };
 
 /** Longer than this, "find" and "name" are first offered as a short round. */
@@ -51,6 +54,14 @@ export function placeCount(settings: Settings) {
 
   if (settings.level === "trains") {
     return trainStationsFor(settings.railways).length;
+  }
+
+  if (settings.level === "rivers") {
+    return rivers.length;
+  }
+
+  if (settings.level === "mountains") {
+    return mountains.length;
   }
 
   return regionsFor(settings.level, settings.provinces).length;

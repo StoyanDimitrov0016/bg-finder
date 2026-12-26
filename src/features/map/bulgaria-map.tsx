@@ -11,6 +11,7 @@ import {
   regionById,
   regionName,
 } from "~/data/regions";
+import { useImageryHealth } from "~/features/satellite/use-imagery-health";
 import type { Point } from "~/game/state";
 import type { MapView } from "~/game/view";
 import type { Lang } from "~/lib/i18n";
@@ -25,8 +26,9 @@ import { SnapPicker } from "./snap-picker";
 import { RegionLabels } from "./region-labels";
 import { useMapZoom } from "./use-map-zoom";
 
-// The roads' and railways' lines only load with the levels about them.
+// The lines and shapes of roads, railways and nature only load with the levels about them.
 const MapNetworkLines = lazyRouteComponent(() => import("./map-network"), "MapNetworkLines");
+const MapNature = lazyRouteComponent(() => import("./map-nature"), "MapNature");
 
 /**
  * Municipalities take their province's colour, so a found one always shows which side of a
@@ -61,6 +63,10 @@ export function BulgariaMap({
   const svgRef = useRef<SVGSVGElement | null>(null);
   const layerRef = useRef<SVGGElement | null>(null);
   const zoom = useMapZoom({ svgRef, layerRef, focus: view.focus });
+  const { network } = view;
+  const underLines = network?.kind === "roads" || network?.kind === "railways";
+  // Without its images the map is drawn, in the theme's colours.
+  const { missing, report } = useImageryHealth(view.imagery);
   const borders = bordersFor(showMunicipalities);
   const interactive = view.interactive === "provinces" ? provinces : municipalities;
   const pickable = view.points.filter(({ id }) => view.pickable.includes(id));
@@ -101,7 +107,7 @@ export function BulgariaMap({
         role="img"
         aria-label="Bulgaria"
         data-pinning={view.pinning ? "" : null}
-        data-imagery={view.imagery ? "" : null}
+        data-imagery={view.imagery && !missing ? "" : null}
         onPointerLeave={() => setHovered(null)}
       >
         <defs>
@@ -128,7 +134,9 @@ export function BulgariaMap({
             height={MAP_HEIGHT * 3}
           />
           <path className="map-land" d={borders.country} filter="url(#land-shadow)" />
-          {view.imagery && <MapImagery pixelsPerUnit={pixelsPerUnit} onScreen={zoom.onScreen} />}
+          {view.imagery && (
+            <MapImagery pixelsPerUnit={pixelsPerUnit} onScreen={zoom.onScreen} report={report} />
+          )}
 
           <g>
             {interactive.map((region) => (
@@ -154,15 +162,15 @@ export function BulgariaMap({
               ))}
             </g>
           )}
-          {!view.blank && view.interactive === "municipalities" && (
+          {(underLines || (!view.blank && view.interactive === "municipalities")) && (
             <>
               {/* A dark band under a light line: it stands out over any colour beside it. */}
-              <g className="map-province-casing">
+              <g className="map-province-casing" data-under={underLines ? "" : null}>
                 {provinces.map((region) => (
                   <path key={region.id} d={borders.regions.get(region.id)} />
                 ))}
               </g>
-              <g className="map-province-lines">
+              <g className="map-province-lines" data-under={underLines ? "" : null}>
                 {provinces.map((region) => (
                   <path key={region.id} d={borders.regions.get(region.id)} />
                 ))}
@@ -171,16 +179,25 @@ export function BulgariaMap({
           )}
           <path className="map-outline" d={borders.country} />
 
-          {view.network && (
-            <Suspense fallback={null}>
+          <Suspense fallback={null}>
+            {(network?.kind === "rivers" || network?.kind === "mountains") && (
+              <MapNature
+                network={network}
+                flash={view.flash}
+                lang={lang}
+                pixelsPerUnit={pixelsPerUnit}
+                onSelect={onSelect}
+              />
+            )}
+            {(network?.kind === "roads" || network?.kind === "railways") && (
               <MapNetworkLines
-                network={view.network}
+                network={network}
                 flash={view.flash}
                 pixelsPerUnit={pixelsPerUnit}
                 onSelect={onSelect}
               />
-            </Suspense>
-          )}
+            )}
+          </Suspense>
 
           <g className="map-labels">
             <RegionLabels view={view} lang={lang} pixelsPerUnit={pixelsPerUnit} />

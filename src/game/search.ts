@@ -136,7 +136,7 @@ export function searchFromSettings(settings: Settings): GameSearch {
   return search;
 }
 
-/** Whether two settings open the same game from a link; how the metro map looks doesn't count. */
+/** Whether two settings open the same game from a link; how the map looks doesn't count. */
 export function sameLink(a: Settings, b: Settings) {
   const { metroStyle } = a;
   const theirs = searchFromSettings({ ...b, metroStyle });

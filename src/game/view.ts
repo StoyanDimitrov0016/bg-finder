@@ -5,10 +5,20 @@ import { cityView } from "./city-view";
 import { currentTarget } from "./engine";
 import type { GameState, Point } from "./state";
 import { asksPeople } from "./modes";
+import { natureView } from "./nature-view";
 import { peopleView } from "./people-view";
 import { routeView } from "./route-view";
 import { roadsView, trainsView } from "./transport-view";
-import { NO_POINTS, contextBox, flashOf, quizState, scopeBox } from "./view-parts";
+import {
+  NO_POINTS,
+  contextBox,
+  flashOf,
+  missBox,
+  missedPlaces,
+  quizState,
+  scopeBox,
+  toldPlaces,
+} from "./view-parts";
 
 export type RegionState =
   | "idle"
@@ -17,6 +27,9 @@ export type RegionState =
   | "target"
   | "found"
   | "missed"
+  // After a miss: the right place, and the wrong one picked.
+  | "revealed"
+  | "guess"
   // The progress map: what the player knows.
   | "known"
   | "learning"
@@ -36,7 +49,7 @@ export type RegionState =
 
 export type Box = [number, number, number, number];
 
-/** The lines over the country, when the level is about them. */
+/** What lies over the country, when the level is about it. */
 export type MapNetwork =
   | {
       kind: "roads";
@@ -57,6 +70,16 @@ export type MapNetwork =
       stations: string[];
       /** In the menu: the lines picked so far. A click on a line picks it too. */
       picked: RailLine[] | null;
+    }
+  | {
+      kind: "rivers" | "mountains";
+      places: Array<{ id: string; state: RegionState }>;
+      /** Those with their name on them. */
+      labels: string[];
+      /** Where two meet, a click there means this one. */
+      asked: string | null;
+      /** A click on one is an answer. */
+      picking: boolean;
     };
 
 /** A dot on the map: a city, a station, or the player's pin. */
@@ -70,6 +93,8 @@ export interface MapPoint {
     | "learning"
     | "missed"
     | "answer"
+    | "revealed"
+    | "guess"
     | "pin"
     | "people"
     // A route's stations:
@@ -166,6 +191,10 @@ export function mapView(state: GameState): MapView {
     return trainsView(state);
   }
 
+  if (settings.level === "rivers" || settings.level === "mountains") {
+    return natureView(state, settings.level);
+  }
+
   if (state.phase === "setup") {
     return setupView(state);
   }
@@ -191,11 +220,11 @@ export function mapView(state: GameState): MapView {
   return {
     interactive: settings.level === "municipalities" ? "municipalities" : "provinces",
     states,
-    labels: Object.keys(state.results),
-    forcedLabels: state.revealing && target ? [target] : [],
+    labels: toldPlaces(state),
+    forcedLabels: missedPlaces(state),
     labelKind: settings.level === "plates" ? "plate" : "name",
     blank: false,
-    focus,
+    focus: missBox(state) ?? focus,
     flash: flashOf(state),
     ...NO_POINTS,
     plates: answeredPlates(state),

@@ -8,7 +8,7 @@ export interface Snap {
 }
 
 /** Of the reach: roads this close to a click are both hit, on a shared way or at a crossing. */
-const BOTH_HIT = 0.25;
+export const BOTH_HIT = 0.25;
 
 const apart = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
@@ -63,4 +63,36 @@ export function nearestLine(
 
   const both = asked && askedDistance <= bestDistance + reach * BOTH_HIT;
   return best && both ? { id: asked, point: best.point } : best;
+}
+
+/** Whether a point lies inside a closed shape: a line from it to the right crosses it an odd number of times. */
+function isInside([x, y]: Point, ring: Point[]) {
+  return ring.reduce((inside, [x1, y1], i) => {
+    const [x0, y0] = ring.at(i - 1) ?? [x1, y1];
+    const crosses = y0 > y !== y1 > y && x < x0 + ((y - y0) / (y1 - y0)) * (x1 - x0);
+    return crosses ? !inside : inside;
+  }, false);
+}
+
+/**
+ * The shape a click is in, or else the closest within reach. Right beside the one asked for, that
+ * one is meant: on a phone a small mountain inside a big one is a few pixels wide. The ring goes
+ * round its middle.
+ */
+export function nearestArea(
+  areas: Array<{ id: string; stretches: Point[][]; middle: Point }>,
+  asked: string | null,
+  at: Point,
+  reach: number,
+): Snap | null {
+  const beside = nearestLine(
+    areas.filter(({ id }) => id === asked),
+    null,
+    at,
+    reach * BOTH_HIT,
+  );
+  const under = areas.find(({ stretches }) => stretches.some((ring) => isInside(at, ring)));
+  const id = beside?.id ?? under?.id ?? nearestLine(areas, null, at, reach)?.id;
+  const area = areas.find((each) => each.id === id);
+  return area ? { id: area.id, point: area.middle } : null;
 }

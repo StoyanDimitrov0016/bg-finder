@@ -11,6 +11,8 @@ const MODES: Record<Level, Mode[]> = {
   roads: ["find", "name"],
   trains: ["find", "name", "all", "route"],
   metro: ["find", "name", "all", "route"],
+  rivers: ["find", "name", "all"],
+  mountains: ["find", "name", "all"],
 };
 
 /** The modes a level plays, in the menu's order. */

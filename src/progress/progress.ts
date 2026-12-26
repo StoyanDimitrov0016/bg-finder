@@ -29,6 +29,8 @@ const NO_PLACES = {
   roads: {},
   trains: {},
   metro: {},
+  rivers: {},
+  mountains: {},
 };
 
 export const ProgressSchema = z.object({
@@ -44,6 +46,8 @@ export const ProgressSchema = z.object({
       roads: PlacesSchema.catch({}),
       trains: PlacesSchema.catch({}),
       metro: PlacesSchema.catch({}),
+      rivers: PlacesSchema.catch({}),
+      mountains: PlacesSchema.catch({}),
     })
     .catch(NO_PLACES),
 });

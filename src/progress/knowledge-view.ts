@@ -1,5 +1,6 @@
 import { cities } from "~/data/cities";
 import { lines } from "~/data/metro";
+import { mountains, rivers } from "~/data/nature";
 import { roadsFor, trainStations } from "~/data/transport";
 import { PLAIN_MAP } from "~/game/transport-view";
 import type { MetroView } from "~/game/metro-view";
@@ -62,6 +63,15 @@ export function knowledgeMap(
     };
   }
 
+  if (level === "rivers" || level === "mountains") {
+    const states = statesOf(progress.places[level]);
+    const all = level === "rivers" ? rivers : mountains;
+    const places = all.map(({ id }) => ({ id, state: states[id] ?? ("idle" as const) }));
+    const labels = places.filter(({ state }) => state === "known").map(({ id }) => id);
+    const network = { kind: level, places, labels, asked: null, picking: false };
+    return { ...PLAIN_MAP, ...NO_POINTS, imagery: true, network };
+  }
+
   const view: MapView = {
     interactive: level === "municipalities" ? "municipalities" : "provinces",
     states: level === "cities" ? {} : statesOf(progress.places[level]),
@@ -89,6 +99,6 @@ export function knowledgeMetro(progress: Progress): MetroView {
     flash: null,
     picking: false,
     frameKey: "knowledge",
-    focus: null,
+    focus: [],
   };
 }
