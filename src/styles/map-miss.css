@@ -1,0 +1,81 @@
+/* After a miss: the right place in green, the wrong one picked in red, and the rest stepping back. */
+
+.map-region:is([data-state="revealed"], [data-state="guess"]) {
+  stroke: var(--foreground);
+  stroke-width: 2px;
+}
+.map-region[data-state="revealed"] {
+  fill: var(--good);
+}
+.map-region[data-state="guess"] {
+  fill: var(--bad);
+}
+.map-svg:has(.map-region[data-state="revealed"])
+  .map-region:not([data-state="revealed"], [data-state="guess"]) {
+  opacity: 0.4;
+}
+
+:is(.map-river, .map-mountain)[data-state="revealed"] {
+  --shape: var(--good);
+}
+:is(.map-river, .map-mountain)[data-state="guess"] {
+  --shape: var(--bad);
+}
+.map-road[data-state="revealed"] {
+  stroke: var(--good);
+}
+.map-road[data-state="guess"] {
+  stroke: var(--bad);
+}
+:is(.map-river, .map-road):is([data-state="revealed"], [data-state="guess"]) {
+  stroke-width: 6px;
+}
+.map-mountain:is([data-state="revealed"], [data-state="guess"]) {
+  --filled: 60%;
+  stroke-width: 3px;
+}
+.map-nature-casing path:is([data-state="revealed"], [data-state="guess"]) {
+  stroke-width: 10px;
+}
+:is(.map-river, .map-mountain, .map-road, .map-nature-casing path) {
+  transition: opacity 0.35s ease;
+}
+.map-svg:has([data-state="revealed"])
+  :is(.map-river, .map-mountain, .map-road, .map-nature-casing path):not(
+    [data-state="revealed"],
+    [data-state="guess"]
+  ) {
+  opacity: 0.35;
+}
+
+.map-city[data-kind="revealed"] .map-city-dot {
+  fill: var(--good);
+}
+.map-city[data-kind="revealed"] .map-city-ring {
+  stroke: var(--good);
+}
+.map-city[data-kind="guess"] .map-city-dot {
+  fill: var(--bad);
+}
+.map-city:is([data-kind="revealed"], [data-kind="guess"]) .map-city-label {
+  font-size: 13px;
+}
+
+/* The right place pulses a few times, then holds still. */
+:is(.map-river, .map-mountain, .map-road)[data-state="revealed"] {
+  animation: map-revealed-line 0.7s ease-in-out 3;
+}
+.map-region[data-state="revealed"] {
+  animation: map-revealed-area 0.7s ease-in-out 3;
+}
+
+@keyframes map-revealed-line {
+  50% {
+    stroke: var(--foreground);
+  }
+}
+@keyframes map-revealed-area {
+  50% {
+    fill: light-dark(#6ee7b7, #a7f3d0);
+  }
+}

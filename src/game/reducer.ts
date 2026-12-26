@@ -1,5 +1,6 @@
 import { cities, cityById, pinDistanceKm } from "~/data/cities";
-import { stations } from "~/data/metro";
+import { lines, stations } from "~/data/metro";
+import { mountains, rivers } from "~/data/nature";
 import { matchPlate } from "~/data/plates";
 import { regionsFor } from "~/data/regions";
 import { matchRegions } from "~/lib/names";
@@ -25,28 +26,23 @@ import {
   widen,
 } from "./engine";
 import { RAIL_LINES } from "~/data/rail-lines";
-import { roadsFor, trainStations } from "~/data/transport";
+import { roadById, roadsFor, trainStations } from "~/data/transport";
 import type { BestRecord, GameKind, GameState, Point, Route, Settings } from "./state";
 import { compareBest, keepsBest } from "./records";
 import type { SavedRun } from "./saved-run";
-import { toggleProvince, toggleRailway } from "./setup";
+import { toggleLine, toggleProvince, toggleRailway, toggleRoads } from "./setup";
 
 /**
- * How long a missed answer stays on screen before the next question.
+ * How long a shown answer stays before the next question: the map moves to it, and it and the
+ * guess are worth a look.
  * @internal
  */
-export const REVEAL_MS = 2200;
-/** A pinned city stays longer: the pin, the city and the distance between them are worth a look. */
-const PIN_REVEAL_MS = 2800;
+export const REVEAL_MS = 2800;
 /** The map and the number settle a comparison at a glance when it was right. */
 const COMPARED_REVEAL_MS = 1600;
 
 function revealMs(state: GameState) {
   const { feedback, results } = state;
-  if (feedback?.kind === "pinned" || feedback?.kind === "estimated") {
-    return PIN_REVEAL_MS;
-  }
-
   const right = feedback?.regionId && results[feedback.regionId]?.correct;
   return feedback?.kind === "compared" && right ? COMPARED_REVEAL_MS : REVEAL_MS;
 }
@@ -113,6 +109,14 @@ function matchesFor(settings: Settings, text: string) {
 
   if (level === "trains") {
     return matchRegions(text, trainStations).map((station) => station.id);
+  }
+
+  if (level === "rivers") {
+    return matchRegions(text, rivers).map(({ id }) => id);
+  }
+
+  if (level === "mountains") {
+    return matchRegions(text, mountains).map(({ id }) => id);
   }
 
   if (level === "plates") {
@@ -184,6 +188,18 @@ function selectOnMap(state: GameState, regionId: string, now: number) {
   if (state.phase === "setup" && level === "trains") {
     const line = RAIL_LINES.find((id) => id === regionId);
     const change = line ? toggleRailway(state.settings, line) : {};
+    return { ...state, settings: { ...state.settings, ...change } };
+  }
+
+  if (state.phase === "setup" && level === "roads") {
+    const road = roadById(regionId);
+    const change = road ? toggleRoads(state.settings, road.kind) : {};
+    return { ...state, settings: { ...state.settings, ...change } };
+  }
+
+  if (state.phase === "setup" && level === "metro") {
+    const line = lines.find(({ id }) => id === regionId);
+    const change = line ? toggleLine(state.settings, line.id) : {};
     return { ...state, settings: { ...state.settings, ...change } };
   }
 

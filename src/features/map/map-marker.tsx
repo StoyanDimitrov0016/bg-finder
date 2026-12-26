@@ -15,6 +15,10 @@ function radiusOf({ kind }: MapPoint, people: number | null) {
     return Math.max(4, LARGEST_RADIUS * Math.sqrt(people / LARGEST));
   }
 
+  if (kind === "revealed" || kind === "guess") {
+    return 7;
+  }
+
   return kind === "city" ? 3 : 4.5;
 }
 
@@ -40,10 +44,11 @@ export function MapMarker({ point, people }: MapMarkerProps) {
   }
 
   const radius = radiusOf(point, people);
+  const ringed = point.kind === "answer" || point.kind === "revealed";
 
   return (
     <g className="map-city" data-kind={point.kind} style={{ transform }}>
-      {point.kind === "answer" && <circle className="map-city-ring" r={14} />}
+      {ringed && <circle className="map-city-ring" r={14} />}
       <circle className="map-city-dot" r={radius} />
     </g>
   );

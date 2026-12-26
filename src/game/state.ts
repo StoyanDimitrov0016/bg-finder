@@ -29,7 +29,7 @@ export type GameKind = "free" | "practice" | "daily";
 
 export type Point = [number, number];
 
-/** The metro's map: "drawn" (a plain dark map with the main roads) or dimmed satellite imagery. */
+/** The map under the metro: drawn, or from space. */
 export type MetroStyle = "drawn" | "satellite";
 
 export interface Settings {
@@ -136,6 +136,8 @@ export interface GameState {
   tries: number;
   /** Pinned city rounds: the towns' dots are on the map, and the pin snaps to them. */
   townsShown: boolean;
+  /** The last wrong place picked for this question: it stays marked until the next one. */
+  guess: string | null;
   /** True while the answer is shown after a miss; input is ignored until `next`. */
   revealing: boolean;
   results: Record<string, Result>;
@@ -185,6 +187,7 @@ export function initialState(settings: Settings): GameState {
     index: 0,
     tries: 0,
     townsShown: false,
+    guess: null,
     revealing: false,
     results: {},
     feedback: null,

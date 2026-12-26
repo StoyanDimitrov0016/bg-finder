@@ -23,6 +23,9 @@ const LOOKS: Partial<Record<RegionState, Look>> = {
   target: { options: filled(PALETTE.fair), radius: 7.5, className: "map-metro-target" },
   found: { options: filled(PALETTE.good), radius: 6 },
   missed: { options: filled(PALETTE.bad), radius: 6 },
+  // After a miss: the right station, and the wrong one picked.
+  revealed: { options: filled(PALETTE.good), radius: 8.5 },
+  guess: { options: filled(PALETTE.bad), radius: 8.5 },
   known: { options: filled(PALETTE.good), radius: 6 },
   learning: { options: filled(PALETTE.fair), radius: 6 },
   weak: { options: filled(PALETTE.bad), radius: 6 },

@@ -107,6 +107,7 @@ function finish(state: GameState, now: number, reason: GameState["endReason"]): 
     clockPending: false,
     endedAt: now,
     endReason: reason,
+    guess: null,
     revealing: false,
   };
 }
@@ -128,7 +129,7 @@ export function next(state: GameState, now: number): GameState {
     return finish({ ...state, index }, now, "complete");
   }
 
-  return { ...state, index, tries: 0, townsShown: false, revealing: false, pin: null };
+  return { ...state, index, tries: 0, townsShown: false, guess: null, revealing: false, pin: null };
 }
 
 function answerRight(state: GameState, target: string, now: number): GameState {
@@ -140,12 +141,13 @@ function answerRight(state: GameState, target: string, now: number): GameState {
 
 function answerWrong(state: GameState, target: string, regionId: string | null): GameState {
   const tries = state.tries + 1;
+  const guess = regionId ?? state.guess;
   const kind = regionId ? "wrong" : "unknown";
   if (tries < MAX_TRIES) {
-    return { ...state, tries, feedback: feedback(state, kind, regionId) };
+    return { ...state, tries, guess, feedback: feedback(state, kind, regionId) };
   }
 
-  return reveal({ ...state, tries }, target);
+  return reveal({ ...state, tries, guess }, target);
 }
 
 function reveal(state: GameState, target: string): GameState {

@@ -1,3 +1,4 @@
+import { placeById } from "~/data/places";
 import { regionById } from "~/data/regions";
 import { currentTarget } from "./engine";
 import type { GameState } from "./state";
@@ -31,9 +32,52 @@ export function scopeBox(provinceIds: string[]): Box | null {
   return boxes.length > 0 ? unionBox(boxes) : null;
 }
 
+function boxOf(id: string): Box | null {
+  const place = placeById(id);
+  if (place && "box" in place) {
+    return place.box;
+  }
+
+  return place && "point" in place ? [...place.point, ...place.point] : null;
+}
+
+/** The wrong place picked for this question, when the map has it. */
+function guessOf({ guess, regionIds }: GameState) {
+  return guess && regionIds.includes(guess) ? guess : null;
+}
+
+/** What a shown answer is about: the wrong place picked, if any, and the right one. */
+export function missedPlaces(state: GameState): string[] {
+  const places = state.revealing ? [guessOf(state), currentTarget(state)] : [];
+  return places.filter((id) => id !== null);
+}
+
+/** Where the camera shows both, so that a miss is easy to see from any zoom. */
+export function missBox(state: GameState): Box | null {
+  const boxes = missedPlaces(state)
+    .map(boxOf)
+    .filter((box) => box !== null);
+  return boxes.length > 0 ? contextBox(boxes) : null;
+}
+
+/** The places named on the map, the latest last: those answered, and the one just missed. */
+export function toldPlaces(state: GameState): string[] {
+  const latest = state.revealing ? missedPlaces(state) : [guessOf(state)];
+  const answered = Object.keys(state.results).filter((id) => !latest.includes(id));
+  return [...answered, ...latest].filter((id) => id !== null);
+}
+
 export function quizState(state: GameState, id: string, inPlay: Set<string>): RegionState {
   if (!inPlay.has(id)) {
     return "muted";
+  }
+
+  if (id === state.guess) {
+    return "guess";
+  }
+
+  if (state.revealing && currentTarget(state) === id) {
+    return "revealed";
   }
 
   const result = state.results[id];

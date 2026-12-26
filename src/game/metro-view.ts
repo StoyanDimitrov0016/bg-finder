@@ -3,7 +3,7 @@ import { currentTarget } from "./engine";
 import type { GameState } from "./state";
 import { routeStates } from "./route-view";
 import type { MapView, RegionState } from "./view";
-import { flashOf, quizState } from "./view-parts";
+import { flashOf, missedPlaces, quizState, toldPlaces } from "./view-parts";
 
 /** What the metro map shows: each station's state, which names are written, and what clicks do. */
 export interface MetroView {
@@ -19,8 +19,8 @@ export interface MetroView {
   picking: boolean;
   /** Changes when a new game starts, so the camera frames the network again. */
   frameKey: string;
-  /** "Name" rounds: the asked station, which the camera moves in on. */
-  focus: string | null;
+  /** The stations the camera moves to: the asked one in "name" rounds, and those of a miss. */
+  focus: string[];
 }
 
 export function metroView(state: GameState): MetroView {
@@ -28,12 +28,15 @@ export function metroView(state: GameState): MetroView {
   const ids = stations.map((station) => station.id);
   const inPlay = new Set(state.regionIds);
   const chosen = settings.lines;
+  const target = currentTarget(state);
+  const asked = target && settings.mode === "name" ? [target] : [];
+  const missed = missedPlaces(state);
   const base = {
     lines: chosen.length > 0 ? chosen : lines.map((line) => line.id),
     flash: flashOf(state),
     hoverNames: false,
     frameKey: `${phase === "setup"}:${state.seed}`,
-    focus: settings.mode === "name" ? currentTarget(state) : null,
+    focus: missed.length > 0 ? missed : asked,
   };
 
   if (phase === "setup") {
@@ -54,13 +57,6 @@ export function metroView(state: GameState): MetroView {
     states[id] = quizState(state, id, inPlay);
   }
 
-  const target = currentTarget(state);
-  const labels = Object.keys(state.results);
-  // After a miss the answer is written too; in "name" rounds the asked station stays unnamed.
-  if (state.revealing && target && !labels.includes(target)) {
-    labels.push(target);
-  }
-
   const picking = phase === "playing" && settings.mode === "find" && !state.revealing;
-  return { ...base, states, labels, picking };
+  return { ...base, states, labels: toldPlaces(state), picking };
 }
