@@ -1,14 +1,15 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Map as MapIcon, Satellite } from "lucide-react";
 import { useState } from "react";
 import { AttributionControl, MapContainer, ZoomControl } from "react-leaflet";
-import { stations } from "~/data/metro";
+import { type MetroLine, stations } from "~/data/metro";
 import { Imagery } from "~/features/satellite/map-parts";
+import { MissingImagery } from "~/features/satellite/missing-imagery";
+import { useImageryHealth } from "~/features/satellite/use-imagery-health";
 import type { MetroStyle } from "~/game/state";
 import type { MetroView } from "~/game/metro-view";
 import { type Lang, translator } from "~/lib/i18n";
-import { MapChip } from "~/ui/map-chip";
+import { StyleChip } from "./style-chip";
 import { FRAME_PADDING, MetroCamera } from "./metro-camera";
 import { MAX_BOUNDS, NETWORK } from "./metro-geometry";
 import { MetroLegend } from "./metro-legend";
@@ -23,6 +24,8 @@ interface MetroMapProps {
   onStyleChange: (style: MetroStyle) => void;
   /** A click snapped to this station ("find" rounds). */
   onPick: (stationId: string) => void;
+  /** A line pressed in the menu; null when its lines are not for choosing. */
+  onToggleLine: ((line: MetroLine) => void) | null;
 }
 
 /**
@@ -30,16 +33,25 @@ interface MetroMapProps {
  * station as a dot. In "find" rounds a click snaps to the nearest station (a ring shows which
  * one, before the click), so the answer is always a station, never a spot between two.
  */
-export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapProps) {
+export function MetroMap({
+  view,
+  lang,
+  style,
+  onStyleChange,
+  onPick,
+  onToggleLine,
+}: MetroMapProps) {
   // Drawn a whole screen past each edge, so a flight doesn't run off the end of the lines.
   const [renderer] = useState(() => L.svg({ padding: 1 }));
   const [snapped, setSnapped] = useState<string | null>(null);
   const t = translator(lang);
-  const other: MetroStyle = style === "drawn" ? "satellite" : "drawn";
+  // Without its images the satellite style is the drawn one.
+  const { missing, report } = useImageryHealth(style === "satellite");
+  const drawn = style === "drawn" || missing;
 
   return (
     <div
-      data-style={style}
+      data-style={drawn ? "drawn" : "satellite"}
       data-snapped={view.picking && snapped ? "" : undefined}
       className="map-metro-frame shadow-shade ring-border relative isolate size-full overflow-hidden rounded-2xl shadow-2xl ring-1 data-[style=satellite]:scheme-dark"
     >
@@ -56,9 +68,10 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
       >
         <AttributionControl prefix={false} />
         <ZoomControl position="bottomright" />
-        {style === "satellite" ? <Imagery className="map-metro-tiles" /> : <DrawnBackground />}
+        {style === "satellite" && <Imagery className="map-metro-tiles" report={report} />}
+        {drawn && <DrawnBackground />}
         <SofiaOutline />
-        <TrackLines lines={view.lines} />
+        <TrackLines lines={view.lines} onToggle={onToggleLine} />
         <StationDots view={view} lang={lang} />
         {view.picking && (
           <SnapPicker
@@ -71,13 +84,14 @@ export function MetroMap({ view, lang, style, onStyleChange, onPick }: MetroMapP
         <MetroCamera focus={view.focus} frameKey={view.frameKey} />
       </MapContainer>
 
-      <MetroLegend label={t("metroLines")} playing={view.lines} />
-      <MapChip
-        icon={other === "satellite" ? <Satellite /> : <MapIcon />}
-        onClick={() => onStyleChange(other)}
-      >
-        {other === "satellite" ? t("satelliteStyle") : t("drawnStyle")}
-      </MapChip>
+      <MetroLegend label={t("metroLines")} playing={view.lines} onToggle={onToggleLine} />
+      {missing ? (
+        <div className="pointer-events-none absolute top-3 left-3 z-1000">
+          <MissingImagery />
+        </div>
+      ) : (
+        <StyleChip style={style} onChange={onStyleChange} />
+      )}
     </div>
   );
 }

@@ -53,11 +53,17 @@ export function SofiaOutline() {
   );
 }
 
+interface TrackLinesProps {
+  lines: MetroLine[];
+  /** In the menu, a press adds or drops a line. */
+  onToggle: ((line: MetroLine) => void) | null;
+}
+
 /**
  * The four lines' track, faint where a line is not in play. From OpenStreetMap, whose license
  * asks for the credit.
  */
-export function TrackLines({ lines }: { lines: MetroLine[] }) {
+export function TrackLines({ lines, onToggle }: TrackLinesProps) {
   return (
     <LayerGroup attribution="© OpenStreetMap contributors">
       {TRACK.map((stroke) => (
@@ -67,12 +73,22 @@ export function TrackLines({ lines }: { lines: MetroLine[] }) {
           pathOptions={{
             color: stroke.color,
             weight: stroke.weight,
-            opacity: lines.includes(stroke.line) ? 0.95 : 0.15,
+            opacity: lines.includes(stroke.line) ? 0.95 : 0.4,
             lineCap: "round",
           }}
           interactive={false}
         />
       ))}
+      {/* The lines themselves are too thin for a finger. */}
+      {onToggle &&
+        TRACK.map((stroke) => (
+          <Polyline
+            key={`${stroke.key}-reach`}
+            positions={stroke.ways}
+            pathOptions={{ opacity: 0, weight: 22 }}
+            eventHandlers={{ click: () => onToggle(stroke.line) }}
+          />
+        ))}
     </LayerGroup>
   );
 }
@@ -86,7 +102,7 @@ interface StationDotsProps {
 export function StationDots({ view, lang }: StationDotsProps) {
   const flash = view.flash;
   const labels = new Set(view.labels);
-  useSettledMap(`${view.frameKey} ${view.focus ?? ""} ${flash?.nonce ?? ""}`);
+  useSettledMap(`${view.frameKey} ${view.focus.join(" ")} ${flash?.nonce ?? ""}`);
 
   return stations.map((station) => {
     const stationState = view.states[station.id] ?? "idle";

@@ -1,14 +1,16 @@
+import { ROAD_KINDS } from "~/data/road-kinds";
 import { roadById } from "~/data/transport";
 import { roadLine } from "~/data/transport-paths";
+import type { Point } from "~/game/state";
 import type { MapNetwork, MapView } from "~/game/view";
 import { labelsWithRoom } from "./label-room";
-import { nearestLine } from "./nearest";
+import { BOTH_HIT, nearestLine } from "./nearest";
 import { MapSign, SIGN_HEIGHT, signWidth } from "./map-sign";
 import { Railways } from "./railways";
 import { SnapPicker } from "./snap-picker";
 
 interface MapNetworkLinesProps {
-  network: MapNetwork;
+  network: Extract<MapNetwork, { kind: "roads" | "railways" }>;
   flash: MapView["flash"];
   /** Screen pixels for each map unit. */
   pixelsPerUnit: number;
@@ -30,7 +32,7 @@ interface RoadsProps extends Omit<MapNetworkLinesProps, "network"> {
   network: Extract<MapNetwork, { kind: "roads" }>;
 }
 
-const DRAWN_LAST = ["missed", "learning", "weak", "known", "found", "target"];
+const DRAWN_LAST = ["missed", "learning", "weak", "known", "found", "target", "guess", "revealed"];
 
 function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
   // Roads share stretches: an answered one lies over the others, and the one asked over all.
@@ -40,7 +42,28 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
       return road && line ? [{ road, line, state }] : [];
     })
     .toSorted((a, b) => DRAWN_LAST.indexOf(a.state) - DRAWN_LAST.indexOf(b.state));
-  const lines = roads.map(({ road, line }) => ({ id: road.id, stretches: line.stretches }));
+  const lines = roads.map(({ road, line }) => ({
+    id: road.id,
+    kind: road.kind,
+    stretches: line.stretches,
+  }));
+
+  /** In the menu no road is asked for: where several share the way, the widest is meant. */
+  function widestAt(at: Point, reach: number) {
+    for (const kind of ROAD_KINDS) {
+      const hit = nearestLine(
+        lines.filter((line) => line.kind === kind),
+        null,
+        at,
+        reach * BOTH_HIT,
+      );
+      if (hit) {
+        return hit;
+      }
+    }
+
+    return nearestLine(lines, null, at, reach);
+  }
 
   const signs = roads
     .filter(({ road }) => network.labels.includes(road.id))
@@ -74,7 +97,9 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
       </g>
       {network.picking && (
         <SnapPicker
-          nearest={(at, reach) => nearestLine(lines, network.asked, at, reach)}
+          nearest={(at, reach) =>
+            network.asked ? nearestLine(lines, network.asked, at, reach) : widestAt(at, reach)
+          }
           pixelsPerUnit={pixelsPerUnit}
           onPick={onSelect}
         />

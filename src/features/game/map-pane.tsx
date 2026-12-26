@@ -48,6 +48,11 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
               dispatch({ type: "settingsChanged", change: { metroStyle } })
             }
             onPick={(regionId) => dispatch({ type: "regionClicked", regionId, now: Date.now() })}
+            onToggleLine={
+              overview || locked || state.phase !== "setup"
+                ? null
+                : (regionId) => dispatch({ type: "mapSelected", regionId, now: Date.now() })
+            }
           />
         </Suspense>
       ) : (
