@@ -2,6 +2,13 @@
 
 export type Point = [number, number];
 
+/** The box around some points: minX, minY, maxX, maxY, in tenths of a map unit. */
+export function boxAround(points: Point[]) {
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)];
+  const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  return box.map((value) => Math.round(value * 10) / 10);
+}
+
 /**
  * A line as text: its first corner, then the step to each next one, in tenths of a map unit.
  * Steps are short numbers, so this is about half of what whole corners take.
@@ -88,4 +95,50 @@ export function createBorders(smallest: Point[][]) {
   }
 
   return { pack, stretches };
+}
+
+/**
+ * Joins lines that share an end into as few as possible. A town's streets come as thousands of
+ * short ways: in long lines they take half the room, and are quicker to draw.
+ */
+export function joinLines(lines: Point[][]): Point[][] {
+  const at = new Map<string, number[]>();
+  for (const [i, line] of lines.entries()) {
+    for (const end of [line[0], line.at(-1)]) {
+      const key = String(end);
+      at.set(key, [...(at.get(key) ?? []), i]);
+    }
+  }
+
+  const left = new Set(lines.keys());
+
+  /** Goes on from the last corner for as long as another line starts or ends there. */
+  function extend(line: Point[]) {
+    const end = String(line.at(-1));
+    const next = at.get(end)?.find((i) => left.has(i));
+    const other = next === undefined ? null : lines[next];
+    if (next === undefined || !other) {
+      return false;
+    }
+
+    left.delete(next);
+    line.push(...(String(other[0]) === end ? other : other.toReversed()).slice(1));
+    return true;
+  }
+
+  return [...lines.keys()].flatMap((i) => {
+    if (!left.delete(i)) {
+      return [];
+    }
+
+    const joined = [...(lines[i] ?? [])];
+    while (extend(joined)) {
+      // Each time one line longer.
+    }
+    joined.reverse();
+    while (extend(joined)) {
+      // The same from the other end.
+    }
+    return [joined];
+  });
 }

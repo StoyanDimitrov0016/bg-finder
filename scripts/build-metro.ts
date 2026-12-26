@@ -12,6 +12,7 @@
  * Run with `pnpm metro`.
  */
 import { writeFileSync } from "node:fs";
+import { joinLines, packLine } from "./lines.ts";
 import { readJson } from "./json.ts";
 import { OsmResponseSchema, WikidataMetroSchema } from "./raw-schemas.ts";
 
@@ -403,7 +404,14 @@ if (outer.length === 0) {
 
 background.outline = rings(outer).map((ring) => simplify(ring, 10).map(round));
 
-writeFileSync("src/data/metro-background.json", JSON.stringify(background));
+/** Lines as the country's map keeps them (scripts/lines.ts), in units of 0.0001 degrees. */
+const packed = Object.entries(background).map(([kind, pieces]) => {
+  const scaled = joinLines(pieces).map((line) =>
+    line.map(([lon, lat]): LonLat => [lon * 1e4, lat * 1e4]),
+  );
+  return [kind, scaled.map(packLine).join(",")];
+});
+writeFileSync("src/data/metro-background.json", JSON.stringify(Object.fromEntries(packed)));
 console.warn(`Track: ${shaped} segments shaped along OpenStreetMap, ${straight} straight`);
 const lonely = output.stations.filter((s) => s.neighbors.length === 0).map((s) => s.nameEn);
 console.warn(

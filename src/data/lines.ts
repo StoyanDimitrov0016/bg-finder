@@ -36,3 +36,25 @@ export function shapePath(rings: number[][], borders: string[][]) {
     })
     .join("");
 }
+
+/** A line of the map, in one or more stretches. */
+export interface MapLine {
+  /** The corners of each stretch. */
+  stretches: Array<Array<[number, number]>>;
+  path: string;
+  /** The middle of its longest stretch, where its name or sign stands. */
+  middle: [number, number];
+}
+
+function toPoint(corner: string): [number, number] {
+  const [x = 0, y = 0] = corner.split(" ").map(Number);
+  return [x, y];
+}
+
+export function lineOf(packed: string): MapLine {
+  const lines = readLines(packed);
+  const stretches = lines.map((line) => line.map(toPoint));
+  const longest = stretches.reduce((a, b) => (b.length > a.length ? b : a));
+  const middle = longest[Math.floor(longest.length / 2)] ?? [0, 0];
+  return { stretches, path: lines.map((line) => `M${line.join("L")}`).join(""), middle };
+}

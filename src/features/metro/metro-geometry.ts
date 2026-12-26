@@ -1,11 +1,19 @@
 import L from "leaflet";
 import background from "~/data/metro-background.json";
+import { lineOf } from "~/data/lines";
 import { type MetroLine, type Station, lineById, stations } from "~/data/metro";
 
 type LonLat = ArrayLike<number>;
 
 function toLatLngs(points: LonLat[]) {
   return points.map((point) => L.latLng(point[1] ?? 0, point[0] ?? 0));
+}
+
+/** Lines of the background, which the data keeps in units of 0.0001 degrees. */
+function toLines(packed: string) {
+  return lineOf(packed).stretches.map((line) => {
+    return line.map(([lon, lat]) => L.latLng(lat / 1e4, lon / 1e4));
+  });
 }
 
 const positions = new Map<string, L.LatLng>();
@@ -24,7 +32,7 @@ export function latLng({ id, lonLat }: Station) {
 export const NETWORK = L.latLngBounds(stations.map(latLng));
 
 /** The city's border: about the ring road, out to the districts under Vitosha (and an exclave). */
-export const OUTLINE = background.outline.map(toLatLngs);
+export const OUTLINE = toLines(background.outline);
 /** Panning stops a little past the border, so all of the city can be seen but little beyond. */
 export const MAX_BOUNDS = L.latLngBounds(OUTLINE.flat()).pad(0.1);
 /** The world with the city cut out: the drawn style darkens everything outside it. */
@@ -45,7 +53,7 @@ export const ROADS = (
   kind,
   colors,
   weight,
-  ways: background[kind].map(toLatLngs),
+  ways: toLines(background[kind]),
 }));
 
 function segmentKey(a: string, b: string) {
