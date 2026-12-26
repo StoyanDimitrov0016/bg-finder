@@ -4,6 +4,12 @@ export function button(page: Page, name: string | RegExp) {
   return page.getByRole("button", { name, exact: typeof name === "string" });
 }
 
+/** Picks from one of the menu's lists, such as the mode. */
+export async function choose(page: Page, list: string, option: string) {
+  await page.getByRole("combobox", { name: list }).click();
+  await page.getByRole("option", { name: option }).click();
+}
+
 /**
  * Lets a test move the game's time: the game reads only `Date.now`, which runs this far ahead.
  * (Playwright's own fake clock also holds back the panels' animations.) Call before `goto`.

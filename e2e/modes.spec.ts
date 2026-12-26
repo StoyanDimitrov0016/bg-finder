@@ -21,6 +21,8 @@ const NAMES: Record<Level, [string, string, string]> = {
   roads: ["A1", "E79", "6"],
   trains: ["Mezdra", "Plovdiv", "Karlovo"],
   metro: ["Serdika", "Vardar", "Orlov Most"],
+  rivers: ["Danube", "Iskar", "Maritsa"],
+  mountains: ["Rila", "Pirin", "Vitosha"],
 };
 
 async function type(page: Page, names: string[]) {
@@ -35,9 +37,9 @@ async function dropPin(page: Page) {
   await expect(page.locator(".map-pin")).toHaveCount(1);
 }
 
-/** A road is a line: the middle of its box may lie far from it. */
-async function clickRoads(page: Page) {
-  const roads = page.locator(".map-road");
+/** A road or a river is a line: the middle of its box may lie far from it. */
+async function clickLines(page: Page) {
+  const roads = page.locator(".map-road, .map-river");
   for (const nth of [0, 5, 9]) {
     const road = await roads.nth(nth).elementHandle();
     await road?.waitForElementState("stable");
@@ -58,6 +60,7 @@ async function clickRoads(page: Page) {
 const PLACES: Partial<Record<Level, string>> = {
   metro: '.map-metro path[d*="a"]',
   trains: ".map-city-dot",
+  mountains: ".map-mountain",
 };
 
 /** Three different places: right or wrong, the question is over after them. */
@@ -84,7 +87,7 @@ const ANSWER: Record<Mode, (page: Page, level: Level) => Promise<void>> = {
       return;
     }
 
-    await (level === "roads" ? clickRoads(page) : clickPlaces(page, level));
+    await (level === "roads" || level === "rivers" ? clickLines(page) : clickPlaces(page, level));
   },
   async both(page) {
     await dropPin(page);
@@ -116,6 +119,8 @@ const LEVELS: Level[] = [
   "roads",
   "trains",
   "metro",
+  "rivers",
+  "mountains",
 ];
 
 /** One grey pixel: the satellite's pictures, without asking their server for them. */

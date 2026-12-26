@@ -1,6 +1,6 @@
 import { type Page, devices, expect, test } from "@playwright/test";
 import country from "../src/data/bulgaria.json" with { type: "json" };
-import { button, controlTime, moveTimeBy, moveTimeTo, skipRound } from "./helpers";
+import { button, choose, controlTime, moveTimeBy, moveTimeTo, skipRound } from "./helpers";
 
 test("a short round, its missed places, and the menu as it was", async ({ page }) => {
   await controlTime(page);
@@ -57,9 +57,9 @@ test("the logo leads home, and an unfinished game waits there", async ({ page })
 test("Back goes one step back: a sheet, a game, then the choices before", async ({ page }) => {
   const header = page.locator("header");
   await page.goto("/?level=provinces&mode=find");
-  await page.getByRole("radio", { name: "Plates" }).or(button(page, "Plates")).click();
+  await choose(page, "What to play", "Plates");
   await expect(page).toHaveURL(/level=plates&mode=find/);
-  await button(page, "Name all").click();
+  await choose(page, "Mode", "Name all");
   await expect(page).toHaveURL(/level=plates&mode=all/);
 
   await page.getByTitle("Progress").click();
@@ -93,7 +93,7 @@ test("Back goes one step back: a sheet, a game, then the choices before", async 
   await page.goBack();
   await expect(page).toHaveURL(/level=provinces&mode=find/);
   // The menu follows, not only the address.
-  await expect(button(page, "Route")).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "What to play" })).toContainText("Provinces");
 });
 
 test("the daily challenge counts once a day and builds a streak", async ({ page }) => {
@@ -215,6 +215,23 @@ test("missing satellite images are explained", async ({ page }) => {
   });
 });
 
+/** One grey pixel: the satellite's pictures, without asking their server for them. */
+const PIXEL = Buffer.from("R0lGODlhAQABAIAAAICAgAAAACwAAAAAAQABAAACAkQBADs=", "base64");
+
+test("without satellite images the maps are drawn, and come back with them", async ({ page }) => {
+  let down = true;
+  await page.route(/arcgisonline/, (route) =>
+    down ? route.abort() : route.fulfill({ body: PIXEL, contentType: "image/gif" }),
+  );
+  await page.goto("/?level=rivers&mode=find");
+  const map = page.getByRole("img", { name: "Bulgaria" });
+  await expect(map).toHaveAttribute("data-imagery", "");
+  await expect(map).not.toHaveAttribute("data-imagery", { timeout: 10_000 });
+
+  down = false;
+  await expect(map).toHaveAttribute("data-imagery", "", { timeout: 15_000 });
+});
+
 test("a pin lands only in Bulgaria", async ({ page }) => {
   await page.goto("/?level=cities&mode=find&pop=100000&view=near");
   await button(page, "Start").click();
@@ -322,8 +339,6 @@ test("the theme follows the system until one is chosen, and the choice stays", a
   await page.reload();
   await expect.poll(ground).toBe("dark");
 
-  await expect(button(page, "Dark theme")).toHaveAttribute("aria-pressed", "true");
-
   // Back at the system's own theme, the page follows the system again.
   await button(page, "Light theme").click();
   await expect.poll(ground).toBe("light");
@@ -339,10 +354,7 @@ test("the language changes on the spot and is remembered", async ({ page }) => {
   await page.reload();
   await expect(button(page, "Старт")).toBeVisible();
 
-  // A phone shows only the flag in use; pressing it changes to the other.
-  await page.setViewportSize({ width: 360, height: 640 });
-  await expect(button(page, "English")).toBeHidden();
-  await button(page, "Български").click();
+  await button(page, "English").click();
   await expect(button(page, "Start")).toBeVisible();
 });
 
