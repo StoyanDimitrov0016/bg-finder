@@ -21,7 +21,8 @@
  *   scripts/fetch-city-centers.ts.
  *
  * and src/data/transport.json with transport-paths.json, the roads and railways on the same map
- * (scripts/transport.ts).
+ * (scripts/transport.ts), and src/data/nature.json with nature-paths.json, the rivers and
+ * mountains (scripts/nature.ts).
  *
  * Run with `pnpm map`.
  */
@@ -34,6 +35,7 @@ import { z } from "zod";
 import { AreaCollectionSchema, AreaFeatureSchema, readJson } from "./json.ts";
 import { createBorders, packLine } from "./lines.ts";
 import { PopulationSchema } from "./raw-schemas.ts";
+import { buildNature } from "./nature.ts";
 import { buildTransport } from "./transport.ts";
 
 type Position = [number, number];
@@ -528,6 +530,10 @@ writeFileSync("src/data/bulgaria.json", JSON.stringify(map));
 const transport = buildTransport((lonLat) => project(lonLat));
 writeFileSync("src/data/transport.json", JSON.stringify(transport.places));
 writeFileSync("src/data/transport-paths.json", JSON.stringify(transport.paths));
+
+const nature = buildNature((lonLat) => project(lonLat), outlineGeometry);
+writeFileSync("src/data/nature.json", JSON.stringify(nature.places));
+writeFileSync("src/data/nature-paths.json", JSON.stringify(nature.paths));
 const size = Math.round(JSON.stringify(map).length / 1024);
 console.warn(
   `Wrote ${map.provinces.length} provinces, ${map.municipalities.length} municipalities and ` +

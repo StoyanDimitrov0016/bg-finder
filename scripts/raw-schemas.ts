@@ -67,3 +67,12 @@ export const TransportSchema = z.object({
   rails: z.array(z.array(LonLatPointSchema)),
   stations: z.array(z.object({ name: z.string(), lonLat: LonLatPointSchema })),
 });
+
+/** data/raw/osm-nature.json, from scripts/fetch-nature.ts. */
+export const NatureSchema = z.object({
+  date: z.string(),
+  /** Every river's ways, by its name. */
+  rivers: z.record(z.string(), z.array(z.array(LonLatPointSchema))),
+  /** The outer rings of an area, by its relation. */
+  areas: z.record(z.string(), z.array(z.array(LonLatPointSchema))),
+});

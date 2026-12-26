@@ -1,0 +1,385 @@
+{
+  "rivers": [
+    {
+      "id": "river-danube",
+      "nameBg": "Дунав",
+      "nameEn": "Danube",
+      "box": [74.5, 10.7, 779.3, 144.4]
+    },
+    {
+      "id": "river-iskar",
+      "nameBg": "Искър",
+      "nameEn": "Iskar",
+      "box": [170.3, 118.6, 345.7, 437.2]
+    },
+    {
+      "id": "river-tundzha",
+      "nameBg": "Тунджа",
+      "nameEn": "Tundzha",
+      "box": [423.4, 342.2, 680.6, 519.2]
+    },
+    {
+      "id": "river-maritsa",
+      "nameBg": "Марица",
+      "nameEn": "Maritsa",
+      "box": [208.6, 419.6, 623.5, 544.6]
+    },
+    {
+      "id": "river-struma",
+      "nameBg": "Струма",
+      "nameEn": "Struma",
+      "box": [64.3, 355, 163.5, 621.9]
+    },
+    {
+      "id": "river-yantra",
+      "nameBg": "Янтра",
+      "nameEn": "Yantra",
+      "box": [477.3, 138.9, 561, 325.7]
+    },
+    { "id": "river-arda", "nameBg": "Арда", "nameEn": "Arda", "box": [364.5, 556.3, 611.3, 610.9] },
+    { "id": "river-osam", "nameBg": "Осъм", "nameEn": "Osam", "box": [378.2, 125.2, 458.3, 296.2] },
+    {
+      "id": "river-rositsa",
+      "nameBg": "Росица",
+      "nameEn": "Rositsa",
+      "box": [437, 223.8, 539.5, 318.5]
+    },
+    {
+      "id": "river-kamchia",
+      "nameBg": "Камчия",
+      "nameEn": "Kamchia",
+      "box": [628.4, 231.2, 879.9, 283.8]
+    },
+    {
+      "id": "river-luda-kamchia",
+      "nameBg": "Луда Камчия",
+      "nameEn": "Luda Kamchia",
+      "box": [618.8, 262.8, 810.1, 326.6]
+    },
+    { "id": "river-skat", "nameBg": "Скът", "nameEn": "Skat", "box": [215.9, 120.2, 269, 220.3] },
+    { "id": "river-vit", "nameBg": "Вит", "nameEn": "Vit", "box": [301, 129.7, 390.6, 289] },
+    {
+      "id": "river-ogosta",
+      "nameBg": "Огоста",
+      "nameEn": "Ogosta",
+      "box": [93.7, 115, 258.2, 191.2]
+    },
+    {
+      "id": "river-mesta",
+      "nameBg": "Места",
+      "nameEn": "Mesta",
+      "box": [201.3, 479.6, 270.8, 602]
+    },
+    {
+      "id": "river-topolnitsa",
+      "nameBg": "Тополница",
+      "nameEn": "Topolnitsa",
+      "box": [268.9, 338.3, 330.3, 449]
+    },
+    {
+      "id": "river-veleka",
+      "nameBg": "Велека",
+      "nameEn": "Veleka",
+      "box": [797.4, 462.2, 899.1, 482.2]
+    },
+    {
+      "id": "river-sazliyka",
+      "nameBg": "Сазлийка",
+      "nameEn": "Sazliyka",
+      "box": [503.1, 393.1, 577.8, 483.2]
+    },
+    {
+      "id": "river-stryama",
+      "nameBg": "Стряма",
+      "nameEn": "Stryama",
+      "box": [340.2, 339.5, 418.3, 455.9]
+    },
+    { "id": "river-lom", "nameBg": "Лом", "nameEn": "Lom", "box": [77.2, 93, 160.6, 175.1] },
+    {
+      "id": "river-rusenski-lom",
+      "nameBg": "Русенски Лом",
+      "nameEn": "Rusenski Lom",
+      "box": [572.3, 97.4, 584.3, 130.1]
+    },
+    {
+      "id": "river-beli-lom",
+      "nameBg": "Бели Лом",
+      "nameEn": "Beli Lom",
+      "box": [584.3, 129.9, 681.5, 168.9]
+    },
+    {
+      "id": "river-cherni-lom",
+      "nameBg": "Черни Лом",
+      "nameEn": "Cherni Lom",
+      "box": [575.7, 130.1, 631, 216.7]
+    },
+    {
+      "id": "river-dospat",
+      "nameBg": "Доспат",
+      "nameEn": "Dospat",
+      "box": [237.7, 514.6, 297.7, 595.1]
+    },
+    {
+      "id": "river-chepelarska-reka",
+      "nameBg": "Чепеларска река",
+      "nameEn": "Chepelarska reka",
+      "box": [377.3, 456.3, 412.4, 560.1]
+    },
+    { "id": "river-vacha", "nameBg": "Въча", "nameEn": "Vacha", "box": [324.7, 458, 367.5, 558.7] },
+    {
+      "id": "river-varbitsa",
+      "nameBg": "Върбица",
+      "nameEn": "Varbitsa",
+      "box": [443.1, 571.1, 499.2, 628.8]
+    },
+    {
+      "id": "river-chepinska",
+      "nameBg": "Чепинска",
+      "nameEn": "Chepinska",
+      "box": [263.9, 441.6, 301.5, 491.1]
+    },
+    {
+      "id": "river-mochuritsa",
+      "nameBg": "Мочурица",
+      "nameEn": "Mochuritsa",
+      "box": [667.7, 327.4, 729.4, 381]
+    },
+    {
+      "id": "river-tsibritsa",
+      "nameBg": "Цибрица",
+      "nameEn": "Tsibritsa",
+      "box": [119.5, 99.7, 203.5, 163.9]
+    },
+    {
+      "id": "river-provadiyska-reka",
+      "nameBg": "Провадийска река",
+      "nameEn": "Provadiyska reka",
+      "box": [775.3, 211.7, 843.2, 256.3]
+    },
+    {
+      "id": "river-strumeshnitsa",
+      "nameBg": "Струмешница",
+      "nameEn": "Strumeshnitsa",
+      "box": [102.3, 604.5, 152.8, 615.3]
+    },
+    {
+      "id": "river-nishava",
+      "nameBg": "Нишава",
+      "nameEn": "Nishava",
+      "box": [91.1, 264.2, 127.6, 273.2]
+    },
+    {
+      "id": "river-ropotamo",
+      "nameBg": "Ропотамо",
+      "nameEn": "Ropotamo",
+      "box": [830.1, 414.3, 863.4, 425.2]
+    },
+    {
+      "id": "river-rilska-reka",
+      "nameBg": "Рилска река",
+      "nameEn": "Rilska reka",
+      "box": [115.8, 453.9, 173.8, 472.1]
+    }
+  ],
+  "mountains": [
+    { "id": "mountain-ruy", "nameBg": "Руй", "nameEn": "Ruy", "box": [37.9, 292.1, 63, 305.3] },
+    {
+      "id": "mountain-zavalska-planina",
+      "nameBg": "Завалска планина",
+      "nameEn": "Zavalska Planina",
+      "box": [67.7, 293.5, 99.9, 324.3]
+    },
+    {
+      "id": "mountain-viskyar",
+      "nameBg": "Вискяр",
+      "nameEn": "Viskyar",
+      "box": [88.7, 295.7, 131, 335.8]
+    },
+    {
+      "id": "mountain-golo-bardo",
+      "nameBg": "Голо бърдо",
+      "nameEn": "Golo Bardo",
+      "box": [106, 358.6, 136.3, 381]
+    },
+    {
+      "id": "mountain-zemenska-planina",
+      "nameBg": "Земенска планина",
+      "nameEn": "Zemenska Planina",
+      "box": [46.6, 369.4, 72, 403.3]
+    },
+    {
+      "id": "mountain-milevska-planina",
+      "nameBg": "Милевска планина",
+      "nameEn": "Milevska Planina",
+      "box": [26.7, 352.2, 37.4, 370.2]
+    },
+    {
+      "id": "mountain-karvav-kamak",
+      "nameBg": "Кървав камък",
+      "nameEn": "Karvav Kamak",
+      "box": [29, 325.7, 49.8, 363.9]
+    },
+    {
+      "id": "mountain-lisets",
+      "nameBg": "Лисец",
+      "nameEn": "Lisets",
+      "box": [34.5, 408.2, 57, 427.2]
+    },
+    {
+      "id": "mountain-chudinska-planina",
+      "nameBg": "Чудинска планина",
+      "nameEn": "Chudinska Planina",
+      "box": [13.4, 393.6, 56.1, 417.2]
+    },
+    {
+      "id": "mountain-lyubash",
+      "nameBg": "Любаш",
+      "nameEn": "Lyubash",
+      "box": [66.8, 319, 86.5, 347.4]
+    },
+    {
+      "id": "mountain-lozenska-planina",
+      "nameBg": "Лозенска планина",
+      "nameEn": "Lozenska Planina",
+      "box": [181.7, 355.6, 214.7, 373]
+    },
+    {
+      "id": "mountain-lyulin",
+      "nameBg": "Люлин",
+      "nameEn": "Lyulin",
+      "box": [135.6, 339.4, 149.2, 350.2]
+    },
+    {
+      "id": "mountain-slavyanka",
+      "nameBg": "Славянка",
+      "nameEn": "Slavyanka",
+      "box": [201, 609.8, 213.3, 620.5]
+    },
+    {
+      "id": "mountain-plana",
+      "nameBg": "Плана",
+      "nameEn": "Plana",
+      "box": [165.7, 361.3, 197.5, 407.3]
+    },
+    {
+      "id": "mountain-verila",
+      "nameBg": "Верила",
+      "nameEn": "Verila",
+      "box": [132.2, 390.2, 176, 417]
+    },
+    {
+      "id": "mountain-vitosha",
+      "nameBg": "Витоша",
+      "nameEn": "Vitosha",
+      "box": [137.7, 347.2, 172.3, 392.2]
+    },
+    {
+      "id": "mountain-konyavska-planina",
+      "nameBg": "Конявска планина",
+      "nameEn": "Konyavska Planina",
+      "box": [66.3, 379, 123.8, 414.7]
+    },
+    {
+      "id": "mountain-belasitsa",
+      "nameBg": "Беласица",
+      "nameEn": "Belasitsa",
+      "box": [102.3, 613, 151.7, 631]
+    },
+    {
+      "id": "mountain-ograzhden",
+      "nameBg": "Огражден",
+      "nameEn": "Ograzhden",
+      "box": [104, 579.2, 143.2, 610.9]
+    },
+    {
+      "id": "mountain-maleshevska-planina",
+      "nameBg": "Малешевска планина",
+      "nameEn": "Maleshevska Planina",
+      "box": [103.5, 521.6, 143.6, 585.6]
+    },
+    {
+      "id": "mountain-vlahina",
+      "nameBg": "Влахина",
+      "nameEn": "Vlahina",
+      "box": [65.9, 437.8, 124.8, 525.3]
+    },
+    {
+      "id": "mountain-osogovo",
+      "nameBg": "Осогово",
+      "nameEn": "Osogovo",
+      "box": [28, 427.3, 91.9, 470.1]
+    },
+    {
+      "id": "mountain-sakar",
+      "nameBg": "Сакар",
+      "nameEn": "Sakar",
+      "box": [605.4, 446.4, 679.9, 538.8]
+    },
+    {
+      "id": "mountain-strandzha",
+      "nameBg": "Странджа",
+      "nameEn": "Strandzha",
+      "box": [736.8, 403.5, 908.6, 504.9]
+    },
+    {
+      "id": "mountain-ihtimanska-sredna-gora",
+      "nameBg": "Ихтиманска Средна гора",
+      "nameEn": "Ihtimanska Sredna Gora",
+      "box": [180.1, 353, 279.8, 441.2]
+    },
+    {
+      "id": "mountain-sashtinska-sredna-gora",
+      "nameBg": "Същинска Средна гора",
+      "nameEn": "Sashtinska Sredna Gora",
+      "box": [269.8, 335.6, 398.9, 416.2]
+    },
+    {
+      "id": "mountain-sarnena-gora",
+      "nameBg": "Сърнена гора",
+      "nameEn": "Sarnena Gora",
+      "box": [407.1, 360.6, 608.7, 432.2]
+    },
+    {
+      "id": "mountain-pirin",
+      "nameBg": "Пирин",
+      "nameEn": "Pirin",
+      "box": [128.8, 500.8, 270.3, 620.7]
+    },
+    {
+      "id": "mountain-rila",
+      "nameBg": "Рила",
+      "nameEn": "Rila",
+      "box": [120.7, 412.8, 271.5, 513.2]
+    },
+    {
+      "id": "mountain-western-rhodopes",
+      "nameBg": "Западни Родопи",
+      "nameEn": "Western Rhodopes",
+      "box": [201.3, 443, 466.2, 629.5]
+    },
+    {
+      "id": "mountain-eastern-rhodopes",
+      "nameBg": "Източни Родопи",
+      "nameEn": "Eastern Rhodopes",
+      "box": [415.4, 491.5, 619.8, 653.5]
+    },
+    {
+      "id": "mountain-western-stara-planina",
+      "nameBg": "Западна Стара планина",
+      "nameEn": "Western Stara Planina",
+      "box": [21.3, 94.6, 288.2, 340.9]
+    },
+    {
+      "id": "mountain-central-stara-planina",
+      "nameBg": "Средна Стара планина",
+      "nameEn": "Central Stara Planina",
+      "box": [270.5, 254.6, 623.9, 360.4]
+    },
+    {
+      "id": "mountain-eastern-stara-planina",
+      "nameBg": "Източна Стара планина",
+      "nameEn": "Eastern Stara Planina",
+      "box": [608.8, 255.3, 880.7, 349.1]
+    }
+  ]
+}
