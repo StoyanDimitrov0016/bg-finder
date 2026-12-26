@@ -69,7 +69,7 @@ interface ToggleProps extends ComponentProps<"button"> {
 }
 
 /** A switch on its own: on or off, whatever the ones beside it are. */
-export function Toggle({ pressed, onPressedChange, className = "", ...props }: ToggleProps) {
+function Toggle({ pressed, onPressedChange, className = "", ...props }: ToggleProps) {
   return (
     <button
       type="button"

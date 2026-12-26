@@ -35,6 +35,8 @@ const MODE_HINTS: Record<Level, Partial<Record<Mode, MessageKey>>> = {
   roads: { find: "roadFindHint", name: "roadNameHint" },
   trains: STATION_HINTS,
   metro: STATION_HINTS,
+  rivers: { find: "natureFindHint", name: "riverNameHint", all: "modeAllHint" },
+  mountains: { find: "natureFindHint", name: "mountainNameHint", all: "modeAllHint" },
 };
 
 /** Each mode's name, as a key of the interface strings. */
@@ -48,10 +50,7 @@ export const MODE_TITLES = {
   estimate: "modeEstimate",
 } as const satisfies Record<Mode, MessageKey>;
 
-/** The same on the menu's cards, where one stands for both games about people. */
-export const CARD_TITLES = { ...MODE_TITLES, compare: "modePeople" } as const;
-
-/** The hint for a mode on a level, as the menu writes it under the cards. */
+/** The hint for a mode on a level, as the menu's list writes it under its name. */
 export function modeHint(level: Level, mode: Mode, t: Translate) {
   const key = MODE_HINTS[level][mode];
   return key ? t(key) : "";

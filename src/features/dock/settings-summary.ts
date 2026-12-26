@@ -6,7 +6,7 @@ import type { Lang, Translate } from "~/lib/i18n";
 import { MODE_TITLES } from "./mode-hints";
 
 /** The chosen provinces: the one by name, several by how many. */
-export function provincesLabel({ provinces }: Settings, lang: Lang, t: Translate) {
+function provincesLabel({ provinces }: Settings, lang: Lang, t: Translate) {
   const only = provinces.length === 1 && provinces[0] ? regionById(provinces[0]) : null;
   if (only) {
     return t("onePicked", { name: regionName(only, lang) });

@@ -3,7 +3,7 @@ import { PlayPanel } from "~/features/dock/play-panel";
 import { QuizResult } from "~/features/dock/result-panel";
 import { RouteResult } from "~/features/dock/route-result";
 import { describeGame } from "~/features/dock/settings-summary";
-import { GamePicker } from "~/features/dock/setup-panel";
+import { GameBar } from "~/features/dock/game-bar";
 import { useGame } from "~/game/game-context";
 import { routeOutcome } from "~/game/scoreboard";
 import { canStart } from "~/game/setup";
@@ -106,13 +106,12 @@ function HostLobby({ onLeave }: LeaveProps) {
   const company = here > 1;
 
   return (
-    <div className="flex flex-col gap-3">
-      <GamePicker />
+    <GameBar>
       {company ? (
         <Button
           onClick={() => send({ type: "start", settings })}
           disabled={!online || !canStart(settings)}
-          size="lg"
+          className="h-11 flex-1 px-6 text-base"
         >
           <Play className="fill-current" />
           {t("startForAll")}
@@ -121,17 +120,17 @@ function HostLobby({ onLeave }: LeaveProps) {
           </span>
         </Button>
       ) : (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-1 items-center gap-3">
           <p className="text-foreground/85 min-w-0 flex-1 text-sm text-balance">
             {t("needCompany")}
           </p>
-          <Button onClick={onLeave} variant="outline" size="lg">
+          <Button onClick={onLeave} variant="outline" className="h-11">
             <LogOut />
             {t("playSolo")}
           </Button>
         </div>
       )}
-    </div>
+    </GameBar>
   );
 }
 

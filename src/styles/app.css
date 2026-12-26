@@ -6,8 +6,10 @@
 @import "./map.css";
 @import "./map-pins.css";
 @import "./map-network.css";
+@import "./map-nature.css";
 @import "./leaflet.css";
 @import "./people-scale.css";
+@import "./map-miss.css";
 
 /*
  * The palette. Each colour is a pair, for the light and the dark theme: `light-dark()` picks one
@@ -48,7 +50,6 @@
   /* Behind typed text. */
   --field: light-dark(#f3f7fa, #080f1c);
   /* The chosen option in a row of them. */
-  --selected: light-dark(#ffffff, #2a3850);
   --shade: light-dark(rgb(30 58 95 / 0.18), rgb(0 0 0 / 0.5));
   /*
    * A route's two ends. Good and bad mean right and wrong everywhere else (found, missed, on
@@ -104,7 +105,6 @@
   --color-fair: var(--fair);
   --color-bad: var(--bad);
   --color-field: var(--field);
-  --color-selected: var(--selected);
   --color-shade: var(--shade);
   --color-route-start: var(--route-start);
   --color-route-end: var(--route-end);

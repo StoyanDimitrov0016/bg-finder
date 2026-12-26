@@ -19,7 +19,7 @@ export function Dock({ panelKey, ref, children }: DockProps) {
         ref={ref}
         layout
         transition={{ type: "spring", stiffness: 380, damping: 34 }}
-        className="border-border bg-card/80 shadow-shade @container pointer-events-auto w-full max-w-xl overflow-hidden rounded-3xl border p-3 shadow-2xl backdrop-blur-xl sm:p-4"
+        className="border-border bg-card/80 shadow-shade @container pointer-events-auto w-full max-w-xl overflow-hidden rounded-3xl border p-3 shadow-2xl backdrop-blur-xl has-data-bar:max-w-5xl has-data-bar:rounded-2xl has-data-bar:p-2.5 sm:p-4"
       >
         <AnimatePresence mode="popLayout" initial={false}>
           <Panel key={panelKey}>{children}</Panel>
