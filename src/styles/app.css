@@ -6,6 +6,7 @@
 @import "./map.css";
 @import "./map-pins.css";
 @import "./leaflet.css";
+@import "./people-scale.css";
 
 /*
  * The palette. Each colour is a pair, for the light and the dark theme: `light-dark()` picks one
@@ -54,6 +55,13 @@
    */
   --route-start: light-dark(#0284c7, #38bdf8);
   --route-end: light-dark(#7c3aed, #a78bfa);
+  /* How many people live there, from few to many: one blue, deeper on a light map and brighter
+     on a dark one. */
+  --people-1: light-dark(#cce3fd, #0f4a96);
+  --people-2: light-dark(#84b9f3, #1b64be);
+  --people-3: light-dark(#338ced, #338ced);
+  --people-4: light-dark(#1b64be, #84b9f3);
+  --people-5: light-dark(#0e3d7e, #cce3fd);
 }
 
 :root[data-theme="light"] {

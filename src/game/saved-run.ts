@@ -7,6 +7,7 @@ const ResultSchema = z.object({
   tries: z.number(),
   distanceKm: z.number().exactOptional(),
   points: z.number().exactOptional(),
+  guess: z.number().exactOptional(),
 });
 
 /** How far a player got in a dealt game: with its settings and seed, enough to go on after a reload. */

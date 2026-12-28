@@ -1,9 +1,10 @@
-import { placeName } from "~/data/places";
+import { placeName, populationOf } from "~/data/places";
 import { plateLabel } from "~/data/plates";
-import { type GameState, PIN_RADIUS_KM, type Route } from "~/game/state";
+import { type FeedbackKind, type GameState, PIN_RADIUS_KM, type Route } from "~/game/state";
 import { routeFit } from "~/game/graph";
 import { GameStateError } from "~/game/game.errors";
 import type { Lang, Translate } from "~/lib/i18n";
+import { formatNumber } from "~/lib/numbers";
 
 export interface FeedbackLine {
   tone: "good" | "bad" | "info" | "muted";
@@ -12,6 +13,9 @@ export interface FeedbackLine {
   sticky: boolean;
   nonce: number;
 }
+
+/** What shows an answer, until the next question. */
+const REVEALS = new Set<FeedbackKind>(["pinned", "estimated", "compared", "reveal"]);
 
 /** A place's name, as messages show it: with its plate code when playing plates. */
 function nameOf(id: string | null, state: GameState, lang: Lang) {
@@ -72,13 +76,27 @@ export function feedbackLine(state: GameState, lang: Lang, t: Translate): Feedba
   const mode = state.settings.mode;
 
   // A shown answer belongs to its round: once the next one starts, the line goes.
-  const shownAnswer = feedback.kind === "pinned" || feedback.kind === "reveal";
+  const shownAnswer = REVEALS.has(feedback.kind);
   if (shownAnswer && !state.revealing) {
     return null;
   }
 
   if (feedback.kind === "pinned") {
     return pinnedLine(state, lang, t, nonce);
+  }
+
+  if (feedback.kind === "estimated" && feedback.regionId) {
+    // The panel shows the real number, and the scale how far off the guess was.
+    const result = state.results[feedback.regionId];
+    const tone = result?.correct ? "good" : "info";
+    return { tone, text: `+${result?.points ?? 0}`, sticky: true, nonce };
+  }
+
+  if (feedback.kind === "compared" && feedback.regionId) {
+    const right = state.results[feedback.regionId]?.correct;
+    const people = formatNumber(populationOf(feedback.regionId), lang);
+    const text = t("numberOf", { name, people });
+    return { tone: right ? "good" : "bad", text, sticky: true, nonce };
   }
 
   if (feedback.kind === "needPin") {
@@ -97,6 +115,10 @@ export function feedbackLine(state: GameState, lang: Lang, t: Translate): Feedba
       sticky: false,
       nonce,
     };
+  }
+
+  if (feedback.kind === "reveal" && mode === "estimate") {
+    return null;
   }
 
   if (feedback.kind === "reveal") {

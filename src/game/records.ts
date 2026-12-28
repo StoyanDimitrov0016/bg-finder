@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { summarize } from "./engine";
+import { asksPeople } from "./modes";
 import { roundOf } from "./setup";
 import type { BestRecord, BestResult, GameState, Settings } from "./state";
 import { readStored, writeStored } from "~/lib/storage";
@@ -20,7 +21,10 @@ export function recordKey(settings: Settings) {
     scope = settings.lines.join(".");
   }
   if (settings.level === "cities") {
-    scope = `${settings.minPopulation}:${settings.freeView ? "free" : "locked"}`;
+    const view = settings.freeView ? "free" : "locked";
+    scope = String(settings.minPopulation);
+    // How the satellite image moves says nothing about a game without one.
+    scope += asksPeople(settings.mode) ? "" : `:${view}`;
   }
 
   const key = `best:${settings.level}:${scope}:${settings.mode}:${settings.timeLimit ?? "free"}`;
@@ -41,9 +45,9 @@ export function saveBest(key: string, record: BestRecord) {
   writeStored(key, record);
 }
 
-/** Pinned city games are scored in points; the rest count right answers. */
-export function isScored(settings: Settings) {
-  return settings.level === "cities" && (settings.mode === "find" || settings.mode === "both");
+/** Pinned city games and estimates are scored in points; the rest count right answers. */
+export function isScored({ level, mode }: Settings) {
+  return mode === "estimate" || (level === "cities" && (mode === "find" || mode === "both"));
 }
 
 /** How a finished quiz compares with `previous`, the best played the same way before it. */

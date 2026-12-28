@@ -1,5 +1,5 @@
 import { regionById, regionName } from "~/data/regions";
-import { placeCount, roundOf, timeLimitsFor } from "~/game/setup";
+import { placeCount, questionCount, timeLimitsFor } from "~/game/setup";
 import type { Settings } from "~/game/state";
 import type { Lang, Translate } from "~/lib/i18n";
 import { MODE_TITLES } from "./mode-hints";
@@ -29,7 +29,9 @@ function areaLabel(settings: Settings, lang: Lang, t: Translate) {
 /** A game in a few words, for a room's guests, who can't see the host's menu. */
 export function describeGame(settings: Settings, lang: Lang, t: Translate) {
   const limit = timeLimitsFor(settings).length > 0 ? settings.timeLimit : null;
-  const round = roundOf(settings);
+  const asks = settings.mode !== "all" && settings.mode !== "route";
+  const questions = questionCount(settings);
+  const round = asks && questions < placeCount(settings) ? questions : null;
   return {
     title: `${t(settings.level)}: ${t(MODE_TITLES[settings.mode])}`,
     detail: [

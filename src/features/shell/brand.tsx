@@ -41,4 +41,4 @@ export function Brand({ compact = false, onHome = null }: BrandProps) {
 
 /** The header's frame: a strip that fades into the map below. */
 export const HEADER_ROW =
-  "flex h-14 items-center gap-3 bg-linear-to-b from-background via-background/80 to-transparent px-4";
+  "flex h-14 items-center gap-1.5 bg-linear-to-b from-background via-background/80 to-transparent px-3 sm:gap-3 sm:px-4";

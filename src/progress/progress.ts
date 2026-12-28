@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { type Summary, summarize } from "~/game/engine";
+import { asksPeople } from "~/game/modes";
 import { isScored } from "~/game/records";
 import type { GameState, Result } from "~/game/state";
 import type { Level } from "~/data/regions";
@@ -56,11 +57,11 @@ function gradeAfter(before: Grade | null, result: Result): Grade {
 }
 
 /**
- * What is known after an answer. "Name all" only adds what was named: the rest of the map is not
+ * What is known after an answer: where places are, so games about their people don't count. "Name all" only adds what was named: the rest of the map is not
  * unknown just because the time ran out or the player gave up.
  */
 export function learn(progress: Progress, previous: GameState, next: GameState): Progress {
-  if (previous.results === next.results || next.route) {
+  if (previous.results === next.results || next.route || asksPeople(next.settings.mode)) {
     return progress;
   }
 
@@ -83,7 +84,9 @@ const XP = {
   later: 5,
   /** Naming all from memory: each place. */
   named: 5,
-  /** A pinned city's points are divided by this. */
+  /** More or fewer: half of them are right by luck. */
+  compared: 5,
+  /** Points are divided by this. */
   pointsPer: 100,
   /** Each stop of a finished route. */
   stop: 10,
@@ -105,6 +108,10 @@ export function xpFor(state: GameState): number {
 
   if (state.settings.mode === "all") {
     return summary.correct * XP.named;
+  }
+
+  if (state.settings.mode === "compare") {
+    return bonus + summary.correct * XP.compared;
   }
 
   return bonus + summary.firstTry * XP.firstTry + (summary.correct - summary.firstTry) * XP.later;

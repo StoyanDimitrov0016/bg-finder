@@ -56,12 +56,14 @@ export function flashOf(state: GameState): MapView["flash"] {
 
 export const NO_POINTS: Pick<
   MapView,
-  "points" | "line" | "area" | "imagery" | "pinning" | "plates"
+  "points" | "pickable" | "line" | "area" | "imagery" | "pinning" | "plates" | "people"
 > = {
   points: [],
+  pickable: [],
   line: null,
   area: null,
   imagery: false,
   pinning: false,
   plates: {},
+  people: {},
 };

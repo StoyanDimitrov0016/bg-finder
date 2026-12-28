@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import {
+  ChartNoAxesColumn,
   Crosshair,
   ListChecks,
   MapPinned,
@@ -10,15 +11,16 @@ import {
 import type { ReactNode } from "react";
 import type { Mode } from "~/game/state";
 import { useChangeSettings, useGame } from "~/game/game-context";
-import { modesFor } from "~/game/modes";
+import { asksPeople, modesFor } from "~/game/modes";
 import { canRoute, modeChange } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
-import { MODE_TITLES, modeHint } from "./mode-hints";
+import { CARD_TITLES, modeHint } from "./mode-hints";
 import { ToggleGroup, ToggleGroupItem } from "~/ui/toggle-group";
 
 const GRID_COLUMNS: Record<number, string> = {
   3: "grid-cols-3",
   4: "grid-cols-4",
+  5: "grid-cols-5 gap-1.5 @md:gap-2",
 };
 
 const MODE_ICONS: Record<Mode, ReactNode> = {
@@ -27,24 +29,26 @@ const MODE_ICONS: Record<Mode, ReactNode> = {
   all: <ListChecks />,
   route: <Route />,
   both: <MapPinned />,
+  compare: <ChartNoAxesColumn />,
+  estimate: <ChartNoAxesColumn />,
 };
 
-/** The modes the level plays, as a row of cards. */
+/** The modes the level plays, as a row of cards. The two about people share one: the options tell. */
 export function ModeCards() {
   const { settings } = useGame();
   const change = useChangeSettings();
   const { t } = useLang();
   const { level, mode } = settings;
-  const modes = modesFor(level);
+  const cards = modesFor(level).filter((each) => each !== "estimate");
 
   return (
     <ToggleGroup
       label={t("mode")}
-      value={mode}
+      value={asksPeople(mode) ? "compare" : mode}
       onChange={(next) => next && change(modeChange(settings, next))}
-      className={cn("grid gap-2", GRID_COLUMNS[modes.length])}
+      className={cn("grid gap-2", GRID_COLUMNS[cards.length])}
     >
-      {modes.map((card) => (
+      {cards.map((card) => (
         <ToggleGroupItem
           key={card}
           value={card}
@@ -56,8 +60,8 @@ export function ModeCards() {
             {/* Cities are found by pin, not by clicking a shape. */}
             {level === "cities" && card === "find" ? <Crosshair /> : MODE_ICONS[card]}
           </span>
-          <span className="text-foreground max-w-full truncate text-sm font-semibold">
-            {t(MODE_TITLES[card])}
+          <span className="text-foreground max-w-full truncate text-xs font-semibold @sm:text-sm">
+            {t(CARD_TITLES[card])}
           </span>
         </ToggleGroupItem>
       ))}

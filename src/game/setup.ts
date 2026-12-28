@@ -1,8 +1,8 @@
 import { citiesFor } from "~/data/cities";
 import { type MetroLine, lines, stationsFor } from "~/data/metro";
 import { provinces, regionsFor } from "~/data/regions";
-import { modeOn } from "./modes";
-import { CITY_ROUND, type Mode, ROUND_SIZES, type Settings } from "./state";
+import { asksPeople, modeOn } from "./modes";
+import { CITY_ROUND, type Mode, PEOPLE_ROUND, ROUND_SIZES, type Settings } from "./state";
 
 type Level = Settings["level"];
 
@@ -62,6 +62,12 @@ export function roundOf(settings: Settings) {
 
 /** How many questions a game with these settings asks. */
 export function questionCount(settings: Settings) {
+  if (asksPeople(settings.mode)) {
+    // The first place of a comparison is only there to compare with.
+    const places = placeCount(settings) - (settings.mode === "compare" ? 1 : 0);
+    return Math.min(places, PEOPLE_ROUND);
+  }
+
   return roundOf(settings) ?? placeCount(settings);
 }
 
@@ -84,9 +90,13 @@ export function canRoute(settings: Settings) {
   return placeCount(settings) >= 4;
 }
 
-/** Whether these settings can be dealt: only a route can ask for more room than there is. */
+/** Whether these settings can be dealt: a route needs room, and a comparison two places. */
 export function canStart(settings: Settings) {
-  return settings.mode !== "route" || canRoute(settings);
+  if (settings.mode === "route") {
+    return canRoute(settings);
+  }
+
+  return questionCount(settings) > 0;
 }
 
 /** The time limits the menu offers for these settings: only "name all" has any. */
@@ -94,8 +104,9 @@ export function timeLimitsFor(settings: Settings) {
   return settings.mode === "all" ? TIME_LIMITS[settings.level] : [];
 }
 
-/** Cities: how many a game with these settings asks. */
+/** Cities: how many a game with these settings plays with. */
 function cityRoundSize(settings: Settings) {
   const count = citiesFor(settings.minPopulation).length;
-  return settings.mode === "all" ? count : Math.min(count, CITY_ROUND);
+  const whole = settings.mode === "all" || asksPeople(settings.mode);
+  return whole ? count : Math.min(count, CITY_ROUND);
 }

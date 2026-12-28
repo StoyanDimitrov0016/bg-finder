@@ -1,6 +1,8 @@
 import { pointInCountry } from "~/data/border";
 import { nearestCity } from "~/data/cities";
+import { populationOf } from "~/data/places";
 import { connects } from "./graph";
+import { closeness, isClose } from "./people";
 import type { SavedRun } from "./saved-run";
 import {
   type Point,
@@ -24,6 +26,8 @@ const PIN_POINTS = 1000;
 const PIN_FALLOFF_KM = 30;
 /** Points for the right name in "both" mode. */
 const NAME_POINTS = 500;
+/** Points for the exact number in "estimate". */
+const ESTIMATE_POINTS = 1000;
 /** Share of the points each hint costs. */
 const HINT_COST = 0.2;
 
@@ -33,6 +37,7 @@ interface StartOptions {
   menu: Settings | null;
   regionIds: string[];
   queue: string[];
+  anchor: string | null;
   now: number;
   seed: number;
   route: Route | null;
@@ -48,6 +53,7 @@ export function start(state: GameState, options: StartOptions): GameState {
     menu: options.menu,
     regionIds: options.regionIds,
     queue: options.queue,
+    anchor: options.anchor,
     startedAt: options.now,
     clockPending: options.countdown,
     feedback: state.feedback,
@@ -271,6 +277,52 @@ export function answerCity(state: GameState, answer: CityAnswer): GameState {
   };
 }
 
+/** "Compare": the place whose number is known, to judge the current one by. */
+export function comparedWith(state: GameState): string | null {
+  if (state.settings.mode !== "compare") {
+    return null;
+  }
+
+  return state.index === 0 ? state.anchor : (state.queue[state.index - 1] ?? null);
+}
+
+/** "Compare": the player picks the one of the two with more people. */
+export function compare(state: GameState, picked: string): GameState {
+  const target = currentTarget(state);
+  const known = comparedWith(state);
+  const pair = [target, known];
+  if (!target || !known || !pair.includes(picked) || state.revealing) {
+    return state;
+  }
+
+  const other = picked === target ? known : target;
+  const correct = populationOf(picked) >= populationOf(other);
+  return {
+    ...state,
+    results: { ...state.results, [target]: { correct, tries: 1 } },
+    revealing: true,
+    feedback: feedback(state, "compared", target),
+  };
+}
+
+/** "Estimate": scores the player's number by how close it is, and shows the real one. */
+export function estimate(state: GameState, guess: number): GameState {
+  const target = currentTarget(state);
+  if (!target || state.revealing || state.settings.mode !== "estimate") {
+    return state;
+  }
+
+  const actual = populationOf(target);
+  const points = Math.round(ESTIMATE_POINTS * closeness(guess, actual));
+  const result: Result = { correct: isClose(guess, actual), tries: 1, points, guess };
+  return {
+    ...state,
+    results: { ...state.results, [target]: result },
+    revealing: true,
+    feedback: feedback(state, "estimated", target),
+  };
+}
+
 /** "Name all" mode: marks the first not-yet-found region the answer names. */
 export function nameAny(state: GameState, matches: string[], now: number): GameState {
   if (state.phase !== "playing" || state.settings.mode !== "all" || state.clockPending) {
@@ -361,8 +413,9 @@ export interface Summary {
   total: number;
   elapsedMs: number;
   missed: string[];
-  /** Pinned city rounds only. */
+  /** In the games that score them. */
   points: number;
+  /** Pinned city rounds only. */
   averageKm: number | null;
 }
 

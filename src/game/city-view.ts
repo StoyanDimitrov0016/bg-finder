@@ -6,7 +6,7 @@ import { NO_POINTS, contextBox } from "./view-parts";
 
 /** Cities: the province map as a backdrop, with dots for the cities answered so far. */
 export function cityView(state: GameState): MapView {
-  const base: Omit<MapView, "points" | "line" | "area" | "imagery" | "pinning" | "plates"> = {
+  const base: Omit<MapView, keyof typeof NO_POINTS> = {
     interactive: "provinces",
     states: {},
     labels: [],
@@ -76,5 +76,16 @@ export function cityView(state: GameState): MapView {
       ])
     : null;
   const pinning = imagery && !state.revealing;
-  return { ...base, focus, points, line, area, imagery, pinning, plates: {} };
+  return {
+    ...base,
+    focus,
+    points,
+    line,
+    area,
+    imagery,
+    pinning,
+    pickable: [],
+    plates: {},
+    people: {},
+  };
 }

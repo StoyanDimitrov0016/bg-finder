@@ -10,7 +10,7 @@ import {
   SecondsSchema,
   TierSchema,
 } from "./settings-schema";
-import { modeOn } from "./modes";
+import { modeOn, seesCity } from "./modes";
 import { roundOf } from "./setup";
 import type { Settings } from "./state";
 
@@ -105,7 +105,7 @@ export function searchFromSettings(settings: Settings): GameSearch {
 
   if (settings.level === "cities") {
     search.pop = settings.minPopulation;
-    if (settings.mode !== "all") {
+    if (seesCity(settings)) {
       search.view = settings.freeView ? "free" : "near";
     }
   }

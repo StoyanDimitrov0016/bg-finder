@@ -1,0 +1,52 @@
+/* The slider of "how many people": the browser's own, drawn in the game's colours. */
+.people-scale {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.people-scale::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.people-scale::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.people-scale::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--handle);
+  height: var(--handle);
+  margin-top: calc((0.5rem - var(--handle)) / 2);
+  border: 3px solid var(--card);
+  border-radius: 999px;
+  background: var(--foreground);
+  box-shadow: 0 1px 6px var(--shade);
+}
+
+.people-scale::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--handle);
+  height: var(--handle);
+  border: 3px solid var(--card);
+  border-radius: 999px;
+  background: var(--foreground);
+  box-shadow: 0 1px 6px var(--shade);
+}
+
+/* Waiting in the middle, not yet a number. */
+.people-scale[data-unset]::-webkit-slider-thumb {
+  background: var(--muted-foreground);
+}
+
+.people-scale[data-unset]::-moz-range-thumb {
+  background: var(--muted-foreground);
+}

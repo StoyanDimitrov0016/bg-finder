@@ -6,6 +6,7 @@ import { Countdown } from "~/features/shell/countdown";
 import { TopBar } from "~/features/shell/top-bar";
 import { useGame } from "~/game/game-context";
 import { screenLayout } from "~/game/layout";
+import { seesCity } from "~/game/modes";
 import type { Level } from "~/data/regions";
 import { useElementHeight } from "~/lib/use-element-height";
 import { useKeyboardFit } from "~/lib/use-keyboard-fit";
@@ -50,8 +51,7 @@ export function GameScreen({
   const measured = dockHeight > 0;
   useKeyboardFit();
   const { city, mapHidden, framed } = screenLayout(state, overview);
-  const { level, mode } = state.settings;
-  const usesSatellite = level === "cities" && mode !== "all";
+  const usesSatellite = seesCity(state.settings);
 
   useEffect(
     function prepareSatellite() {

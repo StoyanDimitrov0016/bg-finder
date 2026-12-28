@@ -3,6 +3,8 @@ import { regionById, regionsFor } from "~/data/regions";
 import { cityView } from "./city-view";
 import { currentTarget } from "./engine";
 import type { GameState, Point } from "./state";
+import { asksPeople } from "./modes";
+import { peopleView } from "./people-view";
 import { routeView } from "./route-view";
 import { NO_POINTS, contextBox, flashOf, quizState, scopeBox } from "./view-parts";
 
@@ -17,6 +19,9 @@ export type RegionState =
   | "known"
   | "learning"
   | "weak"
+  // The map of people: not known yet, then the shade of how many live there.
+  | "plain"
+  | `people-${number}`
   // Route mode:
   | "hidden"
   | "start"
@@ -32,7 +37,8 @@ export type Box = [number, number, number, number];
 export interface MapPoint {
   id: string;
   point: Point;
-  kind: "city" | "found" | "learning" | "missed" | "answer" | "pin";
+  /** "people" is as large as the number of people in it. */
+  kind: "city" | "found" | "learning" | "missed" | "answer" | "pin" | "people";
   /** The city whose name is written beside the dot, if any. */
   labelOf: string | null;
 }
@@ -45,8 +51,8 @@ export interface MapView {
   labels: string[];
   /** Written even where the name does not fit (the answer after a miss, a route's ends). */
   forcedLabels: string[];
-  /** Write plate codes instead of names. */
-  labelKind: "name" | "plate";
+  /** Write plate codes instead of names, or how many people live there under them. */
+  labelKind: "name" | "plate" | "people";
   /** Hide every inner border (route mode, while playing). */
   blank: boolean;
   /** What the camera should frame; null shows the whole country. */
@@ -54,6 +60,8 @@ export interface MapView {
   /** A region that just got feedback, and which flash to play on it. */
   flash: { regionId: string; kind: "right" | "wrong" | "reveal"; nonce: number } | null;
   points: MapPoint[];
+  /** The points that can be picked as an answer. */
+  pickable: string[];
   /** From the player's pin to the city, once a pinned round is answered. */
   line: [Point, Point] | null;
   /** The answered city's rough extent, in map units. */
@@ -64,6 +72,8 @@ export interface MapView {
   pinning: boolean;
   /** Plates rounds: the plate each answered province was asked with, drawn in its place. */
   plates: Record<string, Plate>;
+  /** How many people live in a place, where the game has told: written under its name. */
+  people: Record<string, number>;
 }
 
 function setupView(state: GameState): MapView {
@@ -86,16 +96,22 @@ function setupView(state: GameState): MapView {
     focus: null,
     flash: null,
     points: [],
+    pickable: [],
     line: null,
     area: null,
     imagery: false,
     pinning: false,
     plates: {},
+    people: {},
   };
 }
 
 export function mapView(state: GameState): MapView {
   const { settings } = state;
+  if (asksPeople(settings.mode) && state.phase !== "setup") {
+    return peopleView(state);
+  }
+
   if (settings.level === "cities") {
     return cityView(state);
   }

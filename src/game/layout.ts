@@ -1,6 +1,7 @@
 import { cityById } from "~/data/cities";
 import type { Level } from "~/data/regions";
 import { currentTarget } from "./engine";
+import { seesCity } from "./modes";
 import type { GameState } from "./state";
 
 /** What the screen shows besides the dock: the country map, the satellite image, or both. */
@@ -8,7 +9,7 @@ export function screenLayout(state: GameState, overview: Level | null) {
   const { mode } = state.settings;
   const level = overview ?? state.settings.level;
   const target = currentTarget(state);
-  const city = level === "cities" && target ? cityById(target) : null;
+  const city = seesCity({ level, mode }) && target ? cityById(target) : null;
 
   return {
     /** The city whose satellite image is on screen, if any. */

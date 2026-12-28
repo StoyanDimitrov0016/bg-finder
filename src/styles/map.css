@@ -130,6 +130,33 @@
   stroke: var(--missed-edge);
 }
 
+/* Games about people: plain until a place's number is told. */
+.map-region[data-state="plain"] {
+  fill: var(--region);
+  pointer-events: none;
+}
+
+.map-region[data-state^="people-"] {
+  stroke: var(--region-mix);
+  animation: map-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.map-region[data-state="people-1"] {
+  fill: var(--people-1);
+}
+.map-region[data-state="people-2"] {
+  fill: var(--people-2);
+}
+.map-region[data-state="people-3"] {
+  fill: var(--people-3);
+}
+.map-region[data-state="people-4"] {
+  fill: var(--people-4);
+}
+.map-region[data-state="people-5"] {
+  fill: var(--people-5);
+}
+
 /* Route mode. Hidden regions keep their shape for clicks but show nothing, not even borders. */
 .map-region[data-state="hidden"] {
   fill: transparent;
@@ -178,6 +205,7 @@
 
 .map-region[data-state="target"] {
   stroke: var(--foreground);
+  fill: light-dark(#64748b, #cbd5e1);
   /* Then it holds still: an endless pulse paints the whole map again on every frame. */
   animation: map-target 1.2s ease-in-out 3;
 }
@@ -306,8 +334,19 @@
   animation: map-label-in 0.4s ease-out;
 }
 
+/* The most people and the place asked about have fills as dark (at night, as light) as the text. */
+.map-label:is([data-state="people-4"], [data-state="people-5"], [data-state="target"]) {
+  fill: light-dark(#f8fafc, #0b1220);
+  stroke: light-dark(rgb(11 18 32 / 0.7), rgb(255 255 255 / 0.8));
+}
+
 .map-label[data-state="missed"] {
   fill: var(--destructive);
+}
+
+.map-label-detail {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .map-hover-label > rect {

@@ -6,8 +6,10 @@ import { matchRegions } from "~/lib/names";
 import {
   answerCity,
   clickRegion,
+  compare,
   currentTarget,
   end,
+  estimate,
   guessRoute,
   nameAny,
   nameCurrent,
@@ -31,6 +33,18 @@ import { toggleProvince } from "./setup";
 export const REVEAL_MS = 2200;
 /** A pinned city stays longer: the pin, the city and the distance between them are worth a look. */
 const PIN_REVEAL_MS = 2800;
+/** The map and the number settle a comparison at a glance when it was right. */
+const COMPARED_REVEAL_MS = 1600;
+
+function revealMs(state: GameState) {
+  const { feedback, results } = state;
+  if (feedback?.kind === "pinned" || feedback?.kind === "estimated") {
+    return PIN_REVEAL_MS;
+  }
+
+  const right = feedback?.regionId && results[feedback.regionId]?.correct;
+  return feedback?.kind === "compared" && right ? COMPARED_REVEAL_MS : REVEAL_MS;
+}
 
 /** Everything a new game needs that isn't pure: its shuffled questions, route and seed. */
 export interface NewGame {
@@ -40,6 +54,8 @@ export interface NewGame {
   menu: Settings | null;
   regionIds: string[];
   queue: string[];
+  /** "Compare": the place the first question compares with. */
+  anchor: string | null;
   route: Route | null;
   seed: number;
   now: number;
@@ -64,6 +80,9 @@ export type GameAction =
   | { type: "pinPlaced"; point: Point }
   | { type: "pinConfirmed"; now: number }
   | { type: "answered"; text: string; now: number }
+  /** "Compare": the place picked as the one with more people. */
+  | { type: "compared"; regionId: string; now: number }
+  | { type: "estimated"; people: number; now: number }
   | { type: "hintUsed" }
   | { type: "townsShown" }
   | { type: "skipped"; now: number }
@@ -144,16 +163,17 @@ function confirmPin(state: GameState) {
 /** The menu picks provinces to play their municipalities; a game takes the click as an answer. */
 function selectOnMap(state: GameState, regionId: string, now: number) {
   const { level } = state.settings;
-  if (level === "cities") {
-    return state;
-  }
-
   if (state.phase === "setup" && level === "municipalities") {
     const change = toggleProvince(state.settings, regionId);
     return { ...state, settings: { ...state.settings, ...change } };
   }
 
-  return clickRegion(state, regionId, now);
+  if (state.settings.mode === "compare") {
+    return compare(state, regionId);
+  }
+
+  // Cities are answered with a pin, not by the province under it.
+  return level === "cities" ? state : clickRegion(state, regionId, now);
 }
 
 /** The clock: ends the countdown, ends a timed game, and moves on from a shown answer. */
@@ -185,6 +205,8 @@ const ANSWERING = new Set<GameAction["type"]>([
   "pinPlaced",
   "pinConfirmed",
   "answered",
+  "compared",
+  "estimated",
   "hintUsed",
   "townsShown",
   "skipped",
@@ -220,6 +242,12 @@ function transition(state: GameState, action: GameAction): GameState {
     }
     case "answered": {
       return answer(state, action.text, action.now);
+    }
+    case "compared": {
+      return compare(state, action.regionId);
+    }
+    case "estimated": {
+      return estimate(state, action.people);
     }
     case "townsShown": {
       return showTowns(state);
@@ -264,7 +292,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   const now = timeOf(action) ?? changed.now;
   let revealEndsAt = changed.revealing ? changed.revealEndsAt : null;
   if (changed.revealing && !state.revealing) {
-    revealEndsAt = now + (changed.feedback?.kind === "pinned" ? PIN_REVEAL_MS : REVEAL_MS);
+    revealEndsAt = now + revealMs(changed);
   }
 
   let best = changed.best;

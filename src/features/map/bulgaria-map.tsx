@@ -1,7 +1,6 @@
 import { type MouseEvent, useRef, useState } from "react";
 import { bordersFor } from "~/data/borders";
-import { cityById, cityName } from "~/data/cities";
-import { hoverPlates, plateLabel } from "~/data/plates";
+import { hoverPlates } from "~/data/plates";
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -14,12 +13,14 @@ import {
 import type { Point } from "~/game/state";
 import type { MapView } from "~/game/view";
 import type { Lang } from "~/lib/i18n";
+import { shortNumber } from "~/lib/numbers";
+import { CityPoints } from "./city-points";
 import { MapControls } from "./map-controls";
 import { MapCredit } from "./map-credit";
 import { MapImagery } from "./map-imagery";
-import { MapLabel, labelFits } from "./map-label";
-import { MapMarker } from "./map-marker";
-import { MAP_PLATE_CLEARANCE, MAP_PLATE_WIDTH, MapPlate, MapPlateHover } from "./map-plate";
+import { MapLabel } from "./map-label";
+import { MAP_PLATE_CLEARANCE, MapPlateHover } from "./map-plate";
+import { RegionLabels } from "./region-labels";
 import { useMapZoom } from "./use-map-zoom";
 
 /**
@@ -68,30 +69,8 @@ export function BulgariaMap({
     return `${flash.kind}-${flash.nonce % 2}`;
   }
 
-  function labelOf(region: Region) {
-    // Where a round's plate doesn't fit, write the code that plate used.
-    const plate = view.plates[region.id];
-    if (plate) {
-      return plate.code;
-    }
-
-    return view.labelKind === "plate" ? plateLabel(region.id) : regionName(region, lang);
-  }
-
-  /** A province's plate, when it has one and it fits; otherwise its name or code is written. */
-  function plateFits(region: Region) {
-    const width = (region.box[2] - region.box[0]) * pixelsPerUnit;
-    return view.plates[region.id] !== undefined && width >= MAP_PLATE_WIDTH * 0.95;
-  }
-
-  const labeled = [...new Set(view.labels)]
-    .map((id) => regionById(id))
-    .filter((region): region is Region => region !== null)
-    .filter((region) => {
-      const width = (region.box[2] - region.box[0]) * pixelsPerUnit;
-      return view.forcedLabels.includes(region.id) || labelFits(labelOf(region), width);
-    });
   const hoveredRegion = revealHover && hovered ? regionById(hovered) : null;
+  const hoveredPeople = hoveredRegion ? view.people[hoveredRegion.id] : null;
   // A plate already drawn on the region (answered in a round) isn't drawn again on hover: the
   // name alone shows, above it.
   const drawnPlate = hoveredRegion !== null && view.plates[hoveredRegion.id] !== undefined;
@@ -105,11 +84,6 @@ export function BulgariaMap({
 
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
     onPin([point.x, point.y]);
-  }
-
-  function cityLabel(id: string | null) {
-    const city = id ? cityById(id) : null;
-    return city ? cityName(city, lang) : null;
   }
 
   return (
@@ -192,16 +166,7 @@ export function BulgariaMap({
           <path className="map-outline" d={borders.country} />
 
           <g className="map-labels">
-            {labeled.map((region) => {
-              const plate = view.plates[region.id];
-              const state = view.states[region.id] ?? "idle";
-              const [x, y] = region.label;
-              if (plate && plateFits(region)) {
-                return <MapPlate key={region.id} x={x} y={y} plate={plate} state={state} />;
-              }
-
-              return <MapLabel key={region.id} x={x} y={y} text={labelOf(region)} state={state} />;
-            })}
+            <RegionLabels view={view} lang={lang} pixelsPerUnit={pixelsPerUnit} />
             {view.area && (
               <circle
                 className="map-city-area"
@@ -219,9 +184,7 @@ export function BulgariaMap({
                 y2={view.line[1][1]}
               />
             )}
-            {view.points.map((point) => (
-              <MapMarker key={point.id} point={point} label={cityLabel(point.labelOf)} />
-            ))}
+            <CityPoints view={view} lang={lang} pixelsPerUnit={pixelsPerUnit} onSelect={onSelect} />
             {hoveredRegion && hoverPlate && (
               <MapPlateHover
                 x={hoveredRegion.label[0]}
@@ -235,6 +198,7 @@ export function BulgariaMap({
                 x={hoveredRegion.label[0]}
                 y={hoveredRegion.label[1]}
                 text={regionName(hoveredRegion, lang)}
+                detail={hoveredPeople ? shortNumber(hoveredPeople, lang) : null}
                 state="hover"
                 lift={drawnPlate ? MAP_PLATE_CLEARANCE : 0}
               />

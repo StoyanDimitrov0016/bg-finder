@@ -1,14 +1,17 @@
 import { summarize } from "./engine";
 import { COUNTDOWN_MS, type GameState } from "./state";
+import { asksPeople } from "./modes";
 import { isScored } from "./records";
 
 /** The time left under this, on a timed game, warns the player. */
 const LOW_TIME_MS = 15_000;
 
-/** What the top bar shows while playing: progress, right answers and the clock. */
+/** What the top bar shows while playing: progress, the score (points, or right answers) and the clock. */
 export function scoreboard(state: GameState) {
   const route = state.route;
-  const answered = route ? route.guesses.length : Object.keys(state.results).length;
+  const results = Object.values(state.results);
+  const scored = isScored(state.settings);
+  const answered = route ? route.guesses.length : results.length;
   const total = route ? route.maxGuesses : state.queue.length;
   const limitMs = state.settings.timeLimit ? state.settings.timeLimit * 1000 : null;
   const seconds = Math.floor((state.now - state.startedAt) / 1000);
@@ -18,7 +21,10 @@ export function scoreboard(state: GameState) {
   return {
     answered,
     total,
-    correct: Object.values(state.results).filter((r) => r.correct).length,
+    scored,
+    score: scored
+      ? results.reduce((sum, { points }) => sum + (points ?? 0), 0)
+      : results.filter(({ correct }) => correct).length,
     progress: total ? answered / total : 0,
     clockMs,
     lowTime: limitMs !== null && clockMs < LOW_TIME_MS,
@@ -34,14 +40,14 @@ export function countdownLeft(state: GameState) {
 export function quizOutcome(state: GameState) {
   const summary = summarize(state, state.endedAt ?? 0);
   // Only what the score doesn't say by itself.
-  let title: "allFound" | "timeUp" | null = state.endReason === "timeUp" ? "timeUp" : null;
+  let title: "allFound" | "allRight" | "timeUp" | null =
+    state.endReason === "timeUp" ? "timeUp" : null;
   if (summary.correct === summary.total) {
-    title = "allFound";
+    title = asksPeople(state.settings.mode) ? "allRight" : "allFound";
   }
 
   return {
     summary,
-    // Pinned city games are scored in points; the rest count right answers.
     scored: isScored(state.settings),
     title,
   };

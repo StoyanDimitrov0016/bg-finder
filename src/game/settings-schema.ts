@@ -17,7 +17,15 @@ const LEVELS = [
   "cities",
   "metro",
 ] as const satisfies Level[];
-const MODES = ["find", "name", "all", "route", "both"] as const satisfies Mode[];
+const MODES = [
+  "find",
+  "name",
+  "all",
+  "route",
+  "both",
+  "compare",
+  "estimate",
+] as const satisfies Mode[];
 const LINES = ["M1", "M2", "M3", "M4"] as const satisfies MetroLine[];
 const STYLES = ["drawn", "satellite"] as const satisfies MetroStyle[];
 

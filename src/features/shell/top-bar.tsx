@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Check, RotateCcw, X } from "lucide-react";
+import { Check, RotateCcw, Trophy, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useGame } from "~/game/game-context";
 import { scoreboard } from "~/game/scoreboard";
@@ -27,7 +27,7 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
   const { t } = useLang();
   const playing = state.phase === "playing";
   const route = state.route;
-  const { answered, total, correct, progress, clockMs, lowTime } = scoreboard(state);
+  const { answered, total, scored, score, progress, clockMs, lowTime } = scoreboard(state);
 
   return (
     <header
@@ -53,15 +53,15 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
           <div className="glass flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-sm">
             {!route && (
               <span className="text-success flex items-center gap-1 tabular-nums">
-                <Check className="size-3.5" />
-                {correct}
+                {scored ? <Trophy className="size-3.5" /> : <Check className="size-3.5" />}
+                {score}
               </span>
             )}
             <span className="text-muted-foreground mx-1 tabular-nums">
               {answered}/{total}
             </span>
             <span
-              className="text-foreground/85 data-low:text-destructive w-12 text-center tabular-nums data-low:animate-pulse"
+              className="text-foreground/85 data-low:text-destructive w-10 text-center tabular-nums data-low:animate-pulse sm:w-12"
               data-low={lowTime ? "" : null}
             >
               {formatTime(clockMs)}

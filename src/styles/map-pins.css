@@ -80,6 +80,17 @@
   fill: var(--foreground);
 }
 
+.map-city[data-kind="people"] .map-city-dot {
+  fill: color-mix(in srgb, var(--people-3) 78%, transparent);
+  transition: r 0.5s ease-out;
+}
+
+.map-city-reach {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+
 .map-city-ring {
   fill: none;
   stroke: var(--foreground);

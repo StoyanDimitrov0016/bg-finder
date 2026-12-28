@@ -117,12 +117,12 @@ export function QuizResult() {
             {t("km", { km: Math.round(summary.averageKm) })}
           </span>
         )}
-        {scored && (
+        {scored && state.settings.mode !== "estimate" && (
           <span>
             {summary.correct} / {summary.total} ✓
           </span>
         )}
-        {!scored && state.settings.mode !== "all" && (
+        {!scored && state.settings.mode !== "all" && state.settings.mode !== "compare" && (
           <span>{t("firstTry", { count: summary.firstTry })}</span>
         )}
         <span className="flex items-center gap-1.5 tabular-nums">

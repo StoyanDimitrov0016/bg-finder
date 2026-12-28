@@ -4,16 +4,26 @@ type Level = Settings["level"];
 
 /** Kept apart from setup.ts, which needs the map: the room server checks modes too. */
 const MODES: Record<Level, Mode[]> = {
-  provinces: ["find", "name", "all", "route"],
-  municipalities: ["find", "name", "all", "route"],
+  provinces: ["find", "name", "all", "route", "compare", "estimate"],
+  municipalities: ["find", "name", "all", "route", "compare", "estimate"],
   plates: ["find", "name", "all"],
-  cities: ["find", "name", "both", "all"],
+  cities: ["find", "name", "both", "all", "compare", "estimate"],
   metro: ["find", "name", "all", "route"],
 };
 
 /** The modes a level plays, in the menu's order. */
 export function modesFor(level: Level) {
   return MODES[level];
+}
+
+/** The modes about how many people live somewhere, not about where it is. */
+export function asksPeople(mode: Mode) {
+  return mode === "compare" || mode === "estimate";
+}
+
+/** Whether a game shows its places from above, on the satellite image. */
+export function seesCity({ level, mode }: Pick<Settings, "level" | "mode">) {
+  return level === "cities" && (mode === "find" || mode === "name" || mode === "both");
 }
 
 /** The mode, or "find" on a level that doesn't have it. */

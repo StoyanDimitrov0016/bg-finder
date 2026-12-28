@@ -4,6 +4,8 @@ import { regionsFor } from "~/data/regions";
 import { type Progress, weakSpots } from "~/progress/progress";
 import { newSeed, seededRandom, shuffle } from "~/lib/random";
 import { routeAllowance } from "./engine";
+import { asksPeople } from "./modes";
+import { dealChain } from "./people";
 import { questionCount } from "./setup";
 import { type GameKind, type GameState, type Route, type Settings, menuSettings } from "./state";
 import { distancesFrom, pickRoute } from "./graph";
@@ -78,7 +80,7 @@ interface DealOptions {
 
 /**
  * Deals a game: shuffles its questions, picks a route, and reads the best to beat. Null when no
- * route fits (a scope too small to cross).
+ * route fits (a scope too small to cross), or there is nothing to compare with.
  */
 export function dealGame({
   settings,
@@ -92,9 +94,11 @@ export function dealGame({
 }: DealOptions): NewGame | null {
   const random = seededRandom(seed);
   const ids = placesOf(settings);
-  const queue = only ?? shuffle(ids, random).slice(0, questionCount(settings));
+  const count = questionCount(settings);
+  const chain = settings.mode === "compare" ? dealChain(ids, count, random) : null;
+  const queue = only ?? chain?.queue ?? shuffle(ids, random).slice(0, count);
   const route = newRoute(settings, ids, random);
-  if (settings.mode === "route" && !route) {
+  if ((settings.mode === "route" && !route) || (settings.mode === "compare" && !chain)) {
     return null;
   }
 
@@ -104,6 +108,7 @@ export function dealGame({
     menu,
     regionIds: ids,
     queue,
+    anchor: chain?.anchor ?? null,
     route,
     seed,
     now,
@@ -120,23 +125,37 @@ export function startAction(settings: Settings): GameAction | null {
   return game ? { type: "started", game } : null;
 }
 
+function practiceMode(mode: Settings["mode"]): Settings["mode"] {
+  if (mode === "all") {
+    return "name";
+  }
+
+  return mode === "compare" ? "estimate" : mode;
+}
+
 /** Practice asks about at most this many places; there is always another round. */
 export const PRACTICE_ROUND = 20;
 
 /**
  * Starts a practice round of the places in `ids`, or of some when there are many. What "name
- * all" missed is asked one by one: the map shows a place, and the player names it.
+ * all" missed is asked one by one: the map shows a place, and the player names it. What
+ * "compare" missed is learnt by its number.
  */
 export function practiceAction(state: GameState, ids: string[]): GameAction | null {
-  const mode = state.settings.mode === "all" ? "name" : state.settings.mode;
-  return practise({ ...state.settings, mode }, menuSettings(state), ids);
+  return practise(
+    { ...state.settings, mode: practiceMode(state.settings.mode) },
+    menuSettings(state),
+    ids,
+  );
 }
 
 /** Starts a practice round, from the menu, of the places of a level the player knows the least. */
 export function weakSpotsAction(state: GameState, level: Settings["level"], progress: Progress) {
   const { settings } = state;
-  const asks = settings.level === level && settings.mode !== "all" && settings.mode !== "route";
-  const mode = asks ? settings.mode : "find";
+  const { mode: chosen } = settings;
+  // The knowledge map is about where places are.
+  const asks = chosen !== "all" && chosen !== "route" && !asksPeople(chosen);
+  const mode = settings.level === level && asks ? chosen : "find";
   // Every place the knowledge map shows, whatever the menu narrows it to.
   const practice: Settings = {
     ...settings,

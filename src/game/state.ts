@@ -10,8 +10,10 @@ import type { Level } from "~/data/regions";
 /**
  * "route": link two regions across a map with no inner borders, in as few guesses as you can.
  * "both" (cities only): pin the city on the map and type its name.
+ * "compare": which has more people, the next place or the last one, whose number is known?
+ * "estimate": how many people live there, on a scale.
  */
-export type Mode = "find" | "name" | "all" | "route" | "both";
+export type Mode = "find" | "name" | "all" | "route" | "both" | "compare" | "estimate";
 
 /** How many questions a "find" or "name" round asks at most; cities have their own round. */
 export const ROUND_SIZES = [10, 20] as const;
@@ -51,14 +53,16 @@ export interface Result {
   correct: boolean;
   /** Attempts it took, counting the right one. */
   tries: number;
-  /** Pinned city rounds: how far the pin landed, and the points it scored. */
+  /** Pinned city rounds: how far the pin landed. Those and "estimate" score points. */
   distanceKm?: number;
   points?: number;
+  /** "Estimate": the number the player gave. */
+  guess?: number;
 }
 
 /** A finished quiz, as the best results keep it. */
 export interface BestRecord {
-  /** Right answers, or points in pinned city games. */
+  /** Right answers, or points in the games that score them. */
   correct: number;
   ms: number;
 }
@@ -78,6 +82,8 @@ export type FeedbackKind =
   | "already"
   | "reveal"
   | "pinned"
+  | "compared"
+  | "estimated"
   // "Both" mode: a name was sent before the pin was placed.
   | "needPin";
 
@@ -115,6 +121,8 @@ export interface GameState {
   regionIds: string[];
   /** The places the game is about, in the order "find" and "name" ask them. */
   queue: string[];
+  /** "Compare": the place the first question compares with; the rest go by the one before. */
+  anchor: string | null;
   index: number;
   /** Wrong attempts on the current region. */
   tries: number;
@@ -152,6 +160,8 @@ export const MAX_TRIES = 3;
 export const COUNTDOWN_MS = 3000;
 /** Cities asked in one game (except "name all", which asks for every one). */
 export const CITY_ROUND = 10;
+/** Questions in a round about how many people live somewhere. */
+export const PEOPLE_ROUND = 10;
 /** A pin this close to the city counts as found. */
 export const PIN_RADIUS_KM = 15;
 
@@ -163,6 +173,7 @@ export function initialState(settings: Settings): GameState {
     menu: null,
     regionIds: [],
     queue: [],
+    anchor: null,
     index: 0,
     tries: 0,
     townsShown: false,

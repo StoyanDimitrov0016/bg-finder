@@ -1,4 +1,5 @@
 import {
+  ChartNoAxesColumn,
   ListOrdered,
   Lock,
   LockOpen,
@@ -14,10 +15,11 @@ import { CITY_TIERS } from "~/data/city-tiers";
 import { type MetroLine, lines } from "~/data/metro";
 import { useChangeSettings, useGame } from "~/game/game-context";
 import type { Settings } from "~/game/state";
+import { asksPeople, seesCity } from "~/game/modes";
 import { placeCount, roundOf, roundSizesFor, timeLimitsFor, toggleLine } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
-import { modeHint } from "./mode-hints";
+import { MODE_TITLES, modeHint } from "./mode-hints";
 import { provincesLabel } from "./settings-summary";
 import { Button } from "~/ui/button";
 import { Toggle } from "~/ui/toggle-group";
@@ -42,10 +44,17 @@ export function SetupOptions() {
   );
 }
 
-/** What the second line chooses: the clock, how the city is seen, or how long the round is. */
+/**
+ * What the second line chooses: the clock, which game about people, how the city is seen, or how
+ * long the round is.
+ */
 function rulesIcon(settings: Settings) {
   if (timeLimitsFor(settings).length > 0) {
     return <Timer />;
+  }
+
+  if (asksPeople(settings.mode)) {
+    return <ChartNoAxesColumn />;
   }
 
   if (settings.level === "cities") {
@@ -175,7 +184,10 @@ function LinePicker() {
   );
 }
 
-/** How: the clock for "name all", the satellite view for city rounds, the round's length, or a hint. */
+/**
+ * How: the clock for "name all", which game about people, the satellite view for city rounds, the
+ * round's length, or a hint.
+ */
 function RulesOption() {
   const { settings } = useGame();
   const change = useChangeSettings();
@@ -199,7 +211,22 @@ function RulesOption() {
     );
   }
 
-  if (settings.level === "cities" && settings.mode !== "all") {
+  if (asksPeople(settings.mode)) {
+    return (
+      <Segmented
+        size="sm"
+        label={t("mode")}
+        value={settings.mode}
+        onChange={(mode) => change({ mode })}
+        options={(["compare", "estimate"] as const).map((mode) => ({
+          value: mode,
+          label: t(MODE_TITLES[mode]),
+        }))}
+      />
+    );
+  }
+
+  if (seesCity(settings)) {
     const free = settings.freeView;
     return (
       <Toggle

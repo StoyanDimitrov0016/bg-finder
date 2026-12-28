@@ -68,7 +68,7 @@
     "quiz-tailwind/no-unknown-classes": [
       "error",
       {
-        "ignore": ["^map-"]
+        "ignore": ["^map-", "^people-scale$"]
       }
     ],
     "quiz-tailwind/no-conflicting-classes": "error",
