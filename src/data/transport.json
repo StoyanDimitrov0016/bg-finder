@@ -105,6 +105,14 @@
       "aliases": ["A4", "Марица", "Maritsa"]
     },
     {
+      "id": "road-a5",
+      "kind": "motorway",
+      "ref": "A5",
+      "nameBg": "A5 Черно море",
+      "nameEn": "A5 Cherno More",
+      "aliases": ["A5", "Черно море", "Cherno More"]
+    },
+    {
       "id": "road-a6",
       "kind": "motorway",
       "ref": "A6",

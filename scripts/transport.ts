@@ -18,7 +18,7 @@ const DETOUR = { times: 1.25, plus: 16 };
 /** The widest gap in the track to close: OpenStreetMap has some where a line is being rebuilt. */
 const GAP = 4;
 /** Too short to see on the map: E675 is only the last few kilometres to a border. */
-const SHORTEST_ROAD = 20;
+const SHORTEST_ROAD = 12;
 
 const NETWORKS: Record<string, string> = {
   "bg:motorway": "motorway",

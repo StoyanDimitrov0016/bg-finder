@@ -22,3 +22,14 @@ test("every road and every stretch between neighbours has its line on the map", 
   });
   expect(drawn).toEqual(linked.toSorted());
 });
+
+test("every motorway is in, however little of it is open", () => {
+  expect(roadsFor(["motorway"]).map(({ ref }) => ref)).toEqual([
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+  ]);
+});
