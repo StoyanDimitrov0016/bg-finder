@@ -26,7 +26,10 @@ cities, shows towns from satellite images (Esri World Imagery through Leaflet, l
 pin the city on the map (scored by kilometres off), name it, do both, or name them all. Towns
 come in population tiers (100k, 50k, 20k, 10k). A fifth, metro, plays Sofia's 50 metro stations
 on their own map (dimmed satellite imagery with the four lines): find a named station, name a
-pulsing one, name them all, or route: type every station between two, transfers included.
+pulsing one, name them all, or route: type every station between two, transfers included. Roads
+plays the motorways, European and national roads (`Settings.roads` holds the kinds, empty means
+all), and trains the big stations of the railway, both on the country's map. `src/game/levels.ts`
+sorts the levels into the menu's groups, territory and transport.
 Ideas for later live in `docs/future-plans.md`.
 
 ## Stack
@@ -80,7 +83,22 @@ with `scripts/build-map.ts`, whose header lists every source and its license. Th
   same day (`node scripts/fetch-population.ts` refreshes it, once a year); a province is the sum of
   its municipalities;
 - projects to SVG paths and stores label points, boxes, neighbors and a color slot per region.
-  Neighbors must share at least ~0.8 km of border, so the route game never crosses a corner.
+  Neighbors must share at least ~0.8 km of border, so the route game never crosses a corner;
+- keeps every stretch of border once (`scripts/lines.ts`): a region's `rings` are numbers of
+  stretches, -1-n for one walked backwards, and `src/data/lines.ts` puts the paths together.
+
+## Roads and trains
+
+The same build writes `src/data/transport.json` (what is asked) and `transport-paths.json` (the
+lines, which only `features/map/map-network.tsx` loads, and only for these levels) with
+`scripts/transport.ts`. `node scripts/fetch-transport.ts` refreshes `data/raw/osm-transport.json`
+from Overpass.
+
+- A motorway is drawn only where it is open; its relation also follows the old road elsewhere.
+- Which stations count is a list in the script. Their neighbours are walked along the track, and
+  two stations aren't neighbours when a third lies about on the way.
+- Roads share stretches, so the one asked for takes the click there, and "name" shows the kind of
+  its sign: E79 and road 1 are nearly the same line.
 
 ## Plate series
 

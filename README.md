@@ -10,8 +10,8 @@ nothing to install and no account.
 
 ## What you can play
 
-There are five levels: provinces, municipalities, plates, cities and the metro. Each has a few
-ways to play.
+There are seven levels: provinces, municipalities, cities and plates, then roads, trains and the
+metro. Each has a few ways to play.
 
 - **Provinces and municipalities.** The 28 provinces and 265 municipalities on a map of
   Bulgaria. Find a named one on the map, name a highlighted one, or name them all from memory,
@@ -23,13 +23,16 @@ ways to play.
 - **Cities.** A town seen on a satellite image. Pin it on the map, where you score by how
   close you got, name it, or do both. Choose how big the towns are, from 100,000 people down to
   10,000.
+- **Roads.** Motorways, European and national roads, all together or only the kinds you pick. Find
+  a road by its number, or tell the number of one on the map.
+- **Trains.** The big stations on the country's railways. Find one, name one, or name them all.
 - **Metro.** Sofia's 50 metro stations on their own map, drawn or on satellite imagery. Find a
   station, name one, or name them all, on all four lines or just the ones you pick.
 
 Provinces, municipalities and cities also have **people**: of two places, pick the one with more
 people, or set how many live somewhere on a scale. The map shades in as you learn the numbers.
 
-The regions and the metro also have **routes**: you get a start and a finish, and you name what
+The regions, the trains and the metro also have **routes**: you get a start and a finish, and you name what
 lies in between, the regions or the stations, in as few guesses as you can.
 
 ![A city round: the town from above, and the map to pin it on](docs/screenshots/cities-satellite.jpg)
@@ -73,6 +76,6 @@ closes the round. A room with nobody else in it closes after three minutes.
   [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 - Names, towns, metro stations: [Wikidata](https://www.wikidata.org) (CC0).
 - Populations: the National Statistical Institute's yearly numbers, through Wikidata.
-- Town centres, metro tracks and Sofia's roads: OpenStreetMap contributors (ODbL).
+- Town centres, big roads, railways, metro tracks and Sofia's roads: OpenStreetMap contributors (ODbL).
 - Satellite images: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
 - Plate series: a public spreadsheet kept by plate spotters.
