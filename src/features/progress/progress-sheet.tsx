@@ -95,6 +95,7 @@ function Known({ progress, level }: KnownProps) {
     provinces: [],
     lines: [],
     roads: [],
+    railways: [],
     minPopulation: 10_000,
   });
   const counts = gradeCounts(progress, level);

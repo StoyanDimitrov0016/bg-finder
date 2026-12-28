@@ -102,6 +102,8 @@
   "roadPlaceholder": "Номерът, напр. A1, E79…",
   "metro": "Метро",
   "satelliteStyle": "Сателит",
+  "railLines": "Железопътни линии",
+  "railLinesPicked": "{count, plural, one {Линия} other {Линии}} {lines}",
   "metroLines": "Линии на метрото",
   "drawnStyle": "Карта",
   "stationFindHint": "Име → спирка",

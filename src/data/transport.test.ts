@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
-import { roadsFor, trainStationById, trainStations } from "./transport";
+import { distancesFrom } from "~/game/graph";
+import { RAIL_LINES } from "./rail-lines";
+import { roadsFor, trainStationById, trainStations, trainStationsFor } from "./transport";
 import { roadLine, tracks } from "./transport-paths";
 
 test("a train reaches every station from any other", () => {
@@ -32,4 +34,13 @@ test("every motorway is in, however little of it is open", () => {
     "A5",
     "A6",
   ]);
+});
+
+test("every station is on a main line, and each line can be travelled by itself", () => {
+  expect(trainStations.filter(({ lines }) => lines.length === 0)).toEqual([]);
+
+  for (const line of RAIL_LINES) {
+    const ids = trainStationsFor([line]).map(({ id }) => id);
+    expect([line, distancesFrom(ids[0] ?? "", new Set(ids)).size]).toEqual([line, ids.length]);
+  }
 });

@@ -1,5 +1,6 @@
 import { type Plate, plateFor } from "~/data/plates";
 import { regionById, regionsFor } from "~/data/regions";
+import type { RailLine } from "~/data/rail-lines";
 import { cityView } from "./city-view";
 import { currentTarget } from "./engine";
 import type { GameState, Point } from "./state";
@@ -52,6 +53,10 @@ export type MapNetwork =
       kind: "railways";
       /** Stations whose tracks between them stand out: a route's, as far as it is known. */
       travelled: string[];
+      /** The stations in play: a track between any others is faint. */
+      stations: string[];
+      /** In the menu: the lines picked so far. A click on a line picks it too. */
+      picked: RailLine[] | null;
     };
 
 /** A dot on the map: a city, a station, or the player's pin. */

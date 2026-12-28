@@ -6,6 +6,7 @@ import {
   MetroStyleSchema,
   ModeSchema,
   ProvinceIdSchema,
+  RailLineSchema,
   RoadKindSchema,
   RoundSizeSchema,
   SecondsSchema,
@@ -54,6 +55,8 @@ export const GameSearchSchema = z.object({
   lines: field(listField(MetroLineSchema)),
   /** Roads: the kinds, joined by dots. */
   roads: field(listField(RoadKindSchema)),
+  /** Trains: the main lines, joined by dots. */
+  railways: field(listField(RailLineSchema)),
   /** "Name all": seconds on the clock. */
   time: field(SecondsSchema),
   /** "Find" and "name": how many questions; every place when left out. */
@@ -83,6 +86,7 @@ export function settingsFromSearch(base: Settings, search: GameSearch): Settings
     provinces: readList(ProvinceIdSchema, search.province),
     lines: readList(MetroLineSchema, search.lines),
     roads: readList(RoadKindSchema, search.roads),
+    railways: readList(RailLineSchema, search.railways),
     timeLimit: search.time ?? null,
     roundSize: search.round ?? null,
     minPopulation: search.pop ?? base.minPopulation,
@@ -118,6 +122,10 @@ export function searchFromSettings(settings: Settings): GameSearch {
     search.roads = settings.roads.join(".");
   }
 
+  if (settings.level === "trains" && settings.railways.length > 0) {
+    search.railways = settings.railways.join(".");
+  }
+
   if (settings.level === "metro") {
     search.map = settings.metroStyle;
     if (settings.lines.length > 0) {
@@ -142,6 +150,7 @@ const DEFAULT_SETTINGS: Settings = {
   provinces: [],
   lines: [],
   roads: [],
+  railways: [],
   mode: "find",
   timeLimit: null,
   roundSize: null,
@@ -192,6 +201,7 @@ export function cleanSettings(saved: unknown, fallback: Settings): Settings {
     provinces: z.array(ProvinceIdSchema).catch(oldScope.data ?? []),
     lines: z.array(MetroLineSchema).catch([]),
     roads: z.array(RoadKindSchema).catch([]),
+    railways: z.array(RailLineSchema).catch([]),
     timeLimit: SecondsSchema.nullable().catch(null),
     roundSize: RoundSizeSchema.nullable().catch(null),
     minPopulation: TierSchema.catch(fallback.minPopulation),

@@ -1,3 +1,4 @@
+import { railNumber } from "~/data/rail-lines";
 import { regionById, regionName } from "~/data/regions";
 import { placeCount, questionCount, timeLimitsFor } from "~/game/setup";
 import type { Settings } from "~/game/state";
@@ -25,6 +26,11 @@ function areaLabel(settings: Settings, lang: Lang, t: Translate) {
 
   if (settings.level === "roads" && settings.roads.length > 0) {
     return settings.roads.map((kind) => t(kind)).join(", ");
+  }
+
+  if (settings.level === "trains" && settings.railways.length > 0) {
+    const lines = settings.railways.map(railNumber).join(", ");
+    return t("railLinesPicked", { count: settings.railways.length, lines });
   }
 
   return settings.level === "cities" ? `${settings.minPopulation / 1000}k+` : t("allOfThem");

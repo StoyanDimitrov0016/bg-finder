@@ -1,3 +1,4 @@
+import { startAction } from "./new-game";
 import { describe, expect, test } from "vitest";
 import { cities } from "~/data/cities";
 import { provinces } from "~/data/regions";
@@ -19,6 +20,7 @@ const SETTINGS: Settings = {
   provinces: [],
   lines: [],
   roads: [],
+  railways: [],
   mode: "name",
   timeLimit: null,
   roundSize: null,
@@ -182,6 +184,18 @@ describe("the menu", () => {
 
     const cleared = play(picked, { type: "mapSelected", regionId: province, now: START });
     expect(cleared.settings.provinces).toEqual([]);
+  });
+
+  test("a railway line clicked on the map is the only one the game asks about", () => {
+    const menu = initialState({ ...SETTINGS, level: "trains", mode: "find" });
+    const picked = play(menu, { type: "mapSelected", regionId: "L6", now: START });
+    const action = startAction(picked.settings);
+    expect(action && play(picked, action).regionIds.toSorted()).toEqual([
+      "rail-gyueshevo",
+      "rail-kyustendil",
+      "rail-radomir",
+      "rail-zemen",
+    ]);
   });
 });
 

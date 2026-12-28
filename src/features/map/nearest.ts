@@ -1,6 +1,5 @@
 import type { Point } from "~/game/state";
 import type { MapPoint } from "~/game/view";
-import type { RoadLine } from "~/data/transport-paths";
 
 /** What a click would choose, and where on the map it is. */
 export interface Snap {
@@ -36,9 +35,9 @@ function closestOn(a: Point, b: Point, at: Point): Point {
   return [a[0] + t * dx, a[1] + t * dy];
 }
 
-/** The closest road within reach. Where roads meet or share the way, the one asked for is meant. */
-export function nearestRoad(
-  roads: Array<{ id: string; line: RoadLine }>,
+/** The closest road or railway within reach. Where roads meet or share the way, the one asked for is meant. */
+export function nearestLine(
+  lines: Array<{ id: string; stretches: Point[][] }>,
   asked: string | null,
   at: Point,
   reach: number,
@@ -46,8 +45,8 @@ export function nearestRoad(
   let best: Snap | null = null;
   let bestDistance = reach;
   let askedDistance = Infinity;
-  for (const { id, line } of roads) {
-    for (const stretch of line.stretches) {
+  for (const { id, stretches } of lines) {
+    for (const stretch of stretches) {
       for (const [i, corner] of stretch.entries()) {
         const point = closestOn(stretch[i - 1] ?? corner, corner, at);
         const distance = apart(point, at);

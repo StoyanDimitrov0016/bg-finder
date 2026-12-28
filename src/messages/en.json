@@ -102,6 +102,8 @@
   "roadPlaceholder": "Its number, e.g. A1, E79…",
   "metro": "Metro",
   "satelliteStyle": "Satellite",
+  "railLines": "Railway lines",
+  "railLinesPicked": "{count, plural, one {Line} other {Lines}} {lines}",
   "metroLines": "Metro lines",
   "drawnStyle": "Map",
   "stationFindHint": "Name → station",

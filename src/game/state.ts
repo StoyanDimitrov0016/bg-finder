@@ -1,6 +1,7 @@
 import type { CityTier } from "~/data/city-tiers";
 import type { MetroLine } from "~/data/metro";
 import type { Level } from "~/data/regions";
+import type { RailLine } from "~/data/rail-lines";
 import type { RoadKind } from "~/data/road-kinds";
 
 /*
@@ -39,6 +40,8 @@ export interface Settings {
   lines: MetroLine[];
   /** Roads: the kinds that are played; empty is all of them. */
   roads: RoadKind[];
+  /** Trains: the main lines that are played; empty is all of them. */
+  railways: RailLine[];
   mode: Mode;
   /** Seconds, for "name all" mode; null plays without a clock. */
   timeLimit: number | null;

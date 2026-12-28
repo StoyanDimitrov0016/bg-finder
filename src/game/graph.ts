@@ -29,10 +29,7 @@ export function distancesFrom(start: string, pool: Set<string>): Map<string, num
   return distances;
 }
 
-/**
- * One shortest path from `start` to `end` through `pool`, both ends included.
- * @internal
- */
+/** One shortest path from `start` to `end` through `pool`, both ends included. */
 export function shortestPath(start: string, end: string, pool: Set<string>): string[] {
   const fromEnd = distancesFrom(end, pool);
   const path = [start];

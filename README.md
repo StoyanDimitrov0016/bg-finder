@@ -25,7 +25,8 @@ metro. Each has a few ways to play.
   10,000.
 - **Roads.** Motorways, European and national roads, all together or only the kinds you pick. Find
   a road by its number, or tell the number of one on the map.
-- **Trains.** The big stations on the country's railways. Find one, name one, or name them all.
+- **Trains.** The big stations on the country's railways. Find one, name one, or name
+  them all, on the whole network or on the main lines you pick.
 - **Metro.** Sofia's 50 metro stations on their own map, drawn or on satellite imagery. Find a
   station, name one, or name them all, on all four lines or just the ones you pick.
 

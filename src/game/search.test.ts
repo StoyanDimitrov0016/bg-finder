@@ -8,6 +8,7 @@ const BASE: Settings = {
   provinces: [],
   lines: [],
   roads: [],
+  railways: [],
   mode: "find",
   timeLimit: null,
   roundSize: null,

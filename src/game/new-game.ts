@@ -1,7 +1,7 @@
 import { citiesFor } from "~/data/cities";
 import { stationsFor } from "~/data/metro";
 import { regionsFor } from "~/data/regions";
-import { roadsFor, trainStations } from "~/data/transport";
+import { roadsFor, trainStationsFor } from "~/data/transport";
 import { type Progress, weakSpots } from "~/progress/progress";
 import { newSeed, seededRandom, shuffle } from "~/lib/random";
 import { routeAllowance } from "./engine";
@@ -70,7 +70,7 @@ function placesOf(settings: Settings) {
   }
 
   if (settings.level === "trains") {
-    return trainStations.map((station) => station.id);
+    return trainStationsFor(settings.railways).map((station) => station.id);
   }
 
   return regionsFor(settings.level, settings.provinces).map((r) => r.id);
@@ -177,6 +177,7 @@ export function weakSpotsAction(state: GameState, level: Settings["level"], prog
     provinces: [],
     lines: [],
     roads: [],
+    railways: [],
     minPopulation: 10_000,
   };
   // Shuffled first: places nobody asked about yet are all equally unknown.

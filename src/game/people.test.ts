@@ -13,6 +13,7 @@ const SETTINGS: Settings = {
   provinces: [],
   lines: [],
   roads: [],
+  railways: [],
   mode: "compare",
   timeLimit: null,
   roundSize: null,

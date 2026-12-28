@@ -9,6 +9,7 @@ const SETTINGS: Settings = {
   provinces: [],
   lines: [],
   roads: [],
+  railways: [],
   mode: "find",
   timeLimit: null,
   roundSize: 10,

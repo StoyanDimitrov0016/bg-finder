@@ -28,7 +28,8 @@ come in population tiers (100k, 50k, 20k, 10k). A fifth, metro, plays Sofia's 50
 on their own map (dimmed satellite imagery with the four lines): find a named station, name a
 pulsing one, name them all, or route: type every station between two, transfers included. Roads
 plays the motorways, European and national roads (`Settings.roads` holds the kinds, empty means
-all), and trains the big stations of the railway, both on the country's map. `src/game/levels.ts`
+all), and trains the big stations of the railway, on any of its nine main lines
+(`Settings.railways`, picked in the dock or on the map), both on the country's map. `src/game/levels.ts`
 sorts the levels into the menu's groups, territory and transport.
 Ideas for later live in `docs/future-plans.md`.
 
@@ -96,7 +97,8 @@ from Overpass.
 
 - A motorway is drawn only where it is open; its relation also follows the old road elsewhere.
 - Which stations count is a list in the script. Their neighbours are walked along the track, and
-  two stations aren't neighbours when a third lies about on the way.
+  two stations aren't neighbours when a third lies about on the way. A station belongs to every
+  main line it lies on, or on a branch of: a new one goes into `LINES` in the script too.
 - Roads share stretches, so the one asked for takes the click there (`nearest.ts`), and "name" shows the kind of
   its sign: E79 and road 1 are nearly the same line.
 

@@ -26,6 +26,7 @@ const SETTINGS: Settings = {
   provinces: [],
   lines: [],
   roads: [],
+  railways: [],
   mode: "all",
   timeLimit: 60,
   roundSize: null,

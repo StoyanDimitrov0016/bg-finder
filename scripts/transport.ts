@@ -176,6 +176,193 @@ const STATIONS: Array<[bg: string, en: string, osm?: string | Point]> = [
   ["Дългопол", "Dalgopol"],
 ];
 
+/**
+ * The main lines by their official numbers: their stations from end to end, then those on their
+ * branches (a branch has its line's number in front: 71 and 72 leave line 7).
+ */
+const LINES: Record<string, { along: string[]; branches: string[] }> = {
+  L1: {
+    along: [
+      "Kalotina",
+      "Dragoman",
+      "Slivnitsa",
+      "Sofia",
+      "Elin Pelin",
+      "Ihtiman",
+      "Belovo",
+      "Septemvri",
+      "Pazardzhik",
+      "Stamboliyski",
+      "Plovdiv",
+      "Sadovo",
+      "Parvomay",
+      "Dimitrovgrad",
+      "Simeonovgrad",
+      "Harmanli",
+      "Lyubimets",
+      "Svilengrad",
+    ],
+    branches: [
+      "Velingrad",
+      "Avramovo",
+      "Yakoruda",
+      "Razlog",
+      "Bansko",
+      "Dobrinishte",
+      "Peshtera",
+      "Asenovgrad",
+    ],
+  },
+  L2: {
+    along: [
+      "Sofia",
+      "Svoge",
+      "Lakatnik",
+      "Mezdra",
+      "Roman",
+      "Cherven Bryag",
+      "Dolni Dabnik",
+      "Yasen",
+      "Pleven",
+      "Levski",
+      "Pavlikeni",
+      "Resen",
+      "Gorna Oryahovitsa",
+      "Strazhitsa",
+      "Popovo",
+      "Targovishte",
+      "Shumen",
+      "Kaspichan",
+      "Provadia",
+      "Sindel",
+      "Devnya",
+      "Varna",
+    ],
+    branches: [
+      "Svishtov",
+      "Letnitsa",
+      "Lovech",
+      "Troyan",
+      "Smyadovo",
+      "Komunari",
+      "Valchi Dol",
+      "Dobrich",
+      "General Toshevo",
+      "Kardam",
+    ],
+  },
+  L3: {
+    along: [
+      "Sofia",
+      "Gorna Malina",
+      "Pirdop",
+      "Koprivshtitsa",
+      "Karlovo",
+      "Kalofer",
+      "Pavel Banya",
+      "Kazanlak",
+      "Tulovo",
+      "Dabovo",
+      "Gurkovo",
+      "Tvarditsa",
+      "Sliven",
+      "Zimnitsa",
+      "Straldzha",
+      "Karnobat",
+      "Lyulyakovo",
+      "Komunari",
+      "Dalgopol",
+      "Sindel",
+      "Devnya",
+      "Varna",
+    ],
+    branches: [],
+  },
+  L4: {
+    along: [
+      "Ruse",
+      "Dve Mogili",
+      "Byala",
+      "Polski Trambesh",
+      "Gorna Oryahovitsa",
+      "Veliko Tarnovo",
+      "Dryanovo",
+      "Tsareva Livada",
+      "Tryavna",
+      "Dabovo",
+      "Tulovo",
+      "Stara Zagora",
+      "Mihaylovo",
+      "Dimitrovgrad",
+      "Haskovo",
+      "Kardzhali",
+      "Momchilgrad",
+      "Podkova",
+    ],
+    branches: ["Gabrovo"],
+  },
+  L5: {
+    along: [
+      "Sofia",
+      "Pernik",
+      "Radomir",
+      "Dupnitsa",
+      "Blagoevgrad",
+      "Simitli",
+      "Kresna",
+      "Sandanski",
+      "Kulata",
+    ],
+    branches: ["Petrich"],
+  },
+  L6: { along: ["Radomir", "Zemen", "Kyustendil", "Gyueshevo"], branches: [] },
+  L7: {
+    along: [
+      "Mezdra",
+      "Vratsa",
+      "Krivodol",
+      "Boychinovtsi",
+      "Brusartsi",
+      "Oreshets",
+      "Dimovo",
+      "Vidin",
+    ],
+    branches: ["Montana", "Berkovitsa", "Lom"],
+  },
+  L8: {
+    along: [
+      "Plovdiv",
+      "Belozem",
+      "Chirpan",
+      "Mihaylovo",
+      "Stara Zagora",
+      "Nova Zagora",
+      "Kermen",
+      "Yambol",
+      "Zimnitsa",
+      "Straldzha",
+      "Karnobat",
+      "Aytos",
+      "Burgas",
+    ],
+    branches: [
+      "Saedinenie",
+      "Strelcha",
+      "Panagyurishte",
+      "Kaloyanovo",
+      "Karlovo",
+      "Hisarya",
+      "Radnevo",
+      "Galabovo",
+      "Simeonovgrad",
+    ],
+  },
+  L9: {
+    along: ["Ruse", "Vetovo", "Razgrad", "Samuil", "Hitrino", "Kaspichan"],
+    branches: ["Isperih", "Dulovo", "Alfatar", "Silistra"],
+  },
+};
+
 const lengthOf = (line: Point[]) => {
   return line.reduce((sum, point, i) => sum + apart(point, line[i - 1] ?? point), 0);
 };
@@ -503,6 +690,24 @@ export function buildTransport(project: (lonLat: Point) => Point) {
     nameEn,
     point: point.map(round),
     neighbors: neighborsOf(id).toSorted(),
+    lines: Object.entries(LINES)
+      .filter(([, { along, branches }]) => [...along, ...branches].includes(nameEn))
+      .map(([line]) => line),
   }));
-  return { places: { roads, stations }, paths: { roads: roadPaths, tracks: trackPaths } };
+
+  const idOf = (name: string | undefined) => {
+    const stop = stops.find(({ nameEn }) => nameEn === name);
+    if (!stop) {
+      throw new Error(`${name} is on a line but isn't a station`);
+    }
+
+    return stop.id;
+  };
+  const lines = Object.fromEntries(
+    Object.entries(LINES).map(([line, { along, branches }]) => {
+      const [first, ...rest] = [...along, ...branches].map(idOf);
+      return [line, [first, rest[along.length - 2]]];
+    }),
+  );
+  return { places: { roads, lines, stations }, paths: { roads: roadPaths, tracks: trackPaths } };
 }

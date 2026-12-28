@@ -1,5 +1,5 @@
 import { provinces } from "~/data/regions";
-import { roadsFor, trainStationById, trainStations } from "~/data/transport";
+import { railEnds, roadsFor, trainStationById, trainStationsFor } from "~/data/transport";
 import { currentTarget } from "./engine";
 import { routeStates } from "./route-view";
 import type { GameState } from "./state";
@@ -66,37 +66,48 @@ function dotOf(state: RegionState): MapPoint["kind"] {
 /** The railway, with every station's dot on it. */
 export function trainsView(state: GameState): MapView {
   const { phase, settings, route } = state;
-  const ids = trainStations.map(({ id }) => id);
+  const menu = phase === "setup";
+  // The menu's choice changes before any game is dealt with it.
+  const stations = trainStationsFor(settings.railways);
+  const ids = stations.map(({ id }) => id);
   const inPlay = new Set(state.regionIds);
   const target = currentTarget(state);
 
   let states: Record<string, RegionState> = {};
-  let labels = Object.keys(state.results);
+  // The menu names the ends of the lines picked.
+  let labels = menu ? settings.railways.flatMap(railEnds) : Object.keys(state.results);
   let travelled: string[] = [];
   if (route) {
     states = routeStates(state, ids, inPlay);
     travelled = [route.start, route.end, ...route.guesses];
     labels = phase === "done" ? [...travelled, ...route.path] : travelled;
-  } else if (phase !== "setup") {
+  } else if (!menu) {
     states = Object.fromEntries(ids.map((id) => [id, quizState(state, id, inPlay)]));
   }
 
   const named = new Set(labels);
-  const points = trainStations.map(({ id, point }): MapPoint => {
+  const points = stations.map(({ id, point }): MapPoint => {
     const shown = state.revealing && id === target;
     const kind = shown ? "answer" : dotOf(states[id] ?? "idle");
     return { id, point, kind, labelOf: named.has(id) ? id : null };
   });
 
   const asked = target && settings.mode === "name" ? trainStationById(target) : null;
+  const some = !menu && settings.railways.length > 0;
+  const framed = asked ? [asked] : some && stations;
   const picking = target !== null && settings.mode === "find" && !state.revealing;
   return {
     ...PLAIN_MAP,
     ...NO_POINTS,
     forcedLabels: route ? [route.start, route.end] : [target].filter((id) => id !== null),
-    focus: asked ? contextBox([[...asked.point, ...asked.point]]) : null,
+    focus: framed ? contextBox(framed.map(({ point: [x, y] }) => [x, y, x, y])) : null,
     points,
     pickable: picking ? ids : [],
-    network: { kind: "railways", travelled },
+    network: {
+      kind: "railways",
+      travelled,
+      stations: ids,
+      picked: menu ? settings.railways : null,
+    },
   };
 }

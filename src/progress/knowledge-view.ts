@@ -53,7 +53,12 @@ export function knowledgeMap(
       ...PLAIN_MAP,
       ...NO_POINTS,
       points,
-      network: { kind: "railways", travelled: [] },
+      network: {
+        kind: "railways",
+        travelled: [],
+        stations: trainStations.map(({ id }) => id),
+        picked: null,
+      },
     };
   }
 

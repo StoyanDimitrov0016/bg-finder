@@ -58,6 +58,12 @@
 .map-road-sign[data-kind="national"] rect {
   fill: var(--sign-blue);
 }
+.map-road-sign[data-kind="railway"] rect {
+  fill: light-dark(#475569, #64748b);
+}
+.map-road-sign[data-off] {
+  opacity: 0.45;
+}
 .map-road-sign text {
   font-size: 11px;
   font-weight: 700;
@@ -70,6 +76,13 @@
 .map-track {
   stroke: light-dark(#a3b0c2, #566a8f);
   stroke-width: 2px;
+}
+.map-track[data-state="muted"] {
+  stroke: light-dark(#dde3ea, #2f3f5c);
+}
+.map-track[data-state="picked"] {
+  stroke: var(--good);
+  stroke-width: 3px;
 }
 .map-track[data-travelled] {
   stroke: var(--good);

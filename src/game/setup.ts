@@ -1,8 +1,9 @@
 import { citiesFor } from "~/data/cities";
 import { type MetroLine, lines, stationsFor } from "~/data/metro";
 import { provinces, regionsFor } from "~/data/regions";
+import { RAIL_LINES, type RailLine } from "~/data/rail-lines";
 import { ROAD_KINDS, type RoadKind } from "~/data/road-kinds";
-import { roadsFor, trainStations } from "~/data/transport";
+import { roadsFor, trainStationsFor } from "~/data/transport";
 import { asksPeople, modeOn } from "./modes";
 import { CITY_ROUND, type Mode, PEOPLE_ROUND, ROUND_SIZES, type Settings } from "./state";
 
@@ -49,7 +50,7 @@ export function placeCount(settings: Settings) {
   }
 
   if (settings.level === "trains") {
-    return trainStations.length;
+    return trainStationsFor(settings.railways).length;
   }
 
   return regionsFor(settings.level, settings.provinces).length;
@@ -99,6 +100,10 @@ export function toggleLine(settings: Settings, id: MetroLine): Partial<Settings>
 
 export function toggleRoads(settings: Settings, kind: RoadKind): Partial<Settings> {
   return { roads: toggle(settings.roads, kind, ROAD_KINDS.length) };
+}
+
+export function toggleRailway(settings: Settings, line: RailLine): Partial<Settings> {
+  return { railways: toggle(settings.railways, line, RAIL_LINES.length) };
 }
 
 /** A route needs room: Sofia City is a single municipality. */

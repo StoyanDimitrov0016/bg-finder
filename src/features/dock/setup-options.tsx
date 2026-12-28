@@ -13,6 +13,9 @@ import {
 import type { ReactNode } from "react";
 import { CITY_TIERS } from "~/data/city-tiers";
 import { lines } from "~/data/metro";
+import { placeName } from "~/data/places";
+import { RAIL_LINES, railNumber } from "~/data/rail-lines";
+import { railEnds } from "~/data/transport";
 import { ROAD_KINDS } from "~/data/road-kinds";
 import { useChangeSettings, useGame } from "~/game/game-context";
 import type { Settings } from "~/game/state";
@@ -23,6 +26,7 @@ import {
   roundSizesFor,
   timeLimitsFor,
   toggleLine,
+  toggleRailway,
   toggleRoads,
 } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
@@ -95,7 +99,7 @@ function OptionRow({ icon, label, children }: OptionRowProps) {
   );
 }
 
-/** Which places: provinces picked on the map, metro lines, kinds of road, the size of the cities, or all. */
+/** Which places: provinces picked on the map, metro or railway lines, kinds of road, the size of the cities, or all. */
 function AreaOption() {
   const { settings } = useGame();
   const change = useChangeSettings();
@@ -105,7 +109,7 @@ function AreaOption() {
     return <PickedProvinces />;
   }
 
-  if (settings.level === "metro" || settings.level === "roads") {
+  if (settings.level === "metro" || settings.level === "roads" || settings.level === "trains") {
     return <Switches />;
   }
 
@@ -175,22 +179,37 @@ function PickedProvinces() {
   );
 }
 
-/** The metro's lines, or the kinds of road. */
+/** The metro's lines, the kinds of road, or the railway's lines, which the map picks too. */
 function Switches() {
   const { settings } = useGame();
   const change = useChangeSettings();
-  const { t } = useLang();
+  const { lang, t } = useLang();
 
   return (
     <>
-      {settings.level === "metro" ? (
+      {settings.level === "trains" && (
+        <SwitchTray
+          label={t("railLines")}
+          options={RAIL_LINES.map((line) => ({
+            value: line,
+            label: railNumber(line),
+            hint: railEnds(line)
+              .map((id) => placeName(id, lang))
+              .join(" – "),
+          }))}
+          chosen={settings.railways}
+          onToggle={(line) => change(toggleRailway(settings, line))}
+        />
+      )}
+      {settings.level === "metro" && (
         <SwitchTray
           label={t("metroLines")}
           options={lines.map(({ id, color }) => ({ value: id, label: id, color }))}
           chosen={settings.lines}
           onToggle={(line) => change(toggleLine(settings, line))}
         />
-      ) : (
+      )}
+      {settings.level === "roads" && (
         <SwitchTray
           label={t("roads")}
           options={ROAD_KINDS.map((kind) => ({ value: kind, label: t(kind) }))}

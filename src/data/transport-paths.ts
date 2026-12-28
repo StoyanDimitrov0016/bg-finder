@@ -7,6 +7,7 @@ export interface Track {
   /** The stations at its two ends. */
   ends: [string, string];
   path: string;
+  stretches: Array<Array<[number, number]>>;
 }
 
 const toPath = (corners: string[]) => `M${corners.join("L")}`;
@@ -18,7 +19,12 @@ function toPoint(corner: string): [number, number] {
 
 export const tracks: Track[] = Object.entries(data.tracks).map(([key, packed]) => {
   const [from = "", to = ""] = key.split("|");
-  return { ends: [from, to], path: readLines(packed).map(toPath).join("") };
+  const lines = readLines(packed);
+  return {
+    ends: [from, to],
+    path: lines.map(toPath).join(""),
+    stretches: lines.map((line) => line.map(toPoint)),
+  };
 });
 
 export interface RoadLine {

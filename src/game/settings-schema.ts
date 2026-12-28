@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CITY_TIERS } from "~/data/city-tiers";
 import type { MetroLine } from "~/data/metro";
+import { RAIL_LINES } from "~/data/rail-lines";
 import { ROAD_KINDS } from "~/data/road-kinds";
 import type { Level } from "~/data/regions";
 import { modesFor } from "./modes";
@@ -38,6 +39,7 @@ export const ModeSchema = z.enum(MODES);
 export const ProvinceIdSchema = z.string().regex(/^BG-(0[1-9]|1\d|2[0-8])$/);
 export const MetroLineSchema = z.enum(LINES);
 export const RoadKindSchema = z.enum(ROAD_KINDS);
+export const RailLineSchema = z.enum(RAIL_LINES);
 export const SecondsSchema = z.number().int().positive().max(3600);
 export const RoundSizeSchema = z.literal(ROUND_SIZES);
 export const TierSchema = z.literal(CITY_TIERS);
@@ -47,8 +49,9 @@ const FieldsSchema = z.object({
   level: LevelSchema,
   provinces: z.array(ProvinceIdSchema).max(28),
   lines: z.array(MetroLineSchema).max(LINES.length),
-  // Games and rooms begun before there were roads don't have it.
+  // Games and rooms begun before there were roads and trains don't have these two.
   roads: z.array(RoadKindSchema).max(ROAD_KINDS.length).default([]),
+  railways: z.array(RailLineSchema).max(RAIL_LINES.length).default([]),
   mode: ModeSchema,
   timeLimit: SecondsSchema.nullable(),
   roundSize: RoundSizeSchema.nullable(),

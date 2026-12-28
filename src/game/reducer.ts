@@ -24,11 +24,12 @@ import {
   toSetup,
   widen,
 } from "./engine";
+import { RAIL_LINES } from "~/data/rail-lines";
 import { roadsFor, trainStations } from "~/data/transport";
 import type { BestRecord, GameKind, GameState, Point, Route, Settings } from "./state";
 import { compareBest, keepsBest } from "./records";
 import type { SavedRun } from "./saved-run";
-import { toggleProvince } from "./setup";
+import { toggleProvince, toggleRailway } from "./setup";
 
 /**
  * How long a missed answer stays on screen before the next question.
@@ -172,11 +173,17 @@ function confirmPin(state: GameState) {
   });
 }
 
-/** The menu picks provinces to play their municipalities; a game takes the click as an answer. */
+/** The menu picks provinces to play their municipalities, or railway lines; a game takes the click as an answer. */
 function selectOnMap(state: GameState, regionId: string, now: number) {
   const { level } = state.settings;
   if (state.phase === "setup" && level === "municipalities") {
     const change = toggleProvince(state.settings, regionId);
+    return { ...state, settings: { ...state.settings, ...change } };
+  }
+
+  if (state.phase === "setup" && level === "trains") {
+    const line = RAIL_LINES.find((id) => id === regionId);
+    const change = line ? toggleRailway(state.settings, line) : {};
     return { ...state, settings: { ...state.settings, ...change } };
   }
 

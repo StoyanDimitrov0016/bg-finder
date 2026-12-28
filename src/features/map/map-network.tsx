@@ -1,8 +1,10 @@
 import { roadById } from "~/data/transport";
-import { roadLine, tracks } from "~/data/transport-paths";
+import { roadLine } from "~/data/transport-paths";
 import type { MapNetwork, MapView } from "~/game/view";
 import { labelsWithRoom } from "./label-room";
-import { nearestRoad } from "./nearest";
+import { nearestLine } from "./nearest";
+import { MapSign, SIGN_HEIGHT, signWidth } from "./map-sign";
+import { Railways } from "./railways";
 import { SnapPicker } from "./snap-picker";
 
 interface MapNetworkLinesProps {
@@ -16,28 +18,11 @@ interface MapNetworkLinesProps {
 /** The roads or the railways over the country. It loads with their lines, when a level needs them. */
 export function MapNetworkLines({ network, flash, pixelsPerUnit, onSelect }: MapNetworkLinesProps) {
   if (network.kind === "railways") {
-    return <Railways travelled={network.travelled} />;
+    return <Railways network={network} pixelsPerUnit={pixelsPerUnit} onSelect={onSelect} />;
   }
 
   return (
     <Roads network={network} flash={flash} pixelsPerUnit={pixelsPerUnit} onSelect={onSelect} />
-  );
-}
-
-function Railways({ travelled }: { travelled: string[] }) {
-  const known = new Set(travelled);
-
-  return (
-    <g>
-      {tracks.map(({ ends, path }) => (
-        <path
-          key={ends.join()}
-          className="map-track"
-          d={path}
-          data-travelled={ends.every((id) => known.has(id)) ? "" : null}
-        />
-      ))}
-    </g>
   );
 }
 
@@ -55,7 +40,7 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
       return road && line ? [{ road, line, state }] : [];
     })
     .toSorted((a, b) => DRAWN_LAST.indexOf(a.state) - DRAWN_LAST.indexOf(b.state));
-  const lines = roads.map(({ road, line }) => ({ id: road.id, line }));
+  const lines = roads.map(({ road, line }) => ({ id: road.id, stretches: line.stretches }));
 
   const signs = roads
     .filter(({ road }) => network.labels.includes(road.id))
@@ -89,7 +74,7 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
       </g>
       {network.picking && (
         <SnapPicker
-          nearest={(at, reach) => nearestRoad(lines, network.asked, at, reach)}
+          nearest={(at, reach) => nearestLine(lines, network.asked, at, reach)}
           pixelsPerUnit={pixelsPerUnit}
           onPick={onSelect}
         />
@@ -97,24 +82,8 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
       {signs
         .filter(({ id }) => room.has(id))
         .map(({ id, road, middle, width }) => (
-          <g
-            key={id}
-            className="map-road-sign"
-            data-kind={road.kind}
-            style={{
-              transform: `translate(${middle[0]}px, ${middle[1]}px) scale(calc(1 / (var(--k, 1) * var(--s, 1))))`,
-            }}
-          >
-            <rect x={-width / 2} y={-SIGN_HEIGHT / 2} width={width} height={SIGN_HEIGHT} rx={3} />
-            <text>{road.ref}</text>
-          </g>
+          <MapSign key={id} at={middle} width={width} kind={road.kind} text={road.ref} />
         ))}
     </>
   );
-}
-
-const SIGN_HEIGHT = 17;
-
-function signWidth(ref: string) {
-  return ref.length * 8 + 9;
 }
