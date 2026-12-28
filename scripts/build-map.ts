@@ -20,6 +20,9 @@
  *   main square where Wikidata's point can be a kilometre or two off. Fetched by
  *   scripts/fetch-city-centers.ts.
  *
+ * and src/data/transport.json with transport-paths.json, the roads and railways on the same map
+ * (scripts/transport.ts).
+ *
  * Run with `pnpm map`.
  */
 import { writeFileSync } from "node:fs";
@@ -31,6 +34,7 @@ import { z } from "zod";
 import { AreaCollectionSchema, AreaFeatureSchema, readJson } from "./json.ts";
 import { createBorders, packLine } from "./lines.ts";
 import { PopulationSchema } from "./raw-schemas.ts";
+import { buildTransport } from "./transport.ts";
 
 type Position = [number, number];
 type Ring = Position[];
@@ -520,6 +524,10 @@ const map = {
 };
 
 writeFileSync("src/data/bulgaria.json", JSON.stringify(map));
+
+const transport = buildTransport((lonLat) => project(lonLat));
+writeFileSync("src/data/transport.json", JSON.stringify(transport.places));
+writeFileSync("src/data/transport-paths.json", JSON.stringify(transport.paths));
 const size = Math.round(JSON.stringify(map).length / 1024);
 console.warn(
   `Wrote ${map.provinces.length} provinces, ${map.municipalities.length} municipalities and ` +

@@ -1,0 +1,806 @@
+{
+  "roads": [
+    {
+      "id": "road-e70",
+      "kind": "european",
+      "ref": "E70",
+      "nameBg": "E70",
+      "nameEn": "E70",
+      "aliases": []
+    },
+    {
+      "id": "road-e772",
+      "kind": "european",
+      "ref": "E772",
+      "nameBg": "E772",
+      "nameEn": "E772",
+      "aliases": []
+    },
+    {
+      "id": "road-e773",
+      "kind": "european",
+      "ref": "E773",
+      "nameBg": "E773",
+      "nameEn": "E773",
+      "aliases": []
+    },
+    {
+      "id": "road-e79",
+      "kind": "european",
+      "ref": "E79",
+      "nameBg": "E79",
+      "nameEn": "E79",
+      "aliases": []
+    },
+    {
+      "id": "road-e80",
+      "kind": "european",
+      "ref": "E80",
+      "nameBg": "E80",
+      "nameEn": "E80",
+      "aliases": []
+    },
+    {
+      "id": "road-e83",
+      "kind": "european",
+      "ref": "E83",
+      "nameBg": "E83",
+      "nameEn": "E83",
+      "aliases": []
+    },
+    {
+      "id": "road-e85",
+      "kind": "european",
+      "ref": "E85",
+      "nameBg": "E85",
+      "nameEn": "E85",
+      "aliases": []
+    },
+    {
+      "id": "road-e87",
+      "kind": "european",
+      "ref": "E87",
+      "nameBg": "E87",
+      "nameEn": "E87",
+      "aliases": []
+    },
+    {
+      "id": "road-e871",
+      "kind": "european",
+      "ref": "E871",
+      "nameBg": "E871",
+      "nameEn": "E871",
+      "aliases": []
+    },
+    {
+      "id": "road-a1",
+      "kind": "motorway",
+      "ref": "A1",
+      "nameBg": "A1 Тракия",
+      "nameEn": "A1 Trakia",
+      "aliases": ["A1", "Тракия", "Trakia"]
+    },
+    {
+      "id": "road-a2",
+      "kind": "motorway",
+      "ref": "A2",
+      "nameBg": "A2 Хемус",
+      "nameEn": "A2 Hemus",
+      "aliases": ["A2", "Хемус", "Hemus"]
+    },
+    {
+      "id": "road-a3",
+      "kind": "motorway",
+      "ref": "A3",
+      "nameBg": "A3 Струма",
+      "nameEn": "A3 Struma",
+      "aliases": ["A3", "Струма", "Struma"]
+    },
+    {
+      "id": "road-a4",
+      "kind": "motorway",
+      "ref": "A4",
+      "nameBg": "A4 Марица",
+      "nameEn": "A4 Maritsa",
+      "aliases": ["A4", "Марица", "Maritsa"]
+    },
+    {
+      "id": "road-a6",
+      "kind": "motorway",
+      "ref": "A6",
+      "nameBg": "A6 Европа",
+      "nameEn": "A6 Europe",
+      "aliases": ["A6", "Европа", "Europe"]
+    },
+    {
+      "id": "road-1",
+      "kind": "national",
+      "ref": "1",
+      "nameBg": "Път 1",
+      "nameEn": "Road 1",
+      "aliases": ["1"]
+    },
+    {
+      "id": "road-2",
+      "kind": "national",
+      "ref": "2",
+      "nameBg": "Път 2",
+      "nameEn": "Road 2",
+      "aliases": ["2"]
+    },
+    {
+      "id": "road-3",
+      "kind": "national",
+      "ref": "3",
+      "nameBg": "Път 3",
+      "nameEn": "Road 3",
+      "aliases": ["3"]
+    },
+    {
+      "id": "road-4",
+      "kind": "national",
+      "ref": "4",
+      "nameBg": "Път 4",
+      "nameEn": "Road 4",
+      "aliases": ["4"]
+    },
+    {
+      "id": "road-5",
+      "kind": "national",
+      "ref": "5",
+      "nameBg": "Път 5",
+      "nameEn": "Road 5",
+      "aliases": ["5"]
+    },
+    {
+      "id": "road-6",
+      "kind": "national",
+      "ref": "6",
+      "nameBg": "Път 6",
+      "nameEn": "Road 6",
+      "aliases": ["6"]
+    },
+    {
+      "id": "road-7",
+      "kind": "national",
+      "ref": "7",
+      "nameBg": "Път 7",
+      "nameEn": "Road 7",
+      "aliases": ["7"]
+    },
+    {
+      "id": "road-8",
+      "kind": "national",
+      "ref": "8",
+      "nameBg": "Път 8",
+      "nameEn": "Road 8",
+      "aliases": ["8"]
+    },
+    {
+      "id": "road-9",
+      "kind": "national",
+      "ref": "9",
+      "nameBg": "Път 9",
+      "nameEn": "Road 9",
+      "aliases": ["9"]
+    }
+  ],
+  "stations": [
+    {
+      "id": "rail-vidin",
+      "nameBg": "Видин",
+      "nameEn": "Vidin",
+      "point": [103.6, 61.1],
+      "neighbors": ["rail-oreshets"]
+    },
+    {
+      "id": "rail-oreshets",
+      "nameBg": "Орешец",
+      "nameEn": "Oreshets",
+      "point": [81.4, 129.8],
+      "neighbors": ["rail-brusartsi", "rail-vidin"]
+    },
+    {
+      "id": "rail-brusartsi",
+      "nameBg": "Брусарци",
+      "nameEn": "Brusartsi",
+      "point": [132.5, 130],
+      "neighbors": ["rail-boychinovtsi", "rail-lom", "rail-oreshets"]
+    },
+    {
+      "id": "rail-lom",
+      "nameBg": "Лом",
+      "nameEn": "Lom",
+      "point": [159, 97.3],
+      "neighbors": ["rail-brusartsi"]
+    },
+    {
+      "id": "rail-boychinovtsi",
+      "nameBg": "Бойчиновци",
+      "nameEn": "Boychinovtsi",
+      "point": [172.2, 171.6],
+      "neighbors": ["rail-brusartsi", "rail-montana", "rail-vratsa"]
+    },
+    {
+      "id": "rail-montana",
+      "nameBg": "Монтана",
+      "nameEn": "Montana",
+      "point": [155, 185.4],
+      "neighbors": ["rail-berkovitsa", "rail-boychinovtsi"]
+    },
+    {
+      "id": "rail-berkovitsa",
+      "nameBg": "Берковица",
+      "nameEn": "Berkovitsa",
+      "point": [140.1, 221],
+      "neighbors": ["rail-montana"]
+    },
+    {
+      "id": "rail-vratsa",
+      "nameBg": "Враца",
+      "nameEn": "Vratsa",
+      "point": [204.9, 229.2],
+      "neighbors": ["rail-boychinovtsi", "rail-mezdra"]
+    },
+    {
+      "id": "rail-mezdra",
+      "nameBg": "Мездра",
+      "nameEn": "Mezdra",
+      "point": [229.1, 243.8],
+      "neighbors": ["rail-roman", "rail-svoge", "rail-vratsa"]
+    },
+    {
+      "id": "rail-roman",
+      "nameBg": "Роман",
+      "nameEn": "Roman",
+      "point": [261.3, 241.8],
+      "neighbors": ["rail-cherven-bryag", "rail-mezdra"]
+    },
+    {
+      "id": "rail-cherven-bryag",
+      "nameBg": "Червен бряг",
+      "nameEn": "Cherven Bryag",
+      "point": [286.2, 214.9],
+      "neighbors": ["rail-roman", "rail-yasen"]
+    },
+    {
+      "id": "rail-svoge",
+      "nameBg": "Своге",
+      "nameEn": "Svoge",
+      "point": [171.2, 281.5],
+      "neighbors": ["rail-mezdra", "rail-sofia"]
+    },
+    {
+      "id": "rail-yasen",
+      "nameBg": "Ясен",
+      "nameEn": "Yasen",
+      "point": [356.8, 183.3],
+      "neighbors": ["rail-cherven-bryag", "rail-pleven"]
+    },
+    {
+      "id": "rail-pleven",
+      "nameBg": "Плевен",
+      "nameEn": "Pleven",
+      "point": [369.7, 186.2],
+      "neighbors": ["rail-levski", "rail-yasen"]
+    },
+    {
+      "id": "rail-levski",
+      "nameBg": "Левски",
+      "nameEn": "Levski",
+      "point": [451.6, 201.6],
+      "neighbors": ["rail-lovech", "rail-pavlikeni", "rail-pleven", "rail-svishtov"]
+    },
+    {
+      "id": "rail-svishtov",
+      "nameBg": "Свищов",
+      "nameEn": "Svishtov",
+      "point": [481.7, 143.5],
+      "neighbors": ["rail-levski"]
+    },
+    {
+      "id": "rail-lovech",
+      "nameBg": "Ловеч",
+      "nameEn": "Lovech",
+      "point": [383.6, 246.9],
+      "neighbors": ["rail-levski", "rail-troyan"]
+    },
+    {
+      "id": "rail-troyan",
+      "nameBg": "Троян",
+      "nameEn": "Troyan",
+      "point": [384.3, 301.6],
+      "neighbors": ["rail-lovech"]
+    },
+    {
+      "id": "rail-pavlikeni",
+      "nameBg": "Павликени",
+      "nameEn": "Pavlikeni",
+      "point": [476.2, 226.8],
+      "neighbors": ["rail-levski", "rail-resen"]
+    },
+    {
+      "id": "rail-resen",
+      "nameBg": "Ресен",
+      "nameEn": "Resen",
+      "point": [517.1, 237.7],
+      "neighbors": ["rail-gorna-oryahovitsa", "rail-pavlikeni"]
+    },
+    {
+      "id": "rail-gorna-oryahovitsa",
+      "nameBg": "Горна Оряховица",
+      "nameEn": "Gorna Oryahovitsa",
+      "point": [535.4, 246.5],
+      "neighbors": ["rail-polski-trambesh", "rail-popovo", "rail-resen", "rail-veliko-tarnovo"]
+    },
+    {
+      "id": "rail-veliko-tarnovo",
+      "nameBg": "Велико Търново",
+      "nameEn": "Veliko Tarnovo",
+      "point": [528.7, 260.6],
+      "neighbors": ["rail-gorna-oryahovitsa", "rail-tsareva-livada"]
+    },
+    {
+      "id": "rail-tsareva-livada",
+      "nameBg": "Царева ливада",
+      "nameEn": "Tsareva Livada",
+      "point": [500.1, 290.8],
+      "neighbors": ["rail-gabrovo", "rail-tryavna", "rail-veliko-tarnovo"]
+    },
+    {
+      "id": "rail-gabrovo",
+      "nameBg": "Габрово",
+      "nameEn": "Gabrovo",
+      "point": [478.6, 301],
+      "neighbors": ["rail-tsareva-livada"]
+    },
+    {
+      "id": "rail-tryavna",
+      "nameBg": "Трявна",
+      "nameEn": "Tryavna",
+      "point": [506.8, 303.5],
+      "neighbors": ["rail-dabovo", "rail-tsareva-livada"]
+    },
+    {
+      "id": "rail-dabovo",
+      "nameBg": "Дъбово",
+      "nameEn": "Dabovo",
+      "point": [529, 358.7],
+      "neighbors": ["rail-sliven", "rail-tryavna", "rail-tulovo"]
+    },
+    {
+      "id": "rail-tulovo",
+      "nameBg": "Тулово",
+      "nameEn": "Tulovo",
+      "point": [516, 367.8],
+      "neighbors": ["rail-dabovo", "rail-kazanlak", "rail-stara-zagora"]
+    },
+    {
+      "id": "rail-kazanlak",
+      "nameBg": "Казанлък",
+      "nameEn": "Kazanlak",
+      "point": [490.3, 358.9],
+      "neighbors": ["rail-karlovo", "rail-tulovo"]
+    },
+    {
+      "id": "rail-sliven",
+      "nameBg": "Сливен",
+      "nameEn": "Sliven",
+      "point": [638.6, 346.6],
+      "neighbors": ["rail-dabovo", "rail-zimnitsa"]
+    },
+    {
+      "id": "rail-zimnitsa",
+      "nameBg": "Зимница",
+      "nameEn": "Zimnitsa",
+      "point": [679.9, 363.4],
+      "neighbors": ["rail-karnobat", "rail-sliven", "rail-yambol"]
+    },
+    {
+      "id": "rail-karnobat",
+      "nameBg": "Карнобат",
+      "nameEn": "Karnobat",
+      "point": [739.2, 344.8],
+      "neighbors": ["rail-aytos", "rail-komunari", "rail-zimnitsa"]
+    },
+    {
+      "id": "rail-aytos",
+      "nameBg": "Айтос",
+      "nameEn": "Aytos",
+      "point": [781.2, 338.1],
+      "neighbors": ["rail-burgas", "rail-karnobat"]
+    },
+    {
+      "id": "rail-burgas",
+      "nameBg": "Бургас",
+      "nameEn": "Burgas",
+      "point": [817.8, 380.8],
+      "neighbors": ["rail-aytos"]
+    },
+    {
+      "id": "rail-komunari",
+      "nameBg": "Комунари",
+      "nameEn": "Komunari",
+      "point": [786.6, 271.5],
+      "neighbors": ["rail-karnobat", "rail-shumen", "rail-sindel"]
+    },
+    {
+      "id": "rail-sindel",
+      "nameBg": "Синдел",
+      "nameEn": "Sindel",
+      "point": [834, 245.4],
+      "neighbors": ["rail-dobrich", "rail-komunari", "rail-provadia", "rail-varna"]
+    },
+    {
+      "id": "rail-provadia",
+      "nameBg": "Провадия",
+      "nameEn": "Provadia",
+      "point": [808.7, 231.8],
+      "neighbors": ["rail-kaspichan", "rail-sindel"]
+    },
+    {
+      "id": "rail-kaspichan",
+      "nameBg": "Каспичан",
+      "nameEn": "Kaspichan",
+      "point": [765.9, 206.8],
+      "neighbors": ["rail-provadia", "rail-samuil", "rail-shumen"]
+    },
+    {
+      "id": "rail-shumen",
+      "nameBg": "Шумен",
+      "nameEn": "Shumen",
+      "point": [731.4, 216],
+      "neighbors": ["rail-kaspichan", "rail-komunari", "rail-targovishte"]
+    },
+    {
+      "id": "rail-targovishte",
+      "nameBg": "Търговище",
+      "nameEn": "Targovishte",
+      "point": [674.6, 218.8],
+      "neighbors": ["rail-popovo", "rail-shumen"]
+    },
+    {
+      "id": "rail-popovo",
+      "nameBg": "Попово",
+      "nameEn": "Popovo",
+      "point": [620.8, 204.7],
+      "neighbors": ["rail-gorna-oryahovitsa", "rail-targovishte"]
+    },
+    {
+      "id": "rail-razgrad",
+      "nameBg": "Разград",
+      "nameEn": "Razgrad",
+      "point": [663, 154.1],
+      "neighbors": ["rail-ruse", "rail-samuil"]
+    },
+    {
+      "id": "rail-samuil",
+      "nameBg": "Самуил",
+      "nameEn": "Samuil",
+      "point": [698.7, 165.2],
+      "neighbors": ["rail-kaspichan", "rail-razgrad", "rail-silistra"]
+    },
+    {
+      "id": "rail-ruse",
+      "nameBg": "Русе",
+      "nameEn": "Ruse",
+      "point": [577, 98.2],
+      "neighbors": ["rail-byala", "rail-razgrad"]
+    },
+    {
+      "id": "rail-byala",
+      "nameBg": "Бяла",
+      "nameEn": "Byala",
+      "point": [533.2, 176.3],
+      "neighbors": ["rail-polski-trambesh", "rail-ruse"]
+    },
+    {
+      "id": "rail-polski-trambesh",
+      "nameBg": "Полски Тръмбеш",
+      "nameEn": "Polski Trambesh",
+      "point": [527.8, 197.4],
+      "neighbors": ["rail-byala", "rail-gorna-oryahovitsa"]
+    },
+    {
+      "id": "rail-silistra",
+      "nameBg": "Силистра",
+      "nameEn": "Silistra",
+      "point": [774.9, 35.3],
+      "neighbors": ["rail-samuil"]
+    },
+    {
+      "id": "rail-dobrich",
+      "nameBg": "Добрич",
+      "nameEn": "Dobrich",
+      "point": [865, 149.9],
+      "neighbors": ["rail-kardam", "rail-sindel"]
+    },
+    {
+      "id": "rail-kardam",
+      "nameBg": "Кардам",
+      "nameEn": "Kardam",
+      "point": [909.9, 108.6],
+      "neighbors": ["rail-dobrich"]
+    },
+    {
+      "id": "rail-varna",
+      "nameBg": "Варна",
+      "nameEn": "Varna",
+      "point": [882.3, 228],
+      "neighbors": ["rail-sindel"]
+    },
+    {
+      "id": "rail-karlovo",
+      "nameBg": "Карлово",
+      "nameEn": "Karlovo",
+      "point": [398.2, 354.8],
+      "neighbors": ["rail-hisarya", "rail-kazanlak", "rail-plovdiv", "rail-sofia"]
+    },
+    {
+      "id": "rail-hisarya",
+      "nameBg": "Хисаря",
+      "nameEn": "Hisarya",
+      "point": [381.7, 381.8],
+      "neighbors": ["rail-karlovo", "rail-plovdiv"]
+    },
+    {
+      "id": "rail-sofia",
+      "nameBg": "София",
+      "nameEn": "Sofia",
+      "point": [165.6, 334.3],
+      "neighbors": ["rail-ihtiman", "rail-kalotina", "rail-karlovo", "rail-pernik", "rail-svoge"]
+    },
+    {
+      "id": "rail-pernik",
+      "nameBg": "Перник",
+      "nameEn": "Pernik",
+      "point": [119.5, 356.8],
+      "neighbors": ["rail-radomir", "rail-sofia"]
+    },
+    {
+      "id": "rail-radomir",
+      "nameBg": "Радомир",
+      "nameEn": "Radomir",
+      "point": [106.8, 369.8],
+      "neighbors": ["rail-dupnitsa", "rail-kyustendil", "rail-pernik"]
+    },
+    {
+      "id": "rail-kyustendil",
+      "nameBg": "Кюстендил",
+      "nameEn": "Kyustendil",
+      "point": [62.8, 421.9],
+      "neighbors": ["rail-gyueshevo", "rail-radomir"]
+    },
+    {
+      "id": "rail-gyueshevo",
+      "nameBg": "Гюешево",
+      "nameEn": "Gyueshevo",
+      "point": [29.8, 432.2],
+      "neighbors": ["rail-kyustendil"]
+    },
+    {
+      "id": "rail-dupnitsa",
+      "nameBg": "Дупница",
+      "nameEn": "Dupnitsa",
+      "point": [129.1, 429.9],
+      "neighbors": ["rail-blagoevgrad", "rail-radomir"]
+    },
+    {
+      "id": "rail-blagoevgrad",
+      "nameBg": "Благоевград",
+      "nameEn": "Blagoevgrad",
+      "point": [124.7, 482.5],
+      "neighbors": ["rail-dupnitsa", "rail-sandanski"]
+    },
+    {
+      "id": "rail-sandanski",
+      "nameBg": "Сандански",
+      "nameEn": "Sandanski",
+      "point": [148.7, 583.6],
+      "neighbors": ["rail-blagoevgrad", "rail-kulata", "rail-petrich"]
+    },
+    {
+      "id": "rail-petrich",
+      "nameBg": "Петрич",
+      "nameEn": "Petrich",
+      "point": [140.8, 612.1],
+      "neighbors": ["rail-kulata", "rail-sandanski"]
+    },
+    {
+      "id": "rail-kulata",
+      "nameBg": "Кулата",
+      "nameEn": "Kulata",
+      "point": [165.5, 616.3],
+      "neighbors": ["rail-petrich", "rail-sandanski"]
+    },
+    {
+      "id": "rail-ihtiman",
+      "nameBg": "Ихтиман",
+      "nameEn": "Ihtiman",
+      "point": [239.5, 396.1],
+      "neighbors": ["rail-septemvri", "rail-sofia"]
+    },
+    {
+      "id": "rail-septemvri",
+      "nameBg": "Септември",
+      "nameEn": "Septemvri",
+      "point": [291.3, 445.1],
+      "neighbors": ["rail-ihtiman", "rail-pazardzhik", "rail-velingrad"]
+    },
+    {
+      "id": "rail-pazardzhik",
+      "nameBg": "Пазарджик",
+      "nameEn": "Pazardzhik",
+      "point": [321.1, 452.8],
+      "neighbors": ["rail-septemvri", "rail-stamboliyski"]
+    },
+    {
+      "id": "rail-stamboliyski",
+      "nameBg": "Стамболийски",
+      "nameEn": "Stamboliyski",
+      "point": [355.1, 461],
+      "neighbors": ["rail-pazardzhik", "rail-peshtera", "rail-plovdiv"]
+    },
+    {
+      "id": "rail-peshtera",
+      "nameBg": "Пещера",
+      "nameEn": "Peshtera",
+      "point": [319.4, 481.7],
+      "neighbors": ["rail-stamboliyski"]
+    },
+    {
+      "id": "rail-panagyurishte",
+      "nameBg": "Панагюрище",
+      "nameEn": "Panagyurishte",
+      "point": [302.4, 383.8],
+      "neighbors": ["rail-plovdiv"]
+    },
+    {
+      "id": "rail-plovdiv",
+      "nameBg": "Пловдив",
+      "nameEn": "Plovdiv",
+      "point": [387.5, 461],
+      "neighbors": [
+        "rail-asenovgrad",
+        "rail-chirpan",
+        "rail-hisarya",
+        "rail-karlovo",
+        "rail-panagyurishte",
+        "rail-parvomay",
+        "rail-stamboliyski"
+      ]
+    },
+    {
+      "id": "rail-asenovgrad",
+      "nameBg": "Асеновград",
+      "nameEn": "Asenovgrad",
+      "point": [407.6, 486.7],
+      "neighbors": ["rail-plovdiv"]
+    },
+    {
+      "id": "rail-chirpan",
+      "nameBg": "Чирпан",
+      "nameEn": "Chirpan",
+      "point": [482.2, 446.5],
+      "neighbors": ["rail-dimitrovgrad", "rail-plovdiv", "rail-stara-zagora"]
+    },
+    {
+      "id": "rail-parvomay",
+      "nameBg": "Първомай",
+      "nameEn": "Parvomay",
+      "point": [463.9, 468.5],
+      "neighbors": ["rail-dimitrovgrad", "rail-plovdiv"]
+    },
+    {
+      "id": "rail-dimitrovgrad",
+      "nameBg": "Димитровград",
+      "nameEn": "Dimitrovgrad",
+      "point": [522.4, 478.1],
+      "neighbors": [
+        "rail-chirpan",
+        "rail-haskovo",
+        "rail-parvomay",
+        "rail-simeonovgrad",
+        "rail-stara-zagora"
+      ]
+    },
+    {
+      "id": "rail-haskovo",
+      "nameBg": "Хасково",
+      "nameEn": "Haskovo",
+      "point": [520.4, 504.2],
+      "neighbors": ["rail-dimitrovgrad", "rail-kardzhali"]
+    },
+    {
+      "id": "rail-kardzhali",
+      "nameBg": "Кърджали",
+      "nameEn": "Kardzhali",
+      "point": [490, 568.7],
+      "neighbors": ["rail-haskovo", "rail-podkova"]
+    },
+    {
+      "id": "rail-podkova",
+      "nameBg": "Подкова",
+      "nameEn": "Podkova",
+      "point": [490.4, 615.7],
+      "neighbors": ["rail-kardzhali"]
+    },
+    {
+      "id": "rail-simeonovgrad",
+      "nameBg": "Симеоновград",
+      "nameEn": "Simeonovgrad",
+      "point": [562.5, 484.4],
+      "neighbors": ["rail-dimitrovgrad", "rail-harmanli", "rail-radnevo"]
+    },
+    {
+      "id": "rail-harmanli",
+      "nameBg": "Харманли",
+      "nameEn": "Harmanli",
+      "point": [575.1, 506.1],
+      "neighbors": ["rail-simeonovgrad", "rail-svilengrad"]
+    },
+    {
+      "id": "rail-svilengrad",
+      "nameBg": "Свиленград",
+      "nameEn": "Svilengrad",
+      "point": [610.3, 537.4],
+      "neighbors": ["rail-harmanli"]
+    },
+    {
+      "id": "rail-stara-zagora",
+      "nameBg": "Стара Загора",
+      "nameEn": "Stara Zagora",
+      "point": [527.9, 401],
+      "neighbors": ["rail-chirpan", "rail-dimitrovgrad", "rail-nova-zagora", "rail-tulovo"]
+    },
+    {
+      "id": "rail-nova-zagora",
+      "nameBg": "Нова Загора",
+      "nameEn": "Nova Zagora",
+      "point": [588.7, 385.8],
+      "neighbors": ["rail-radnevo", "rail-stara-zagora", "rail-yambol"]
+    },
+    {
+      "id": "rail-radnevo",
+      "nameBg": "Раднево",
+      "nameEn": "Radnevo",
+      "point": [574.9, 427.4],
+      "neighbors": ["rail-nova-zagora", "rail-simeonovgrad"]
+    },
+    {
+      "id": "rail-yambol",
+      "nameBg": "Ямбол",
+      "nameEn": "Yambol",
+      "point": [663.4, 382.8],
+      "neighbors": ["rail-nova-zagora", "rail-zimnitsa"]
+    },
+    {
+      "id": "rail-velingrad",
+      "nameBg": "Велинград",
+      "nameEn": "Velingrad",
+      "point": [269.3, 483.1],
+      "neighbors": ["rail-razlog", "rail-septemvri"]
+    },
+    {
+      "id": "rail-razlog",
+      "nameBg": "Разлог",
+      "nameEn": "Razlog",
+      "point": [185.7, 512.3],
+      "neighbors": ["rail-dobrinishte", "rail-velingrad"]
+    },
+    {
+      "id": "rail-dobrinishte",
+      "nameBg": "Добринище",
+      "nameEn": "Dobrinishte",
+      "point": [199.6, 524.4],
+      "neighbors": ["rail-razlog"]
+    },
+    {
+      "id": "rail-kalotina",
+      "nameBg": "Калотина",
+      "nameEn": "Kalotina",
+      "point": [93.7, 275.2],
+      "neighbors": ["rail-sofia"]
+    }
+  ]
+}

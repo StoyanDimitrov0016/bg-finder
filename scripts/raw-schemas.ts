@@ -55,3 +55,15 @@ export const PopulationSchema = z.object({
   /** People by the place's Wikidata id. */
   people: z.record(z.string(), z.number().int().positive()),
 });
+
+const LonLatPointSchema = z.tuple([z.number(), z.number()]);
+
+/** data/raw/osm-transport.json, from scripts/fetch-transport.ts. */
+export const TransportSchema = z.object({
+  date: z.string(),
+  /** Each road's route relation, as the ids of its ways. */
+  roads: z.array(z.object({ ref: z.string(), network: z.string(), ways: z.array(z.number()) })),
+  ways: z.record(z.string(), z.array(LonLatPointSchema)),
+  rails: z.array(z.array(LonLatPointSchema)),
+  stations: z.array(z.object({ name: z.string(), lonLat: LonLatPointSchema })),
+});
