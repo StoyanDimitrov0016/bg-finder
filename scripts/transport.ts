@@ -37,7 +37,7 @@ const MOTORWAYS: Record<string, [bg: string, en: string]> = {
 
 /**
  * The stations in the game: those a railway map of the country names, without closed lines and the
- * ends of short branches for freight. The last item is OpenStreetMap's name, where it differs, or the point
+ * ends of short branches for freight, and towns on the way where two of them lie far apart. The last item is OpenStreetMap's name, where it differs, or the point
  * when two stations share it.
  */
 const STATIONS: Array<[bg: string, en: string, osm?: string | Point]> = [
@@ -127,6 +127,53 @@ const STATIONS: Array<[bg: string, en: string, osm?: string | Point]> = [
   ["Разлог", "Razlog"],
   ["Добринище", "Dobrinishte"],
   ["Калотина", "Kalotina"],
+  ["Исперих", "Isperih"],
+  ["Дулово", "Dulovo"],
+  ["Алфатар", "Alfatar"],
+  ["Хитрино", "Hitrino"],
+  ["Копривщица", "Koprivshtitsa"],
+  ["Пирдоп", "Pirdop"],
+  ["Горна Малина", "Gorna Malina"],
+  ["Люляково", "Lyulyakovo"],
+  ["Стрелча", "Strelcha"],
+  ["Съединение", "Saedinenie"],
+  ["Ветово", "Vetovo"],
+  ["Вълчи дол", "Valchi Dol"],
+  ["Девня", "Devnya"],
+  ["Якоруда", "Yakoruda"],
+  ["Аврамово", "Avramovo"],
+  ["Банско", "Bansko"],
+  ["Гурково", "Gurkovo"],
+  ["Твърдица", "Tvarditsa"],
+  ["Калояново", "Kaloyanovo"],
+  ["Две могили", "Dve Mogili"],
+  ["Симитли", "Simitli"],
+  ["Кресна", "Kresna"],
+  ["Стражица", "Strazhitsa"],
+  ["Белозем", "Belozem"],
+  ["Калофер", "Kalofer"],
+  ["Павел баня", "Pavel Banya"],
+  ["Михайлово", "Mihaylovo"],
+  ["Елин Пелин", "Elin Pelin"],
+  ["Димово", "Dimovo"],
+  ["Земен", "Zemen"],
+  ["Драгоман", "Dragoman"],
+  ["Сливница", "Slivnitsa"],
+  ["Лакатник", "Lakatnik"],
+  ["Смядово", "Smyadovo"],
+  ["Летница", "Letnitsa"],
+  ["Долни Дъбник", "Dolni Dabnik"],
+  ["Садово", "Sadovo"],
+  ["Кермен", "Kermen"],
+  ["Белово", "Belovo"],
+  ["Момчилград", "Momchilgrad"],
+  ["Генерал Тошево", "General Toshevo"],
+  ["Гълъбово", "Galabovo"],
+  ["Стралджа", "Straldzha"],
+  ["Дряново", "Dryanovo"],
+  ["Любимец", "Lyubimets"],
+  ["Криводол", "Krivodol"],
+  ["Дългопол", "Dalgopol"],
 ];
 
 const lengthOf = (line: Point[]) => {
