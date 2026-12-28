@@ -58,7 +58,14 @@ export function compareBest(state: GameState, previous: BestRecord | null): Best
     ms: summary.elapsedMs,
   };
 
-  return { record, previous, improved: isBetter(record, previous) };
+  // The same score, and played to the end: giving up sooner isn't faster.
+  const raced = previous?.correct === record.correct && state.endReason === "complete";
+  return {
+    record,
+    previous,
+    improved: isBetter(record, previous),
+    behindMs: previous && raced ? record.ms - previous.ms : null,
+  };
 }
 
 /** More right answers win; on a tie, the faster game. */

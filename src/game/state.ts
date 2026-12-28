@@ -73,6 +73,8 @@ export interface BestResult {
   /** The best before this game. */
   previous: BestRecord | null;
   improved: boolean;
+  /** How much slower than the best, negative when faster; null when there is no fair race. */
+  behindMs: number | null;
 }
 
 export type FeedbackKind =

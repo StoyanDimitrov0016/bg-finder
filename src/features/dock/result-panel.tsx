@@ -126,7 +126,7 @@ export function QuizResult() {
         {!scored && state.settings.mode !== "all" && state.settings.mode !== "compare" && (
           <span>{t("firstTry", { count: summary.firstTry })}</span>
         )}
-        <RunTime ms={summary.elapsedMs} />
+        <RunTime ms={summary.elapsedMs} behindMs={state.best?.behindMs ?? null} />
       </div>
 
       {improved && (

@@ -1,7 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { cities } from "~/data/cities";
 import { provinces } from "~/data/regions";
-import { type GameState, type Point, type Settings, initialState, triesUsed } from "./state";
+import {
+  COUNTDOWN_MS,
+  type GameState,
+  type Point,
+  type Settings,
+  initialState,
+  triesUsed,
+} from "./state";
 import { resume } from "./engine";
 import { SavedRunSchema, savedRunOf } from "./saved-run";
 import { distancesFrom, shortestPath } from "./graph";
@@ -116,6 +123,7 @@ describe("the best score", () => {
       record: { correct: 1, ms: 2_000 },
       previous: null,
       improved: true,
+      behindMs: null,
     });
   });
 
@@ -127,6 +135,19 @@ describe("the best score", () => {
     );
     expect(slower.best?.improved).toBe(false);
     expect(slower.best?.previous).toEqual(previousBest);
+    expect(slower.best?.behindMs).toBe(500);
+  });
+
+  test("isn't raced by a game given up with the same score", () => {
+    const queue = ["metro-serdika", "metro-opalchenska"];
+    const quick = play(
+      started({ mode: "all" }, { queue, previousBest: { correct: 1, ms: 9_000 } }),
+      tick(START + COUNTDOWN_MS),
+      answer("Serdika", START + COUNTDOWN_MS + 1_000),
+      { type: "gaveUp", now: START + COUNTDOWN_MS + 2_000 },
+    );
+    expect(quick.phase).toBe("done");
+    expect(quick.best?.behindMs).toBeNull();
   });
 
   test("is not kept for route games", () => {
