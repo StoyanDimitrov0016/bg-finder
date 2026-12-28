@@ -173,6 +173,9 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   the menu go by.
 - `regionIds` is every place in play, `queue` the ones asked: a short round (`roundSize`) keeps the
   whole map clickable. Totals and misses count the queue.
+- The Back button: `features/game/steps.ts` makes a level, a mode card, a game and a sheet each a
+  history entry; smaller options replace the one they're on. A game or a sheet is in the entry's
+  `state`, not in the address, so links stay the same.
 - `solo-run.ts` keeps an unfinished solo game, `daily-run.ts` the day's. Neither saves the deal:
   settings and seed deal it again, and `runFits` drops a run when the data changed what they deal.
 - The daily challenge (`src/game/daily.ts`, route `/daily`) needs no server: the date in Sofia

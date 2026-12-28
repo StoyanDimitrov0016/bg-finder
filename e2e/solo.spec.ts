@@ -54,6 +54,46 @@ test("the logo leads home, and an unfinished game waits there", async ({ page })
   await expect(page.getByRole("link", { name: /Daily/ })).toBeVisible();
 });
 
+test("Back goes one step back: a sheet, a game, then the choices before", async ({ page }) => {
+  const header = page.locator("header");
+  await page.goto("/?level=provinces&mode=find");
+  await page.getByRole("radio", { name: "Plates" }).or(button(page, "Plates")).click();
+  await expect(page).toHaveURL(/level=plates&mode=find/);
+  await button(page, "Name all").click();
+  await expect(page).toHaveURL(/level=plates&mode=all/);
+
+  await page.getByTitle("Progress").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/level=plates&mode=all/);
+
+  // An impatient double tap on Close is still one step.
+  await page.getByTitle("Progress").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).dblclick({ delay: 60 });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/level=plates&mode=all/);
+
+  // Leaving a game this way keeps it, as the logo does.
+  await button(page, "Start").click();
+  await page.getByRole("textbox").fill("B");
+  await page.keyboard.press("Enter");
+  await expect(header).toContainText("1/");
+  await page.goBack();
+  await button(page, "Continue").click();
+  await expect(header).toContainText("1/");
+
+  // Closing a game with its own button is the same one step, not a new one.
+  await button(page, "Back to menu").click();
+  await expect(button(page, "Start")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/level=plates&mode=find/);
+  await page.goBack();
+  await expect(page).toHaveURL(/level=provinces&mode=find/);
+  // The menu follows, not only the address.
+  await expect(button(page, "Route")).toBeVisible();
+});
+
 test("the daily challenge counts once a day and builds a streak", async ({ page }) => {
   await controlTime(page);
   await page.goto("/");

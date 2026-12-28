@@ -1,3 +1,4 @@
+import { useLocation, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { ContinuePanel } from "~/features/dock/continue-panel";
 import { PlayPanel } from "~/features/dock/play-panel";
@@ -10,12 +11,7 @@ import { HeaderMenu } from "~/features/shell/header-menu";
 import { FriendsSheet, ProgressSheet } from "~/features/shell/lazy-sheets";
 import { OnceOpened } from "~/ui/once-opened";
 import { GameScreen } from "./game-screen";
-
-/** What the dock shows while no game is on. */
-type MenuPanel = "menu" | "continue";
-
-/** What is open over the menu. */
-type MenuSheet = "friends" | "progress";
+import { useBackButton } from "./steps";
 
 interface GamePageProps {
   onHome: () => void;
@@ -27,15 +23,30 @@ export function GamePage({ onHome }: GamePageProps) {
   const dispatch = useGameDispatch();
   const startGame = useStartGame();
   const { t } = useLang();
-  const [unfinished] = useState(() => loadSoloRun(settings));
-  const [menu, setMenu] = useState<MenuPanel>(unfinished ? "continue" : "menu");
-  const [sheet, setSheet] = useState<MenuSheet | null>(null);
+  const router = useRouter();
+  const step = useLocation({ select: (location) => location.state.step });
+  const [unfinished, setUnfinished] = useState(() => loadSoloRun(settings));
   const [overview, setOverview] = useState(settings.level);
+  const menu = unfinished ? "continue" : "menu";
   const panel = phase === "setup" ? menu : phase;
+
+  const leaveStep = useBackButton({
+    settings,
+    inGame: phase !== "setup",
+    onLeaveGame: onHome,
+    onChoose: (chosen) => {
+      setUnfinished(loadSoloRun(chosen));
+      dispatch({ type: "settingsChanged", change: chosen });
+    },
+  });
+
+  function open(sheet: "friends" | "progress") {
+    void router.navigate({ to: "/", search: true, state: { step: sheet } });
+  }
 
   function goOn(saved: SoloRun) {
     const action = resumeAction(saved, Date.now());
-    setMenu("menu");
+    setUnfinished(null);
     if (action) {
       dispatch(action);
     } else {
@@ -45,11 +56,11 @@ export function GamePage({ onHome }: GamePageProps) {
 
   function showProgress() {
     setOverview(settings.level);
-    setSheet("progress");
+    open("progress");
   }
 
   function startOver() {
-    setMenu("menu");
+    setUnfinished(null);
     forgetSoloRun();
   }
 
@@ -60,27 +71,28 @@ export function GamePage({ onHome }: GamePageProps) {
         onRestart={startGame}
         onQuit={() => dispatch({ type: "quit" })}
         quitLabel={t("quit")}
-        onHome={onHome}
+        // With a game or a sheet open, the menu is one step back.
+        onHome={step ? leaveStep : onHome}
         headerMenu={<HeaderMenu onProgress={showProgress} />}
-        overview={sheet === "progress" ? overview : null}
+        overview={step === "progress" ? overview : null}
       >
         {panel === "continue" && unfinished && (
           <ContinuePanel saved={unfinished} onContinue={() => goOn(unfinished)} onNew={startOver} />
         )}
-        {panel === "menu" && <SetupPanel onFriends={() => setSheet("friends")} />}
+        {panel === "menu" && <SetupPanel onFriends={() => open("friends")} />}
         {panel === "playing" && <PlayPanel />}
         {panel === "done" && <ResultPanel />}
       </GameScreen>
 
-      <OnceOpened open={sheet === "friends"}>
-        <FriendsSheet open={sheet === "friends"} onClose={() => setSheet(null)} />
+      <OnceOpened open={step === "friends"}>
+        <FriendsSheet open={step === "friends"} onClose={leaveStep} />
       </OnceOpened>
-      <OnceOpened open={sheet === "progress"}>
+      <OnceOpened open={step === "progress"}>
         <ProgressSheet
-          open={sheet === "progress"}
+          open={step === "progress"}
           level={overview}
           onLevelChange={setOverview}
-          onClose={() => setSheet(null)}
+          onClose={leaveStep}
         />
       </OnceOpened>
     </>

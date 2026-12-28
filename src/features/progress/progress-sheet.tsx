@@ -32,8 +32,8 @@ export function ProgressSheet({ open, level, onLevelChange, onClose }: ProgressS
 
   function practise() {
     const action = weakSpotsAction(state, level, progress);
+    // The game takes the sheet's place in the history, which closes it.
     if (action) {
-      onClose();
       dispatch(action);
     }
   }

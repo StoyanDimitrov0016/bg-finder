@@ -105,7 +105,8 @@ function RoomScreen() {
     send({ type: "leave" });
     forgetRoom();
     const settings = room ? room.settings : savedSettings();
-    void navigate({ to: "/", search: searchFromSettings(settings) });
+    // In the room's place: Back doesn't walk into it again.
+    void navigate({ to: "/", search: searchFromSettings(settings), replace: true });
   }
 
   /** Ends this player's round where it stands, and waits for the others. */

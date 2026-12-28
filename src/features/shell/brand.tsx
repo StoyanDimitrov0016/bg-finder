@@ -20,8 +20,9 @@ export function Brand({ compact = false, onHome = null }: BrandProps) {
         search={onHome ? true : {}}
         onClick={(event) => {
           // With one of these held, the link opens elsewhere and this page stays as it is.
-          if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
-            onHome?.();
+          if (onHome && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+            event.preventDefault();
+            onHome();
           }
         }}
         aria-label={`BG Finder, ${t("home")}`}

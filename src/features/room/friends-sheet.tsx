@@ -60,7 +60,8 @@ function FriendsForm() {
   function goTo(room: string) {
     saveGuest(guest, { ...profile, name: profile.name.trim() });
     enterRoom(room);
-    void navigate({ to: "/room/$code", params: { code: room } });
+    // In the sheet's place: Back from the room leads to the menu.
+    void navigate({ to: "/room/$code", params: { code: room }, replace: true });
   }
 
   async function create() {

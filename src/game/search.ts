@@ -158,8 +158,13 @@ export function saveSettings(settings: Settings) {
  */
 export function canonicalSearch(search: GameSearch): GameSearch | null {
   const canonical = searchFromSettings(settingsFromSearch(savedSettings(), search));
+  return sameSearch(canonical, search) ? null : canonical;
+}
+
+/** Whether two searches are the same address. */
+export function sameSearch(a: GameSearch, b: GameSearch) {
   const keys = Object.keys(GameSearchSchema.shape) as Array<keyof GameSearch>;
-  return keys.every((key) => canonical[key] === search[key]) ? null : canonical;
+  return keys.every((key) => a[key] === b[key]);
 }
 
 /** Saves from when a game took one province, or the whole country, as its `scope`. */
