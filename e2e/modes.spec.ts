@@ -37,7 +37,10 @@ async function dropPin(page: Page) {
 async function clickPlaces(page: Page, level: Level) {
   const places = page.locator(level === "metro" ? '.map-metro path[d*="a"]' : "path.map-region");
   for (const nth of [10, 14, 18]) {
-    const box = await places.nth(nth).boundingBox();
+    const place = await places.nth(nth).elementHandle();
+    // The map glides to its new size when a game starts.
+    await place?.waitForElementState("stable");
+    const box = await place?.boundingBox();
     if (!box) {
       throw new Error("A place isn't on the screen");
     }
