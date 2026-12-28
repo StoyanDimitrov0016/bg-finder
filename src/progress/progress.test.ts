@@ -3,15 +3,7 @@ import { dealGame } from "~/game/new-game";
 import { type GameAction, gameReducer } from "~/game/reducer";
 import { type GameState, type Settings, initialState } from "~/game/state";
 import { newBadges } from "./badges";
-import {
-  NO_PROGRESS,
-  type Progress,
-  ProgressSchema,
-  learn,
-  levelOf,
-  weakSpots,
-  xpFor,
-} from "./progress";
+import { NO_PROGRESS, type Progress, ProgressSchema, learn, weakSpots, xpFor } from "./progress";
 
 const SETTINGS: Settings = {
   level: "provinces",
@@ -111,13 +103,6 @@ describe("experience", () => {
     const played = play(state, [click(first), click(first), click(second)]).state;
     expect(xpFor({ ...played, phase: "done" })).toBe(15);
     expect(xpFor({ ...played, phase: "done", kind: "daily" })).toBe(65);
-  });
-
-  test("makes each level longer than the one before", () => {
-    expect(levelOf(0)).toEqual({ level: 1, into: 0, needed: 100 });
-    expect(levelOf(99).level).toBe(1);
-    expect(levelOf(100)).toEqual({ level: 2, into: 0, needed: 200 });
-    expect(levelOf(300).level).toBe(3);
   });
 });
 

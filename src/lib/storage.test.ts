@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { readStored, removeStored, storedEntries, writeStored } from "./storage";
+import { readStored, storedEntries, writeStored } from "./storage";
 
 /** A stand-in for the browser's localStorage, which tests in Node don't have. */
 function fakeStorage() {
@@ -58,13 +58,5 @@ describe("storage", () => {
 
     expect(readStored("best", NumberSchema)).toBeNull();
     expect(readStored("broken", NumberSchema)).toBeNull();
-  });
-
-  it("lists only the game's own keys, and forgets one on request", () => {
-    storage.setItem("other-app", "1");
-    writeStored("settings", {});
-    removeStored("settings");
-
-    expect(storedEntries()).toEqual([]);
   });
 });

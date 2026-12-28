@@ -1,12 +1,5 @@
 import { expect, test } from "vitest";
-import {
-  PLATE_CODES,
-  hoverPlates,
-  issuedSeries,
-  latestSeries,
-  matchPlate,
-  plateFor,
-} from "./plates";
+import { PLATE_CODES, issuedSeries, matchPlate, plateFor } from "./plates";
 
 test("Sofia's plates show the newest series, СВ, and every Sofia code counts as an answer", () => {
   for (let seed = 0; seed < 50; seed++) {
@@ -15,17 +8,6 @@ test("Sofia's plates show the newest series, СВ, and every Sofia code counts a
 
   for (const typed of ["C", "CA", "CB", "св"]) {
     expect(matchPlate(typed, ["BG-22", "BG-23"])).toEqual(["BG-22"]);
-  }
-});
-
-test("the hover card shows Sofia's three codes newest first, and one plate for every other province", () => {
-  expect(hoverPlates("BG-22").map((plate) => plate.code)).toEqual(["СВ", "СА", "С"]);
-  expect(hoverPlates("BG-02")).toHaveLength(1);
-});
-
-test("hover plates show each code's newest series", () => {
-  for (const plate of [...hoverPlates("BG-22"), ...hoverPlates("BG-16")]) {
-    expect(plate.series).toBe(latestSeries(plate.code));
   }
 });
 

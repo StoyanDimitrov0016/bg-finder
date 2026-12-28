@@ -8,6 +8,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
+  // Each worker is a browser of its own: more finish a little sooner, but heat up a laptop.
+  workers: 4,
   reporter: "list",
   timeout: 60_000,
   expect: { timeout: 10_000 },
@@ -16,7 +18,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     // The game follows the browser's language; the tests read English.
     locale: "en-GB",
-    trace: "retain-on-failure",
+    // Recording is the slowest part of a run; to look into a failure here, add `--trace on`.
+    trace: "on-first-retry",
     // On a developer's computer, the Edge or Chrome that is already there.
     channel: process.env.CI ? "chromium" : (process.env.E2E_CHANNEL ?? "msedge"),
   },

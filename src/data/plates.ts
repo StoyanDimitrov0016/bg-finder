@@ -66,7 +66,7 @@ export function issuedSeries(code: string) {
  * A code's newest series: the one being issued now, or for a code no longer issued (Sofia's С
  * and СА), the last one it issued.
  */
-export function latestSeries(code: string) {
+function latestSeries(code: string) {
   const series = issuedSeries(code);
   const current = ISSUED[code]?.current ?? [];
   return series?.findLast((item) => current.includes(item)) ?? series?.at(-1) ?? null;

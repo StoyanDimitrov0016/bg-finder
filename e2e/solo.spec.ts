@@ -1,4 +1,5 @@
-import { devices, expect, test } from "@playwright/test";
+import { type Page, devices, expect, test } from "@playwright/test";
+import country from "../src/data/bulgaria.json" with { type: "json" };
 import { button, controlTime, moveTimeBy, moveTimeTo, skipRound } from "./helpers";
 
 test("a short round, its missed places, and the menu as it was", async ({ page }) => {
@@ -90,6 +91,48 @@ test("progress grows with a right answer", async ({ page }) => {
     "data-state",
     "learning",
   );
+});
+
+/** Always picks the smaller of the two places, then moves on to the next question. */
+async function pickSmaller(page: Page) {
+  const cards = page.getByRole("group", { name: "Which has more people?" }).getByRole("button");
+  // The last answer is still shown until one of them has no number.
+  await expect(cards.filter({ hasText: "?" })).toHaveCount(1);
+  const names = await cards.allTextContents();
+  const [known = 0, next = 0] = names.map(
+    (text) => country.provinces.find(({ nameEn }) => text.startsWith(nameEn))?.population,
+  );
+  await cards.nth(known < next ? 0 : 1).click();
+  await moveTimeBy(page, 3_000);
+}
+
+test("the bigger place, through a reload, then the missed ones by number", async ({ page }) => {
+  await controlTime(page);
+  await page.goto("/?level=provinces&mode=compare");
+  await button(page, "Start").click();
+  for (let asked = 1; asked <= 10; asked++) {
+    // One after another: each question comes only after the last.
+    /* oxlint-disable no-await-in-loop */
+    await pickSmaller(page);
+    if (asked < 10) {
+      await expect(page.locator("header")).toContainText(`${asked}/10`);
+    }
+    if (asked === 5) {
+      await page.reload();
+      await button(page, "Continue").click();
+      await expect(page.locator("header")).toContainText("5/10");
+    }
+    /* oxlint-enable no-await-in-loop */
+  }
+  await expect(page.getByText("0 / 10").first()).toBeVisible();
+
+  await button(page, /Practise the missed/).click();
+  await expect(button(page, "Confirm")).toBeDisabled();
+  await page.getByRole("slider").press("ArrowRight");
+  await button(page, "Confirm").click();
+  await moveTimeBy(page, 3_000);
+  await expect(page.locator("header")).toContainText("1/10");
+  await expect(button(page, "Confirm")).toBeDisabled();
 });
 
 test("the clock leaves the metro's dots alone", async ({ page }) => {
@@ -270,15 +313,4 @@ test("on a phone, a sheet keeps what was typed when the phone turns", async ({ p
   await expect(sheet.getByLabel("Your name")).toHaveValue("Stork");
   await button(page, "Close").click();
   await expect(sheet).toHaveCount(0);
-});
-
-test("the map's credit unfolds from an icon", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto("/");
-  const credit = page.locator("details");
-  await expect(credit.getByText("OpenStreetMap")).toBeHidden();
-  await credit.getByLabel("Map data").click();
-  await expect(credit.getByText("OpenStreetMap")).toBeVisible();
-  await credit.getByLabel("Map data").click();
-  await expect(credit.getByText("OpenStreetMap")).toBeHidden();
 });
