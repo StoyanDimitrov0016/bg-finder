@@ -28,7 +28,8 @@ export function ContinuePanel({ saved, onContinue, onNew }: ContinuePanelProps) 
           {game.title}
         </div>
         <div className="text-foreground/85 text-sm tabular-nums">
-          {answered}/{saved.total}, {formatTime(saved.elapsedMs)}
+          {answered}/{saved.total}
+          {saved.settings.timeLimit !== null && `, ${formatTime(saved.elapsedMs)}`}
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2">

@@ -5,14 +5,16 @@ import { placeName } from "~/data/places";
 import type { Route } from "~/game/state";
 import type { MessageKey } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
+import { RunTime } from "./run-time";
 
 interface RouteResultProps {
   route: Route;
   title: MessageKey | null;
+  elapsedMs: number;
 }
 
 /** A finished route: how many guesses it took against the shortest way, which is spelled out. */
-export function RouteResult({ route, title }: RouteResultProps) {
+export function RouteResult({ route, title, elapsedMs }: RouteResultProps) {
   const { lang, t } = useLang();
   const shortest = route.path.length - 2;
   const names = route.path.map((id) => placeName(id, lang) || id);
@@ -35,6 +37,7 @@ export function RouteResult({ route, title }: RouteResultProps) {
           {t("guessWord", { count: route.guesses.length })}, {t("shortest", { count: shortest })}
         </span>
       </motion.div>
+      <RunTime ms={elapsedMs} />
 
       <div className="text-foreground/85 flex flex-wrap items-center justify-center gap-1 text-sm">
         <span title={t("shortestWay")} className="text-muted-foreground mr-1">

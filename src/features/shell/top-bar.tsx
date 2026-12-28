@@ -15,6 +15,8 @@ interface TopBarProps {
   menu: ReactNode;
   /** Null in a room, where nobody restarts alone. */
   onRestart: (() => void) | null;
+  /** Against others: the clock shows also without a time limit. */
+  racing: boolean;
   onQuit: () => void;
   quitLabel: string;
   /** See `Brand`. */
@@ -22,12 +24,14 @@ interface TopBarProps {
 }
 
 /** The header: the name, the score and clock while playing, and the language and theme. */
-export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarProps) {
+export function TopBar({ menu, onRestart, racing, onQuit, quitLabel, onHome }: TopBarProps) {
   const state = useGame();
   const { t } = useLang();
   const playing = state.phase === "playing";
   const route = state.route;
   const { answered, total, scored, score, progress, clockMs, lowTime } = scoreboard(state);
+  // On your own without a limit, a running clock would only press; the result tells the time.
+  const timed = racing || state.settings.timeLimit !== null;
 
   return (
     <header
@@ -60,12 +64,14 @@ export function TopBar({ menu, onRestart, onQuit, quitLabel, onHome }: TopBarPro
             <span className="text-muted-foreground mx-1 tabular-nums">
               {answered}/{total}
             </span>
-            <span
-              className="text-foreground/85 data-low:text-destructive w-10 text-center tabular-nums data-low:animate-pulse sm:w-12"
-              data-low={lowTime ? "" : null}
-            >
-              {formatTime(clockMs)}
-            </span>
+            {timed && (
+              <span
+                className="text-foreground/85 data-low:text-destructive w-10 text-center tabular-nums data-low:animate-pulse sm:w-12"
+                data-low={lowTime ? "" : null}
+              >
+                {formatTime(clockMs)}
+              </span>
+            )}
             {onRestart && (
               <Button
                 variant="ghost"

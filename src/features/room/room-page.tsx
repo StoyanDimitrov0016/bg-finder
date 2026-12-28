@@ -130,6 +130,7 @@ function RoomScreen() {
       aside={<RoomCard onLeave={leaveRoom} />}
       mapLocked={room?.hostId !== you || room?.phase !== "lobby"}
       onRestart={null}
+      racing
       onQuit={closed ? leaveRoom : giveUp}
       quitLabel={closed ? t("leaveRoom") : t("giveUp")}
     >

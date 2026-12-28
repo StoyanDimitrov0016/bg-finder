@@ -70,6 +70,8 @@ export const DailyRecordSchema = z.object({
   marks: z.array(MarkSchema),
   /** Pinned city games are scored in points; null for the rest. */
   points: z.number().nullable(),
+  /** Null in the records kept before this was. */
+  elapsedMs: z.number().nonnegative().nullable().default(null),
   /** Days in a row, up to and including `day`. */
   streak: z.number().int().positive(),
   bestStreak: z.number().int().positive(),
@@ -113,6 +115,7 @@ export function recordDaily(
     day,
     marks: marksOf(state),
     points: isScored(state.settings) ? summarize(state, state.now).points : null,
+    elapsedMs: summarize(state, state.now).elapsedMs,
     streak,
     bestStreak: Math.max(streak, before?.bestStreak ?? 0),
   };

@@ -38,6 +38,7 @@ const RECORD: DailyRecord = {
   day: "2026-12-23",
   marks: ["first"],
   points: null,
+  elapsedMs: null,
   streak: 3,
   bestStreak: 5,
 };

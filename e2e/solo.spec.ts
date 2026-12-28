@@ -76,6 +76,8 @@ test("Back goes one step back: a sheet, a game, then the choices before", async 
 
   // Leaving a game this way keeps it, as the logo does.
   await button(page, "Start").click();
+  // Without a time limit, no clock presses.
+  await expect(header).not.toContainText(":");
   await page.getByRole("textbox").fill("B");
   await page.keyboard.press("Enter");
   await expect(header).toContainText("1/");
@@ -178,7 +180,7 @@ test("the bigger place, through a reload, then the missed ones by number", async
 test("the clock leaves the metro's dots alone", async ({ page }) => {
   await page.goto("/?level=metro&mode=name&map=drawn");
   await button(page, "Start").click();
-  await expect(page.locator("header")).toContainText("0:02");
+  await expect(page.locator("header")).toContainText("0/");
 
   // Leaflet writes a dot's path again whenever it places it. Placed in the middle of a flight, a
   // dot lands off the lines.
@@ -186,6 +188,10 @@ test("the clock leaves the metro's dots alone", async ({ page }) => {
     .locator(".map-metro svg")
     .first()
     .evaluate(async (svg) => {
+      // The flight to the first station places them; the seconds after it don't.
+      await new Promise((resolve) => {
+        setTimeout(resolve, 2_000);
+      });
       let count = 0;
       const observer = new MutationObserver((changes) => {
         count += changes.length;

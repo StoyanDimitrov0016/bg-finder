@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Clock, Crosshair, RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
+import { Crosshair, RotateCcw, SlidersHorizontal, Target, Trophy } from "lucide-react";
 import { AwardLine } from "~/features/progress/award-line";
 import { summarize } from "~/game/engine";
 import { useGame, useGameDispatch, useStartGame } from "~/game/game-context";
@@ -8,6 +8,7 @@ import { quizOutcome, routeOutcome } from "~/game/scoreboard";
 import { formatTime } from "~/lib/i18n";
 import { useLang } from "~/lib/lang-context";
 import { RouteResult } from "./route-result";
+import { RunTime } from "./run-time";
 import { Button } from "~/ui/button";
 
 /** The dock once a game ends: how it went, then the menu or the same game again. */
@@ -21,7 +22,7 @@ export function ResultPanel() {
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      {route ? <RouteResult route={route} title={routeOutcome(state)} /> : <QuizResult />}
+      {route ? <RouteResult route={route} {...routeOutcome(state)} /> : <QuizResult />}
       <AwardLine />
       {!route && <PractiseMissed />}
 
@@ -125,10 +126,7 @@ export function QuizResult() {
         {!scored && state.settings.mode !== "all" && state.settings.mode !== "compare" && (
           <span>{t("firstTry", { count: summary.firstTry })}</span>
         )}
-        <span className="flex items-center gap-1.5 tabular-nums">
-          <Clock className="text-muted-foreground size-3.5" aria-label={t("time")} />
-          {formatTime(summary.elapsedMs)}
-        </span>
+        <RunTime ms={summary.elapsedMs} />
       </div>
 
       {improved && (

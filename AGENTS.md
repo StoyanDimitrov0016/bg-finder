@@ -267,10 +267,12 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
 - `src/features/map/`: the SVG map and its camera; `src/features/dock/`: the bottom panel (the
   menu is `setup-panel.tsx` with `mode-cards.tsx` and `setup-options.tsx`); the dock's panel is
   keyed by phase only, so changing a setting never re-enters it;
-  `src/features/satellite/`: the Leaflet satellite view. "Near the city" keeps panning and
-  zoom close to the town (Zoom out widens it for a try); "free view" lifts both.
+  `src/features/satellite/`: the Leaflet satellite view. "City only" keeps panning and
+  zoom close to the town (Zoom out widens it for a try); "Whole map" lifts both.
 - The clock's ticks change the state only when a new second starts, and the map's pulses end: an
   endless SVG animation paints the whole map on every frame.
+- The header shows the clock only where time matters: with a limit, or in a room. Otherwise the
+  result tells the time.
 - Timed "name all" rounds open with a 3-2-1 countdown (`clockPending` in the engine); the input
   is focused during it, and the clock and answers start when it ends.
 - Pins are scored from the city's edge (a radius estimated from population), not its centre.

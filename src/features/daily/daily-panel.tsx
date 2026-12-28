@@ -9,6 +9,7 @@ import {
   Play,
   Share2,
 } from "lucide-react";
+import { RunTime } from "~/features/dock/run-time";
 import { describeGame } from "~/features/dock/settings-summary";
 import { DAILY_LENGTH, type DailyRecord, type Mark, rightAnswers, shareText } from "~/game/daily";
 import type { Settings } from "~/game/state";
@@ -90,7 +91,10 @@ export function DailyResult({ record, settings }: DailyResultProps) {
             {t("points", { count: record.points })}
           </div>
         )}
-        <Streak days={record.streak} />
+        <div className="flex items-center gap-4">
+          {record.elapsedMs !== null && <RunTime ms={record.elapsedMs} />}
+          <Streak days={record.streak} />
+        </div>
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <BackToMenu />

@@ -184,7 +184,7 @@ function OwnResult() {
   }
 
   return state.route ? (
-    <RouteResult route={state.route} title={routeOutcome(state)} />
+    <RouteResult route={state.route} {...routeOutcome(state)} />
   ) : (
     <QuizResult />
   );

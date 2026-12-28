@@ -26,6 +26,8 @@ interface GameScreenProps {
   /** In the header's middle while no game is on. */
   headerMenu?: ReactNode;
   onRestart: (() => void) | null;
+  /** See `TopBar`. */
+  racing?: boolean;
   onQuit: () => void;
   quitLabel: string;
   /** On the menu's own page: opens the menu, as the logo does. */
@@ -41,6 +43,7 @@ export function GameScreen({
   overview = null,
   headerMenu = null,
   onRestart,
+  racing = false,
   onQuit,
   quitLabel,
   onHome = null,
@@ -102,6 +105,7 @@ export function GameScreen({
       <TopBar
         menu={headerMenu}
         onRestart={onRestart}
+        racing={racing}
         onQuit={onQuit}
         quitLabel={quitLabel}
         onHome={onHome}

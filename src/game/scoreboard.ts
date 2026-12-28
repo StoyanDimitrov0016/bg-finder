@@ -53,11 +53,13 @@ export function quizOutcome(state: GameState) {
   };
 }
 
-/** A finished route's title; null for one given up, which the result shows by itself. */
+/** How a finished route went. One given up has no title: the result shows it by itself. */
 export function routeOutcome(state: GameState) {
+  let title: "routeDone" | "outOfGuesses" | null =
+    state.endReason === "outOfGuesses" ? "outOfGuesses" : null;
   if (state.endReason === "complete") {
-    return "routeDone";
+    title = "routeDone";
   }
 
-  return state.endReason === "outOfGuesses" ? "outOfGuesses" : null;
+  return { title, elapsedMs: summarize(state, state.now).elapsedMs };
 }
