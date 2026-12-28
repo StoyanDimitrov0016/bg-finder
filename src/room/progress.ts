@@ -1,9 +1,6 @@
-import { isScored } from "~/game/records";
+import { ROUTE_SCORE, isScored } from "~/game/scoring";
 import type { GameState } from "~/game/state";
 import type { Progress } from "./protocol";
-
-/** A finished route scores this less its guesses, so fewer guesses rank higher; others score 0. */
-const ROUTE_SCORE = 1000;
 
 /** A game as one number to rank by, and how far along it is. */
 export function progressOf(state: GameState): Progress {

@@ -11,6 +11,7 @@ import {
   MAX_WRITES,
   ROOM_MS,
 } from "./limits";
+import { isPossible } from "./possible-progress";
 import {
   type CloseReason,
   MAX_NAME_LENGTH,
@@ -31,8 +32,9 @@ import { sameGame } from "./same-game";
  * everything with moving parts is tested here without a server (room-rules.test.ts).
  *
  * A round is a race: everyone gets the same game at the same moment and plays it at their own
- * pace. Browsers check their own answers, which a cheater could fake; among friends who share a
- * code that is a fair trade for a room that costs almost nothing. Times are the room's own.
+ * pace. Browsers check their own answers; the room only refuses what no game could have scored
+ * (possible-progress.ts). A believable lie gets through, which among friends who share a code is
+ * a fair trade for a room that costs almost nothing. Times are the room's own.
  */
 
 const PlayerSchema = ProfileSchema.extend({
@@ -283,12 +285,21 @@ interface ReportOptions {
   now: number;
 }
 
-/** The player's run if they may still report on it: this round, not finished, clock running. */
-function openRun(room: Room, id: string, { round, now }: ReportOptions) {
+/** The round's time so far; negative during the countdown. */
+function roundMs(room: Room, now: number) {
+  return now - room.startedAt - COUNTDOWN_MS;
+}
+
+/** The player's run if this report on it counts: this round, not finished, and possible. */
+function openRun(room: Room, id: string, { round, progress, now }: ReportOptions) {
   const run = room.players.find((player) => player.id === id)?.run;
-  const running = now >= room.startedAt + COUNTDOWN_MS;
   const current = room.phase === "playing" && room.round === round;
-  return run && !run.ended && current && running ? run : null;
+  if (!run || run.ended || !current) {
+    return null;
+  }
+
+  const ms = roundMs(room, now);
+  return ms >= 0 && isPossible(progress, room.settings, ms) ? run : null;
 }
 
 /** Progress for the live leaderboard. */
@@ -308,7 +319,7 @@ export function finish(room: Room, id: string, options: ReportOptions): Room {
     return room;
   }
 
-  const ms = options.now - room.startedAt - COUNTDOWN_MS;
+  const ms = roundMs(room, options.now);
   const limit = room.settings.mode === "all" ? room.settings.timeLimit : null;
   const run: Run = {
     ...options.progress,

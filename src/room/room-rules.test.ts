@@ -105,6 +105,17 @@ describe("a whole game", () => {
     expect(finish(room, "p1", at(T0 + 20_000, 28))).toBe(room);
   });
 
+  test("a score the game can't give, or nobody could reach so soon, is refused", () => {
+    const go = T0 + COUNTDOWN;
+    const room = startRound(lobby("Ana", "Boris"), "p1", 1, T0);
+    expect(finish(room, "p2", at(go + 50_000, 29))).toBe(room);
+    expect(report(room, "p2", at(go + 50_000, 265))).toBe(room);
+    expect(finish(room, "p2", at(go + 300, 28))).toBe(room);
+
+    const unearned = { round: 1, progress: { answered: 3, score: 28 }, now: go + 50_000 };
+    expect(finish(room, "p2", unearned)).toBe(room);
+  });
+
   test("a tie in score and time shares a place", () => {
     let room = startRound(lobby("Ana", "Boris", "Vera"), "p1", 1, T0);
     room = finish(room, "p2", at(T0 + 10_000, 4));

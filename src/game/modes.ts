@@ -2,7 +2,7 @@ import type { Mode, Settings } from "./state";
 
 type Level = Settings["level"];
 
-/** Kept apart from setup.ts, which needs the map: the room server checks modes too. */
+/** Kept apart from setup.ts, which needs the map. */
 const MODES: Record<Level, Mode[]> = {
   provinces: ["find", "name", "all", "route", "compare", "estimate"],
   municipalities: ["find", "name", "all", "route", "compare", "estimate"],

@@ -1,7 +1,7 @@
 import { summarize } from "./engine";
 import { COUNTDOWN_MS, type GameState } from "./state";
 import { asksPeople } from "./modes";
-import { isScored } from "./records";
+import { isScored } from "./scoring";
 
 /** The time left under this, on a timed game, warns the player. */
 const LOW_TIME_MS = 15_000;

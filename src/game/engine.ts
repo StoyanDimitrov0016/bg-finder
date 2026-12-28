@@ -4,6 +4,7 @@ import { populationOf } from "~/data/places";
 import { connects } from "./graph";
 import { closeness, isClose } from "./people";
 import type { SavedRun } from "./saved-run";
+import { ESTIMATE_POINTS, NAME_POINTS, PIN_POINTS } from "./scoring";
 import {
   type Point,
   type GameKind,
@@ -21,13 +22,8 @@ import {
   triesUsed,
 } from "./state";
 
-/** Points for a pin on the spot; they halve about every 20 km. */
-const PIN_POINTS = 1000;
+/** How fast a pin's points fall with the distance. */
 const PIN_FALLOFF_KM = 30;
-/** Points for the right name in "both" mode. */
-const NAME_POINTS = 500;
-/** Points for the exact number in "estimate". */
-const ESTIMATE_POINTS = 1000;
 /** Share of the points each hint costs. */
 const HINT_COST = 0.2;
 

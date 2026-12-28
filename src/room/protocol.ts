@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { municipalities } from "~/data/regions";
+import { MOST_POINTS } from "~/game/scoring";
 import { SettingsSchema } from "~/game/settings-schema";
 import { AVATARS } from "./avatars";
 
@@ -53,12 +55,15 @@ export function readPlayerName(text: string) {
 export const ProfileSchema = z.object({ name: PlayerNameSchema, avatar: z.enum(AVATARS) });
 export type Profile = z.infer<typeof ProfileSchema>;
 
-/** How far a player is in a round. */
+/**
+ * How far a player is in a round, within what any game allows. What the room's own game allows
+ * takes more than the message to tell: possible-progress.ts.
+ */
 const ProgressSchema = z.object({
-  /** Questions answered, or a route's guesses. */
-  answered: z.number().int().min(0).max(1000),
+  /** Questions answered, or a route's guesses; no level has more places than there are municipalities. */
+  answered: z.number().int().min(0).max(municipalities.length),
   /** What the round is ranked by: right answers, a city game's points, or a route's score. */
-  score: z.number().int().min(0).max(1_000_000),
+  score: z.number().int().min(0).max(MOST_POINTS),
 });
 export type Progress = z.infer<typeof ProgressSchema>;
 

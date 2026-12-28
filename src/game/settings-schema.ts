@@ -7,7 +7,7 @@ import { type MetroStyle, type Mode, ROUND_SIZES, type Settings } from "./state"
 
 /*
  * The settings as schemas, without the map data: links, saved settings and the room server all
- * check against these, and the server's bundle has no use for the map.
+ * check against these.
  */
 
 const LEVELS = [

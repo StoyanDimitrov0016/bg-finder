@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { summarize } from "./engine";
-import { isScored } from "./records";
 import type { GameState, MetroStyle, Settings } from "./state";
+import { isScored } from "./scoring";
 
 /** How many questions a day's challenge asks. */
 export const DAILY_LENGTH = 10;

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { type Summary, summarize } from "~/game/engine";
 import { asksPeople } from "~/game/modes";
-import { isScored } from "~/game/records";
+import { isScored } from "~/game/scoring";
 import type { GameState, Result } from "~/game/state";
 import type { Level } from "~/data/regions";
 

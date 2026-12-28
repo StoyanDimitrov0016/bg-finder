@@ -144,8 +144,9 @@ would spend the day's Worker requests on visits, and solo games must work when t
 
 Guests race in a room at `/room/<code>`, without accounts. Everyone deals the same game from the
 room's settings and seed (`dealGame`), plays it at their own pace with the solo reducer, and
-reports progress. Browsers check their own answers, so a cheater could fake a result; that is the
-trade for rooms that cost almost nothing. Times are the room's own clock.
+reports progress. Browsers check their own answers; the room refuses only what no game could have
+scored (`possible-progress.ts`, from the points in `src/game/scoring.ts`). A believable lie gets
+through; that is the trade for rooms that cost almost nothing. Times are the room's own clock.
 
 - `src/room/`: what both sides share. `protocol.ts` has the Zod schemas of every message,
   `room-rules.ts` the whole room as pure functions (joining, hosts, rounds, closing), tested in

@@ -1,4 +1,4 @@
-import { isScored } from "~/game/records";
+import { isScored } from "~/game/scoring";
 import { questionCount } from "~/game/setup";
 import type { Settings } from "~/game/state";
 import type { Translate } from "~/lib/i18n";

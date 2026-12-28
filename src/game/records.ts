@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { summarize } from "./engine";
 import { asksPeople } from "./modes";
+import { isScored } from "./scoring";
 import { roundOf } from "./setup";
 import type { BestRecord, BestResult, GameState, Settings } from "./state";
 import { readStored, writeStored } from "~/lib/storage";
@@ -43,11 +44,6 @@ export function loadBest(key: string) {
 
 export function saveBest(key: string, record: BestRecord) {
   writeStored(key, record);
-}
-
-/** Pinned city games and estimates are scored in points; the rest count right answers. */
-export function isScored({ level, mode }: Settings) {
-  return mode === "estimate" || (level === "cities" && (mode === "find" || mode === "both"));
 }
 
 /** How a finished quiz compares with `previous`, the best played the same way before it. */
