@@ -61,6 +61,7 @@ export function MapPane({ overview, hidden, locked }: MapPaneProps) {
               icon={<MapPinned />}
               onClick={() => dispatch({ type: "townsShown" })}
               disabled={state.townsShown || !canTakeHint(state)}
+              cost={t("costsTry")}
             >
               {t("showTowns")}
             </MapChip>

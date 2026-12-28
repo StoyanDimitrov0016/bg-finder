@@ -28,6 +28,7 @@ export function CityPane({ city }: CityPaneProps) {
           icon={<ZoomOut />}
           onClick={() => dispatch({ type: "hintUsed" })}
           disabled={!canTakeHint(state)}
+          cost={t("costsTry")}
         >
           {t("zoomOut")}
         </MapChip>

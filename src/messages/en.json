@@ -117,6 +117,7 @@
   "needPin": "Put a pin on the map first",
   "zoomOut": "Zoom out",
   "showTowns": "Show towns",
+  "costsTry": "Costs a try",
   "imageryMissing": "The satellite images aren't loading",
   "km": "{km} km",
   "points": "{count, plural, one {# point} other {# points}}",
