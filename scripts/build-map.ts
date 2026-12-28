@@ -29,6 +29,7 @@ import mapshaper from "mapshaper";
 import polylabel from "polylabel";
 import { z } from "zod";
 import { AreaCollectionSchema, AreaFeatureSchema, readJson } from "./json.ts";
+import { createBorders, packLine } from "./lines.ts";
 import { PopulationSchema } from "./raw-schemas.ts";
 
 type Position = [number, number];
@@ -299,13 +300,11 @@ function polygonsOf(geometry: Geometry): PolygonCoords[] {
 
 const round = (value: number) => Math.round(value * 10) / 10;
 
-function toPath(polygons: PolygonCoords[]) {
-  const rings = polygons.flat().map((ring) => {
-    const points = ring.slice(0, -1).map(([x, y]) => `${round(x)} ${round(y)}`);
-    return `M${points.join("L")}Z`;
-  });
+const borders = createBorders(simplified.features.flatMap((f) => polygonsOf(f.geometry).flat()));
 
-  return rings.join("");
+/** Its shapes, each as the numbers of the border stretches around it (scripts/lines.ts). */
+function toRings(polygons: PolygonCoords[]) {
+  return polygons.flat().map(borders.pack);
 }
 
 function ringArea(ring: Ring) {
@@ -369,7 +368,7 @@ function shapeOf(names: Names, geometry: Geometry) {
     nameBg: names.nameBg,
     nameEn: names.nameEn,
     province: names.province,
-    path: toPath(polygons),
+    rings: toRings(polygons),
     label: [round(label[0]), round(label[1])],
     box: [
       round(Math.min(...xs)),
@@ -467,7 +466,7 @@ function toJson(shapes: Shape[], colors: ReturnType<typeof colorSlots>) {
       id: shape.id,
       nameBg: shape.nameBg,
       nameEn: shape.nameEn,
-      path: shape.path,
+      rings: shape.rings,
       label: shape.label,
       box: shape.box,
       areaKm2: shape.areaKm2,
@@ -512,10 +511,12 @@ const cities = cityRows
 const map = {
   width: WIDTH,
   height,
-  outline: toPath(polygonsOf(outlineGeometry)),
+  outline: toRings(polygonsOf(outlineGeometry)),
   provinces: toJson(provinceShapes, provinceColors),
   municipalities: toJson(municipalityShapes, municipalityColors),
   cities,
+  // Last, once every shape above has added its stretches.
+  borders: borders.stretches.map(packLine).join(","),
 };
 
 writeFileSync("src/data/bulgaria.json", JSON.stringify(map));

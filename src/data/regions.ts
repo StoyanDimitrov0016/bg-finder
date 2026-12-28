@@ -1,5 +1,6 @@
 import { groupBy } from "~/lib/group-by";
 import data from "./bulgaria.json";
+import { readLines, shapePath } from "./lines";
 
 /**
  * "plates" plays the provinces by their registration plate codes; "cities" plays towns from
@@ -30,7 +31,7 @@ interface RawRegion {
   id: string;
   nameBg: string;
   nameEn: string;
-  path: string;
+  rings: number[][];
   label: number[];
   box: number[];
   areaKm2: number;
@@ -40,12 +41,14 @@ interface RawRegion {
   province?: string;
 }
 
+const borders = readLines(data.borders);
+
 function toRegion(raw: RawRegion): Region {
   return {
     id: raw.id,
     nameBg: raw.nameBg,
     nameEn: raw.nameEn,
-    path: raw.path,
+    path: shapePath(raw.rings, borders),
     label: [raw.label[0] ?? 0, raw.label[1] ?? 0],
     box: [raw.box[0] ?? 0, raw.box[1] ?? 0, raw.box[2] ?? 0, raw.box[3] ?? 0],
     areaKm2: raw.areaKm2,
@@ -59,7 +62,7 @@ function toRegion(raw: RawRegion): Region {
 export const MAP_WIDTH = data.width;
 export const MAP_HEIGHT = data.height;
 /** The country's border, as straight lines too. */
-export const OUTLINE_PATH = data.outline;
+export const OUTLINE_PATH = shapePath(data.outline, borders);
 
 export const provinces: Region[] = data.provinces.map(toRegion);
 export const municipalities: Region[] = data.municipalities.map(toRegion);
