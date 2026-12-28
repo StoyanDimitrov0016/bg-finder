@@ -1,8 +1,8 @@
+import { cn } from "cn";
 import {
   ChartNoAxesColumn,
   ListOrdered,
-  Lock,
-  LockOpen,
+  ListChecks,
   MousePointerClick,
   X,
   Map as MapIcon,
@@ -21,7 +21,7 @@ import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { MODE_TITLES, modeHint } from "./mode-hints";
 import { provincesLabel } from "./settings-summary";
-import { Button } from "~/ui/button";
+import { SMALL_SEGMENT, SMALL_TRAY } from "~/ui/segment-styles";
 import { Toggle } from "~/ui/toggle-group";
 
 /**
@@ -57,8 +57,12 @@ function rulesIcon(settings: Settings) {
     return <ChartNoAxesColumn />;
   }
 
-  if (settings.level === "cities") {
+  if (seesCity(settings)) {
     return <Satellite />;
+  }
+
+  if (settings.mode === "all") {
+    return <ListChecks />;
   }
 
   return settings.mode === "route" ? <Route /> : <ListOrdered />;
@@ -135,7 +139,7 @@ function PickedProvinces() {
       <span className="text-foreground/85 flex min-w-0 items-center">
         <span className="truncate">{t("wholeCountry")}</span>
         <span className="text-muted-foreground ml-1.5 tabular-nums">{placeCount(settings)}</span>
-        <span className="text-success ml-3 flex shrink-0 items-center gap-1">
+        <span className="text-muted-foreground ml-3 flex shrink-0 items-center gap-1">
           <MousePointerClick className="size-3.5" />
           {t("pickOnMap")}
         </span>
@@ -144,17 +148,22 @@ function PickedProvinces() {
   }
 
   return (
-    <Button
-      variant="ghost"
-      onClick={() => change({ provinces: [] })}
-      className="bg-good/15 text-success hover:bg-good/25 hover:text-success min-w-0 shrink gap-1.5 rounded-full py-1 pr-2 pl-3"
-    >
-      <span className="truncate">
-        {provincesLabel(settings, lang, t)}
-        <span className="text-success ml-1.5 tabular-nums">{placeCount(settings)}</span>
-      </span>
-      <X className="size-3.5 shrink-0" />
-    </Button>
+    <>
+      <div className={cn("flex min-w-0", SMALL_TRAY)}>
+        <button
+          type="button"
+          onClick={() => change({ provinces: [] })}
+          className={cn(
+            "flex min-w-0 items-center gap-1.5 bg-selected shadow-sm transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+            SMALL_SEGMENT,
+          )}
+        >
+          <span className="truncate">{provincesLabel(settings, lang, t)}</span>
+          <X className="text-muted-foreground size-3.5 shrink-0" />
+        </button>
+      </div>
+      <span className="text-muted-foreground ml-2.5 tabular-nums">{placeCount(settings)}</span>
+    </>
   );
 }
 
@@ -166,21 +175,28 @@ function LinePicker() {
   const isPlayed = (id: MetroLine) => settings.lines.length === 0 || settings.lines.includes(id);
 
   return (
-    <fieldset className="flex min-w-0 items-center gap-1 @md:gap-1.5">
-      <legend className="sr-only">{t("metroLines")}</legend>
-      {lines.map((line) => (
-        <Toggle
-          key={line.id}
-          pressed={isPlayed(line.id)}
-          onPressedChange={() => change(toggleLine(settings, line.id))}
-          className="tap-area border-border text-muted-foreground hover:bg-foreground/8 aria-pressed:border-foreground/25 aria-pressed:text-foreground flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold opacity-60 transition aria-pressed:opacity-100 @md:px-2.5"
-        >
-          <span className="h-1 w-2 rounded-full @md:w-3" style={{ backgroundColor: line.color }} />
-          {line.id}
-        </Toggle>
-      ))}
-      <span className="text-muted-foreground ml-1 tabular-nums">{placeCount(settings)}</span>
-    </fieldset>
+    <>
+      <fieldset aria-label={t("metroLines")} className={cn("flex min-w-0 gap-0.5", SMALL_TRAY)}>
+        {lines.map((line) => (
+          <Toggle
+            key={line.id}
+            pressed={isPlayed(line.id)}
+            onPressedChange={() => change(toggleLine(settings, line.id))}
+            className={cn(
+              "group flex items-center gap-1.5 text-muted-foreground hover:text-foreground aria-pressed:bg-selected aria-pressed:text-foreground aria-pressed:shadow-sm",
+              SMALL_SEGMENT,
+            )}
+          >
+            <span
+              className="h-1 w-2 rounded-full opacity-50 group-aria-pressed:opacity-100 @md:w-3"
+              style={{ backgroundColor: line.color }}
+            />
+            {line.id}
+          </Toggle>
+        ))}
+      </fieldset>
+      <span className="text-muted-foreground ml-2.5 tabular-nums">{placeCount(settings)}</span>
+    </>
   );
 }
 
@@ -227,17 +243,17 @@ function RulesOption() {
   }
 
   if (seesCity(settings)) {
-    const free = settings.freeView;
     return (
-      <Toggle
-        pressed={free}
-        title={free ? t("freeViewHint") : t("lockedViewHint")}
-        onPressedChange={() => change({ freeView: !free })}
-        className="border-border text-foreground/85 hover:bg-foreground/8 aria-pressed:border-fair/40 aria-pressed:text-warning flex min-w-0 items-center gap-1.5 rounded-full border py-1 pr-3 pl-2.5 transition"
-      >
-        {free ? <LockOpen className="size-3.5 shrink-0" /> : <Lock className="size-3.5 shrink-0" />}
-        <span className="truncate">{free ? t("freeView") : t("lockedView")}</span>
-      </Toggle>
+      <Segmented
+        size="sm"
+        label={t("satelliteStyle")}
+        value={settings.freeView ? "free" : "near"}
+        onChange={(view) => change({ freeView: view === "free" })}
+        options={[
+          { value: "near", label: t("lockedView"), hint: t("lockedViewHint") },
+          { value: "free", label: t("freeView"), hint: t("freeViewHint") },
+        ]}
+      />
     );
   }
 

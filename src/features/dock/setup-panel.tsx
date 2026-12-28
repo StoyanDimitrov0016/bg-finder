@@ -1,6 +1,4 @@
 import { Play, Users } from "lucide-react";
-import { stations } from "~/data/metro";
-import { municipalities, provinces } from "~/data/regions";
 import { useChangeSettings, useGame, useStartGame } from "~/game/game-context";
 import { canStart, levelChange } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
@@ -23,14 +21,15 @@ export function SetupPanel({ onFriends }: SetupPanelProps) {
   return (
     <div className="flex flex-col gap-3">
       <GamePicker />
-      <div className="grid grid-cols-2 gap-2 @md:grid-cols-[3fr_2fr]">
-        <Button onClick={startGame} disabled={!canStart(settings)} size="lg">
-          <Play className="fill-current" />
-          {t("start")}
-        </Button>
+      {/* The main button is on the right, by the thumb of most hands, as in every panel. */}
+      <div className="grid grid-cols-2 gap-2 @md:grid-cols-[2fr_3fr]">
         <Button onClick={onFriends} variant="outline" size="lg">
           <Users />
           <span className="truncate">{t("withFriends")}</span>
+        </Button>
+        <Button onClick={startGame} disabled={!canStart(settings)} size="lg">
+          <Play className="fill-current" />
+          {t("start")}
         </Button>
       </div>
     </div>
@@ -59,19 +58,18 @@ function LevelPicker() {
 
   return (
     <Segmented
-      label={t("provinces")}
+      label={t("levels")}
       value={settings.level}
       onChange={(level) => change(levelChange(settings, level))}
       options={[
-        { value: "provinces", label: t("provinces"), detail: String(provinces.length) },
+        { value: "provinces", label: t("provinces") },
         {
           value: "municipalities",
           label: t("municipalities"),
-          detail: String(municipalities.length),
         },
         { value: "plates", label: t("plates") },
         { value: "cities", label: t("cities") },
-        { value: "metro", label: t("metro"), detail: String(stations.length) },
+        { value: "metro", label: t("metro") },
       ]}
     />
   );

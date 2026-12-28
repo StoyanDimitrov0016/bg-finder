@@ -1,13 +1,14 @@
 import { cn } from "cn";
 import { motion } from "motion/react";
 import { useId } from "react";
+import { SMALL_SEGMENT, SMALL_TRAY } from "./segment-styles";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
 
 interface SegmentedOption<T extends string> {
   value: T;
   label: string;
-  /** Small text after the label, such as a count. */
-  detail?: string;
+  /** A tooltip, for a choice that takes a sentence. */
+  hint?: string;
 }
 
 interface SegmentedProps<T extends string> {
@@ -21,7 +22,7 @@ interface SegmentedProps<T extends string> {
 
 /**
  * A row of mutually exclusive choices with a sliding highlight. Inside a size container (the
- * dock), a narrow one tightens its padding and drops the counts.
+ * dock), a narrow one tightens its padding.
  */
 export function Segmented<T extends string>({
   options,
@@ -39,17 +40,18 @@ export function Segmented<T extends string>({
       value={value}
       // One is always chosen: pressing it again changes nothing.
       onChange={(next) => next !== null && onChange(next)}
-      className={cn("bg-foreground/6", small ? "rounded-lg p-0.5" : "rounded-xl p-1")}
+      className={small ? SMALL_TRAY : "bg-foreground/6 rounded-xl p-1"}
     >
       {options.map((option) => (
         <ToggleGroupItem
           key={option.value}
           value={option.value}
+          title={option.hint}
           className={cn(
-            "tap-area min-w-8 flex-auto px-2 font-medium whitespace-nowrap text-muted-foreground hover:text-foreground aria-pressed:text-foreground @max-md:px-1",
+            "min-w-8 flex-auto whitespace-nowrap text-muted-foreground hover:text-foreground aria-pressed:text-foreground",
             small
-              ? "rounded-md py-1 text-xs @md:px-2"
-              : "rounded-lg py-1.5 text-sm @max-md:text-[13px] @md:px-3",
+              ? SMALL_SEGMENT
+              : "tap-area rounded-lg px-1 py-1.5 text-sm font-medium @max-md:text-[13px] @md:px-3",
           )}
         >
           {option.value === value && (
@@ -62,14 +64,7 @@ export function Segmented<T extends string>({
               transition={{ type: "spring", stiffness: 500, damping: 38 }}
             />
           )}
-          <span className="relative block truncate">
-            {option.label}
-            {option.detail && (
-              <span className="text-muted-foreground ml-1.5 text-xs tabular-nums @max-md:hidden">
-                {option.detail}
-              </span>
-            )}
-          </span>
+          <span className="relative block truncate">{option.label}</span>
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
