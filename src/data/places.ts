@@ -1,5 +1,6 @@
 import { groupBy } from "~/lib/group-by";
 import { cityById } from "./cities";
+import { MissingPopulationError } from "./data.errors";
 import { stationById } from "./metro";
 import { municipalities, regionById, regionName } from "./regions";
 
@@ -10,6 +11,16 @@ export function placeById(id: string | null) {
   }
 
   return regionById(id) ?? cityById(id) ?? stationById(id);
+}
+
+/** How many people live in a province, a municipality or a city. */
+export function populationOf(id: string) {
+  const place = regionById(id) ?? cityById(id);
+  if (!place) {
+    throw new MissingPopulationError(id);
+  }
+
+  return place.population;
 }
 
 /** Two municipalities are called Byala; the province tells them apart. */

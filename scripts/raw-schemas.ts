@@ -47,3 +47,11 @@ export const WikidataMetroSchema = z.object({
   adjacent: z.array(z.object({ station: z.string(), next: z.string(), line: z.string() })),
   transfers: z.array(z.tuple([z.string(), z.string()])),
 });
+
+/** data/raw/wikidata-population.json, from scripts/fetch-population.ts. */
+export const PopulationSchema = z.object({
+  /** The day everyone was counted. */
+  day: z.iso.date(),
+  /** People by the place's Wikidata id. */
+  people: z.record(z.string(), z.number().int().positive()),
+});

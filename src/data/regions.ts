@@ -18,6 +18,7 @@ export interface Region {
   /** Bounding box: minX, minY, maxX, maxY. */
   box: [number, number, number, number];
   areaKm2: number;
+  population: number;
   /** Color slot 0–4; neighbors never share one. */
   color: number;
   neighbors: string[];
@@ -33,6 +34,7 @@ interface RawRegion {
   label: number[];
   box: number[];
   areaKm2: number;
+  population: number;
   color: number;
   neighbors: string[];
   province?: string;
@@ -47,6 +49,7 @@ function toRegion(raw: RawRegion): Region {
     label: [raw.label[0] ?? 0, raw.label[1] ?? 0],
     box: [raw.box[0] ?? 0, raw.box[1] ?? 0, raw.box[2] ?? 0, raw.box[3] ?? 0],
     areaKm2: raw.areaKm2,
+    population: raw.population,
     color: raw.color,
     neighbors: raw.neighbors,
     province: raw.province ?? null,

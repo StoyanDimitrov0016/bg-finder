@@ -11,8 +11,11 @@
  *   source (OpenStreetMap relation 4673939, ODbL).
  * - wikidata-municipalities.json: Bulgarian and English names and each municipality's province
  *   (Wikidata, CC0).
- * - wikidata-cities.json: towns of 10,000 people or more, with their latest population and
- *   coordinates (Wikidata, CC0).
+ * - wikidata-cities.json: towns of about 10,000 people or more, with their coordinates
+ *   (Wikidata, CC0).
+ * - wikidata-population.json: how many people live in each municipality and town, all counted on
+ *   one day by the National Statistical Institute (from Wikidata, CC0). A province's number is the
+ *   sum of its municipalities'. Fetched by scripts/fetch-population.ts.
  * - osm-city-centers.json: each town's centre from OpenStreetMap (ODbL), which is usually the
  *   main square where Wikidata's point can be a kilometre or two off. Fetched by
  *   scripts/fetch-city-centers.ts.
@@ -26,6 +29,7 @@ import mapshaper from "mapshaper";
 import polylabel from "polylabel";
 import { z } from "zod";
 import { AreaCollectionSchema, AreaFeatureSchema, readJson } from "./json.ts";
+import { PopulationSchema } from "./raw-schemas.ts";
 
 type Position = [number, number];
 type Ring = Position[];
@@ -86,14 +90,13 @@ const CityRowSchema = z.object({
   wikidata: z.string(),
   bg: z.string(),
   en: z.string(),
-  population: z.number(),
-  year: z.number().nullable(),
   ...LonLatSchema.shape,
 });
 
-/** Cities left out: Sofia's own districts, and towns whose last count is too old to trust. */
+/** Cities left out: Sofia's own districts. */
 const CITY_SKIP = new Set(["Novi Iskar", "Bankya"]);
-const CITY_OLDEST_COUNT = 2015;
+/** The smallest town in the game. */
+const CITY_SMALLEST = 10_000;
 
 const raw = <T>(name: string, schema: z.ZodType<T>) => readJson(`data/raw/${name}`, schema);
 const adm1: FeatureCollection<GbProps> = raw(
@@ -110,7 +113,17 @@ const sarnitsaOsm: Feature<object> = raw(
 );
 const wikidata = raw("wikidata-municipalities.json", z.array(WikidataRowSchema));
 const cityRows = raw("wikidata-cities.json", z.array(CityRowSchema));
+const { people } = raw("wikidata-population.json", PopulationSchema);
 const cityCenters = raw("osm-city-centers.json", z.record(z.string(), LonLatSchema));
+
+function populationOf(wikidataId: string) {
+  const count = people[wikidataId];
+  if (!count) {
+    throw new Error(`No population for ${wikidataId}`);
+  }
+
+  return count;
+}
 
 function normalize(name: string) {
   return name
@@ -410,6 +423,14 @@ function colorSlots(shapes: Array<{ edges: Map<string, number>; id: string }>, s
   return { slotOf, neighbors };
 }
 
+/** Everyone in each region, by its id: a province has the people of its municipalities. */
+const residents = new Map<string, number>();
+for (const { properties } of municipalities) {
+  const count = populationOf(properties.wikidata);
+  residents.set(properties.id, count);
+  residents.set(properties.province, (residents.get(properties.province) ?? 0) + count);
+}
+
 const provinceShapes = dissolved.features
   .map((feature) => {
     const iso = feature.properties.province;
@@ -450,6 +471,7 @@ function toJson(shapes: Shape[], colors: ReturnType<typeof colorSlots>) {
       label: shape.label,
       box: shape.box,
       areaKm2: shape.areaKm2,
+      population: residents.get(shape.id),
       color: colors.slotOf[i],
       neighbors,
     };
@@ -462,7 +484,7 @@ function toJson(shapes: Shape[], colors: ReturnType<typeof colorSlots>) {
 }
 
 const cities = cityRows
-  .filter((row) => !CITY_SKIP.has(row.en) && (row.year ?? 0) >= CITY_OLDEST_COUNT)
+  .filter((row) => !CITY_SKIP.has(row.en) && populationOf(row.wikidata) >= CITY_SMALLEST)
   .map((cityRow) => {
     const center = cityCenters[cityRow.wikidata];
     const row = center ? { ...cityRow, lon: center.lon, lat: center.lat } : cityRow;
@@ -480,7 +502,7 @@ const cities = cityRows
       id: `city-${slug(row.en)}`,
       nameBg: row.bg,
       nameEn: row.en,
-      population: row.population,
+      population: populationOf(row.wikidata),
       province: province.properties.shapeISO,
       lonLat: [row.lon, row.lat],
       point: [round(x), round(y)],

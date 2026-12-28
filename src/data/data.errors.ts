@@ -14,15 +14,15 @@ export class EmptyDataError extends AppError<"DATA_EMPTY"> {
   }
 }
 
-/** The generated map data (`src/data/bulgaria.json`) lacks a region the app relies on. */
-export class MissingRegionError extends AppError<"DATA_REGION_MISSING"> {
-  constructor(regionId: string) {
+/** The generated map data has no population for a place a game asks about. */
+export class MissingPopulationError extends AppError<"DATA_POPULATION_MISSING"> {
+  constructor(placeId: string) {
     super({
-      code: "DATA_REGION_MISSING",
-      message: `The map data has no region ${regionId}`,
+      code: "DATA_POPULATION_MISSING",
+      message: `The map data has no population for ${placeId}`,
       description: {
-        bg: "Картата на България не се зареди изцяло.",
-        en: "The map of Bulgaria didn't load completely.",
+        bg: "Част от данните на играта липсва.",
+        en: "Some of the game's data is missing.",
       },
     });
   }
