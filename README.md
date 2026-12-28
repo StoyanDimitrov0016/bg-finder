@@ -26,6 +26,9 @@ ways to play.
 - **Metro.** Sofia's 50 metro stations on their own map, drawn or on satellite imagery. Find a
   station, name one, or name them all, on all four lines or just the ones you pick.
 
+Provinces, municipalities and cities also have **people**: of two places, pick the one with more
+people, or set how many live somewhere on a scale. The map shades in as you learn the numbers.
+
 The regions and the metro also have **routes**: you get a start and a finish, and you name what
 lies in between, the regions or the stations, in as few guesses as you can.
 
@@ -68,7 +71,8 @@ closes the round. A room with nobody else in it closes after three minutes.
 
 - Borders: [geoBoundaries](https://www.geoboundaries.org) (public domain), with fixes from
   [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
-- Names, towns and populations, metro stations: [Wikidata](https://www.wikidata.org) (CC0).
+- Names, towns, metro stations: [Wikidata](https://www.wikidata.org) (CC0).
+- Populations: the National Statistical Institute's yearly numbers, through Wikidata.
 - Town centres, metro tracks and Sofia's roads: OpenStreetMap contributors (ODbL).
 - Satellite images: Esri World Imagery (Esri, Maxar, Earthstar Geographics).
 - Plate series: a public spreadsheet kept by plate spotters.

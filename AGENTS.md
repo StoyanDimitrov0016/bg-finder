@@ -76,6 +76,9 @@ with `scripts/build-map.ts`, whose header lists every source and its license. Th
 - adds the cities (`data/raw/wikidata-cities.json`) with their province and map point, centred
   on OpenStreetMap's town centre (`data/raw/osm-city-centers.json`, refreshed by
   `scripts/fetch-city-centers.ts`) because Wikidata's point can be a kilometre or two off;
+- takes how many people live everywhere from `data/raw/wikidata-population.json`, all counted on the
+  same day (`node scripts/fetch-population.ts` refreshes it, once a year); a province is the sum of
+  its municipalities;
 - projects to SVG paths and stores label points, boxes, neighbors and a color slot per region.
   Neighbors must share at least ~0.8 km of border, so the route game never crosses a corner.
 
@@ -196,6 +199,12 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
 - `src/game/view.ts`: what the map shows for a state (region states, labels, camera), with
   `city-view.ts`, `route-view.ts` and the shared `view-parts.ts`. A route's distances from
   both ends are measured once when it's dealt (`Route.fromStart`, `fromEnd`).
+- `src/game/people.ts`: the rules about how many people live somewhere, for the modes "compare" and
+  "estimate" (one "People" card in the menu; the rules row picks which). Everything goes by ratios.
+  A "compare" round is a chain: `anchor`, then `queue`, each place judged by the one before, so the
+  order carries meaning. These modes leave the knowledge map alone (it is about where places are),
+  and are not in the daily `LINEUP`. `people-view.ts` shades the map; its five colours are
+  `--people-1` to `-5` in `app.css`, chosen to stay apart for colour-blind players.
 - `src/game/graph.ts`: shortest paths over neighbors (regions, or stations with their transfers),
   for the route game.
 - `src/game/metro-view.ts` and `src/features/metro/`: the metro map (Leaflet, split into
@@ -219,10 +228,16 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   `scoreboard.ts` (top bar, countdown, result titles),
   `prompts.ts` (string keys for placeholders and captions), `layout.ts` (which panes show).
 - Language: `src/lib/lang-context.tsx` (`useLang` gives `lang`, `t` and `setLang`).
-- Tests (`pnpm test`, Vitest): only where state is orchestrated, the reducer's transitions,
-  dealing and resuming, the rooms' rules, the daily streak, progress, links, metro routes and answer
-  matching. Components aren't tested; `e2e/` plays the main journeys in a browser. Its tests move
-  the game's time through `controlTime`, not Playwright's clock, which holds back animations.
+- Tests are few and about behaviour; each one has to be worth running every time.
+  - `pnpm test` (Vitest, under a second): only rules with many moving parts, such as the reducer's
+    transitions, dealing and resuming, the rooms, the daily streak, progress, links and answer
+    matching. Nothing TypeScript already guarantees, no one-line helpers, no numbers repeated from
+    the code.
+  - `pnpm e2e` (Playwright, about half a minute): `modes.spec.ts` plays every mode of every level from
+    `modesFor`, so a new mode is played by itself; `solo.spec.ts` and `rooms.spec.ts` hold the
+    journeys that need more than that. While working, run only what a change touches
+    (`pnpm e2e -g "cities"`), and everything once before a commit. The tests move the game's time
+    through `controlTime`, not Playwright's clock, which holds back animations.
 - `src/data/places.ts`: one name lookup across regions, cities and stations, for the dock.
 - Routing is TanStack Router with file-based routes in `src/routes/`; TanStack Start generates
   `src/route-tree.gen.ts` from them in dev and build (never edit it). The game is the `/` route; its settings live in typed search params
@@ -249,6 +264,8 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   keyed by phase only, so changing a setting never re-enters it;
   `src/features/satellite/`: the Leaflet satellite view. "Near the city" keeps panning and
   zoom close to the town (Zoom out widens it for a try); "free view" lifts both.
+- The clock's ticks change the state only when a new second starts, and the map's pulses end: an
+  endless SVG animation paints the whole map on every frame.
 - Timed "name all" rounds open with a 3-2-1 countdown (`clockPending` in the engine); the input
   is focused during it, and the clock and answers start when it ends.
 - Pins are scored from the city's edge (a radius estimated from population), not its centre.
