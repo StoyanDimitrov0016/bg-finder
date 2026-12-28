@@ -18,7 +18,10 @@ export const ROOMS_PER_VISITOR = 20;
 export const MAX_MESSAGES = 6000;
 /** Database rows one room may write: about forty rounds with everyone playing. */
 export const MAX_WRITES = 480;
-/** What a room can write beyond that: alarms that rang early and were set again. */
+/**
+ * What a room can write beyond that: alarms that rang early and were set again.
+ * @internal
+ */
 export const EXTRA_WRITES = 20;
 /** Messages one connection may send in a `RATE_WINDOW_MS`; a fast typist sends a handful. */
 export const RATE_MESSAGES = 30;

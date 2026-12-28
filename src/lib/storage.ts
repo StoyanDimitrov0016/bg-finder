@@ -19,13 +19,6 @@ const EntrySchema = z.object({
   updatedAt: z.number(),
 });
 
-/** A saved entry's dates; null for one saved before entries had them. */
-export interface StoredEntry {
-  key: string;
-  createdAt: number | null;
-  updatedAt: number | null;
-}
-
 /** The raw entry: the value with its dates, or a bare value saved before entries had dates. */
 function readEntry(key: string) {
   const saved = localStorage.getItem(PREFIX + key);
@@ -69,20 +62,5 @@ export function removeStored(key: string) {
     localStorage.removeItem(PREFIX + key);
   } catch {
     // Nothing to forget if storage can't be reached.
-  }
-}
-
-/** Every entry the game saved, with its dates: what a cleanup or a "forget me" goes through. */
-export function storedEntries(): StoredEntry[] {
-  try {
-    return Object.keys(localStorage)
-      .filter((key) => key.startsWith(PREFIX))
-      .map((full) => {
-        const key = full.slice(PREFIX.length);
-        const entry = readEntry(key);
-        return { key, createdAt: entry?.createdAt ?? null, updatedAt: entry?.updatedAt ?? null };
-      });
-  } catch {
-    return [];
   }
 }

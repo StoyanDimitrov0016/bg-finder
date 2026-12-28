@@ -29,7 +29,10 @@ import { compareBest, keepsBest } from "./records";
 import type { SavedRun } from "./saved-run";
 import { toggleProvince } from "./setup";
 
-/** How long a missed answer stays on screen before the next question. */
+/**
+ * How long a missed answer stays on screen before the next question.
+ * @internal
+ */
 export const REVEAL_MS = 2200;
 /** A pinned city stays longer: the pin, the city and the distance between them are worth a look. */
 const PIN_REVEAL_MS = 2800;

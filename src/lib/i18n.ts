@@ -12,7 +12,10 @@ export const LANG_NAMES: Record<Lang, string> = { bg: "Български", en: 
 
 type Messages = typeof bg;
 
-/** The interface's texts, one file per language, with the same keys in each. */
+/**
+ * The interface's texts, one file per language, with the same keys in each.
+ * @internal
+ */
 export const messages: Record<Lang, Messages> = { bg, en };
 
 const translators = {

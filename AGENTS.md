@@ -228,6 +228,8 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   `scoreboard.ts` (top bar, countdown, result titles),
   `prompts.ts` (string keys for placeholders and captions), `layout.ts` (which panes show).
 - Language: `src/lib/lang-context.tsx` (`useLang` gives `lang`, `t` and `setLang`).
+- Dead code: `pnpm knip` looks twice, the second time (`--production`) without the tests, so code only
+  its own test uses is found too. What the game uses and a test also needs is tagged `@internal`.
 - Tests are few and about behaviour; each one has to be worth running every time.
   - `pnpm test` (Vitest, under a second): only rules with many moving parts, such as the reducer's
     transitions, dealing and resuming, the rooms, the daily streak, progress, links and answer
@@ -249,7 +251,7 @@ trade for rooms that cost almost nothing. Times are the room's own clock.
   only seed a visit without params, and are checked field by field when read.
 - `src/lib/storage.ts` is the one place that reads and writes localStorage (keys keep the old
   `bgq:` prefix, so saved records survive the rename). Every read takes a schema; every entry
-  carries `createdAt` and `updatedAt`, and `storedEntries()` lists them for a cleanup.
+  carries `createdAt` and `updatedAt`.
 - Plans for progression, accounts and leaderboards: `docs/future-plans.md`.
 - `src/lib/names.ts`: answer matching (Cyrillic, Latin, chat Latin, small typos through
   `fastest-levenshtein`, aliases). A number

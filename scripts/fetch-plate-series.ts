@@ -52,7 +52,7 @@ const CodeSeriesSchema = z.object({
   current: z.array(z.string()),
 });
 
-export type CodeSeries = z.infer<typeof CodeSeriesSchema>;
+type CodeSeries = z.infer<typeof CodeSeriesSchema>;
 
 function cyrillic(text: string) {
   return [...text.trim().toUpperCase()].map((ch) => LATIN_TO_CYRILLIC[ch] ?? ch).join("");
@@ -159,7 +159,7 @@ function byIssue(issued: string[], order: string[]) {
  * row per first letter. A series is named by its row and column, not by the cell's text, which
  * now and then has a typo.
  */
-export function parseSheet(html: string): Record<string, CodeSeries> {
+function parseSheet(html: string): Record<string, CodeSeries> {
   const rows = rowsOf(html);
   const colours = backgrounds(html);
   const statusOf = legend(rows, colours);

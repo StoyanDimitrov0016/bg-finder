@@ -6,6 +6,7 @@ import plateSeries from "./plate-series.json";
  * Registration plate codes by province (Cyrillic letters chosen to read the same in Latin).
  * Source: Wikipedia, "Vehicle registration plates of Bulgaria". Electric vehicles carry "ЕА"
  * (cars) or "ЕМ" (motorcycles) instead of a province code, so they are not part of the game.
+ * @internal
  */
 export const PLATE_CODES: Record<string, string[]> = {
   "BG-01": ["Е"],
@@ -56,7 +57,10 @@ const SERIES_LETTERS = ["А", "В", "К", "М", "Н", "Р", "С", "Т", "Х"];
  */
 const ISSUED: Record<string, { issued: string[]; current: string[] } | undefined> = plateSeries;
 
-/** A code's issued series, or null when the sheet has none for it. */
+/**
+ * A code's issued series, or null when the sheet has none for it.
+ * @internal
+ */
 export function issuedSeries(code: string) {
   const series = ISSUED[code]?.issued ?? [];
   return series.length > 0 ? series : null;

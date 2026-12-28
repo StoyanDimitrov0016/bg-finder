@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { readStored, storedEntries, writeStored } from "./storage";
+import { readStored, writeStored } from "./storage";
 
 /** A stand-in for the browser's localStorage, which tests in Node don't have. */
 function fakeStorage() {
@@ -9,7 +9,6 @@ function fakeStorage() {
     getItem: (key: string) => items.get(key) ?? null,
     setItem: (key: string, value: string) => void items.set(key, value),
     removeItem: (key: string) => void items.delete(key),
-    keys: () => [...items.keys()],
   };
 }
 
@@ -20,14 +19,7 @@ describe("storage", () => {
 
   beforeEach(function useFakeStorage() {
     storage = fakeStorage();
-    // Object.keys(localStorage) lists the keys, as the real one does.
-    vi.stubGlobal(
-      "localStorage",
-      new Proxy(storage, {
-        ownKeys: () => storage.keys(),
-        getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
-      }),
-    );
+    vi.stubGlobal("localStorage", storage);
   });
 
   afterEach(function restoreStorage() {
@@ -42,14 +34,17 @@ describe("storage", () => {
     writeStored("best", 4);
 
     expect(readStored("best", NumberSchema)).toBe(4);
-    expect(storedEntries()).toEqual([{ key: "best", createdAt: 1000, updatedAt: 5000 }]);
+    expect(JSON.parse(storage.getItem("bgq:best") ?? "")).toEqual({
+      value: 4,
+      createdAt: 1000,
+      updatedAt: 5000,
+    });
   });
 
-  it("reads a value saved before entries had dates, without dates", () => {
+  it("reads a value saved before entries had dates", () => {
     storage.setItem("bgq:lang", JSON.stringify("en"));
 
     expect(readStored("lang", z.enum(["bg", "en"]))).toBe("en");
-    expect(storedEntries()).toEqual([{ key: "lang", createdAt: null, updatedAt: null }]);
   });
 
   it("returns null for a value that doesn't fit the schema, or isn't JSON", () => {

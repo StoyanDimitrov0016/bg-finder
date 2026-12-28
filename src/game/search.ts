@@ -168,6 +168,7 @@ const OldScopeSchema = z.object({ scope: ProvinceIdSchema }).transform((old) => 
 /**
  * Settings this browser saved, checked field by field: an old or broken save keeps `fallback`
  * for anything it gets wrong.
+ * @internal
  */
 export function cleanSettings(saved: unknown, fallback: Settings): Settings {
   const oldScope = OldScopeSchema.safeParse(saved);

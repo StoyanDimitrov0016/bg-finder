@@ -30,6 +30,7 @@ const SoloRunSchema = z.object({
 });
 export type SoloRun = z.infer<typeof SoloRunSchema>;
 
+/** @internal */
 export function soloRunOf(state: GameState): SoloRun {
   return {
     kind: state.kind,

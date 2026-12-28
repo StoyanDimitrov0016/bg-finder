@@ -1,6 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["scripts/*.ts"],
+  "project": ["src/**!", "scripts/**", "e2e/**"],
+  "includeEntryExports": true,
   "ignoreDependencies": ["@tanstack/intent"],
   "ignore": ["src/route-tree.gen.ts"]
 }
