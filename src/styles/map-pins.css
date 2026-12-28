@@ -84,7 +84,7 @@
   fill: none;
   stroke: var(--foreground);
   stroke-width: 2px;
-  animation: map-ring 1.2s ease-out infinite;
+  animation: map-ring 1.2s ease-out 3;
 }
 
 .map-city-label {

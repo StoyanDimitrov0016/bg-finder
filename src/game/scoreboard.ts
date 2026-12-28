@@ -11,7 +11,8 @@ export function scoreboard(state: GameState) {
   const answered = route ? route.guesses.length : Object.keys(state.results).length;
   const total = route ? route.maxGuesses : state.queue.length;
   const limitMs = state.settings.timeLimit ? state.settings.timeLimit * 1000 : null;
-  const elapsed = state.clockPending ? 0 : state.now - state.startedAt;
+  const seconds = Math.floor((state.now - state.startedAt) / 1000);
+  const elapsed = state.clockPending ? 0 : seconds * 1000;
   const clockMs = limitMs ? limitMs - elapsed : elapsed;
 
   return {

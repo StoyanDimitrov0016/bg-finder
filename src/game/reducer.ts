@@ -242,6 +242,11 @@ function transition(state: GameState, action: GameAction): GameState {
   }
 }
 
+/** Which second of the game, or of the countdown before it, a moment is in. */
+function secondOf({ startedAt }: GameState, now: number) {
+  return Math.floor((now - startedAt) / 1000);
+}
+
 function timeOf(action: GameAction) {
   if (action.type === "started") {
     return action.game.now;
@@ -267,7 +272,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     best = compareBest(changed, changed.previousBest);
   }
 
-  if (changed === state && now === state.now) {
+  // The clock shows whole seconds: between them nothing on the screen changes.
+  if (changed === state && secondOf(state, now) === secondOf(state, state.now)) {
     return state;
   }
 

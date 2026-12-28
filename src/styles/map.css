@@ -178,7 +178,8 @@
 
 .map-region[data-state="target"] {
   stroke: var(--foreground);
-  animation: map-target 1.6s ease-in-out infinite;
+  /* Then it holds still: an endless pulse paints the whole map again on every frame. */
+  animation: map-target 1.2s ease-in-out 3;
 }
 
 .map-region[data-flash="wrong-0"] {
