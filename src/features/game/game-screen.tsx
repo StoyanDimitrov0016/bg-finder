@@ -1,5 +1,6 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Dock } from "~/features/dock/dock";
+import { MapCredit } from "~/features/map/map-credit";
 import { CityPane } from "~/features/satellite/city-pane";
 import { warmUpSatellite } from "~/features/satellite/lazy-satellite";
 import { Countdown } from "~/features/shell/countdown";
@@ -50,7 +51,7 @@ export function GameScreen({
   const [gliding, setGliding] = useState(false);
   const measured = dockHeight > 0;
   useKeyboardFit();
-  const { city, mapHidden, framed } = screenLayout(state, overview);
+  const { city, mapHidden, metro, framed } = screenLayout(state, overview);
   const usesSatellite = seesCity(state.settings);
 
   useEffect(
@@ -78,7 +79,10 @@ export function GameScreen({
   );
 
   return (
-    <main className="bg-background text-foreground relative top-(--screen-top,0px) isolate h-(--screen-h,100dvh) w-full overflow-hidden">
+    <main
+      className="bg-background text-foreground relative top-(--screen-top,0px) isolate h-(--screen-h,100dvh) w-full overflow-hidden"
+      style={{ "--dock-h": `${dockHeight}px` } as CSSProperties}
+    >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,light-dark(#eef4f8,#16233a)_0%,var(--background)_65%)]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[radial-gradient(ellipse_at_100%_50%,light-dark(rgb(37_99_235/0.08),rgb(37_99_235/0.14)),transparent_70%)]" />
 
@@ -87,7 +91,6 @@ export function GameScreen({
         data-split={framed ? "" : null}
         data-aside={aside ? "" : null}
         data-gliding={gliding ? "" : null}
-        style={{ "--dock-h": `${dockHeight}px` } as CSSProperties}
       >
         {city && <CityPane city={city} />}
         <MapPane overview={overview} hidden={mapHidden} locked={mapLocked} />
@@ -107,6 +110,7 @@ export function GameScreen({
       <Dock panelKey={panelKey} ref={dockRef}>
         {children}
       </Dock>
+      {!mapHidden && !metro && <MapCredit />}
     </main>
   );
 }

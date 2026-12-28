@@ -16,7 +16,6 @@ import type { Lang } from "~/lib/i18n";
 import { shortNumber } from "~/lib/numbers";
 import { CityPoints } from "./city-points";
 import { MapControls } from "./map-controls";
-import { MapCredit } from "./map-credit";
 import { MapImagery } from "./map-imagery";
 import { MapLabel } from "./map-label";
 import { MAP_PLATE_CLEARANCE, MapPlateHover } from "./map-plate";
@@ -206,7 +205,6 @@ export function BulgariaMap({
           </g>
         </g>
       </svg>
-      <MapCredit />
       <MapControls
         onZoomIn={() => zoom.zoomBy(1.6)}
         onZoomOut={() => zoom.zoomBy(1 / 1.6)}
