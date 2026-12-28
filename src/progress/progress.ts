@@ -21,6 +21,16 @@ const PlaceSchema = z.object({
 const PlacesSchema = z.record(z.string(), PlaceSchema);
 type Places = z.infer<typeof PlacesSchema>;
 
+const NO_PLACES = {
+  provinces: {},
+  municipalities: {},
+  plates: {},
+  cities: {},
+  roads: {},
+  trains: {},
+  metro: {},
+};
+
 export const ProgressSchema = z.object({
   xp: z.number().int().nonnegative().catch(0),
   /** Each badge won, with when. */
@@ -31,16 +41,18 @@ export const ProgressSchema = z.object({
       municipalities: PlacesSchema.catch({}),
       plates: PlacesSchema.catch({}),
       cities: PlacesSchema.catch({}),
+      roads: PlacesSchema.catch({}),
+      trains: PlacesSchema.catch({}),
       metro: PlacesSchema.catch({}),
     })
-    .catch({ provinces: {}, municipalities: {}, plates: {}, cities: {}, metro: {} }),
+    .catch(NO_PLACES),
 });
 export type Progress = z.infer<typeof ProgressSchema>;
 
 export const NO_PROGRESS: Progress = {
   xp: 0,
   badges: {},
-  places: { provinces: {}, municipalities: {}, plates: {}, cities: {}, metro: {} },
+  places: NO_PLACES,
 };
 
 /** Right at once is a step up, right after a miss is on the way, and a miss starts over. */

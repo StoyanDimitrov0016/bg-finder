@@ -1,5 +1,7 @@
 import { cities } from "~/data/cities";
 import { lines } from "~/data/metro";
+import { roadsFor, trainStations } from "~/data/transport";
+import { PLAIN_MAP } from "~/game/transport-view";
 import type { MetroView } from "~/game/metro-view";
 import type { MapPoint, MapView, RegionState } from "~/game/view";
 import { NO_POINTS } from "~/game/view-parts";
@@ -24,11 +26,37 @@ function statesOf(places: Places) {
   return states;
 }
 
+function dotsOf(all: Array<Pick<MapPoint, "id" | "point">>, places: Places): MapPoint[] {
+  return all.map(({ id, point }) => {
+    const place = places[id];
+    const kind = place ? DOTS[place.grade] : "city";
+    return { id, point, kind, labelOf: place?.grade === 2 ? id : null };
+  });
+}
+
 /** The country's map for every level but the metro. */
 export function knowledgeMap(
   progress: Progress,
   level: Exclude<keyof Progress["places"], "metro">,
-) {
+): MapView {
+  if (level === "roads") {
+    const states = statesOf(progress.places.roads);
+    const roads = roadsFor([]).map(({ id }) => ({ id, state: states[id] ?? ("idle" as const) }));
+    const labels = roads.filter(({ state }) => state === "known").map(({ id }) => id);
+    const network = { kind: "roads", roads, labels, asked: null, picking: false } as const;
+    return { ...PLAIN_MAP, ...NO_POINTS, network };
+  }
+
+  if (level === "trains") {
+    const points = dotsOf(trainStations, progress.places.trains);
+    return {
+      ...PLAIN_MAP,
+      ...NO_POINTS,
+      points,
+      network: { kind: "railways", travelled: [] },
+    };
+  }
+
   const view: MapView = {
     interactive: level === "municipalities" ? "municipalities" : "provinces",
     states: level === "cities" ? {} : statesOf(progress.places[level]),
@@ -44,12 +72,7 @@ export function knowledgeMap(
     return view;
   }
 
-  const points = cities.map((city): MapPoint => {
-    const place = progress.places.cities[city.id];
-    const kind = place ? DOTS[place.grade] : "city";
-    return { id: city.id, point: city.point, kind, labelOf: place?.grade === 2 ? city.id : null };
-  });
-  return { ...view, points };
+  return { ...view, points: dotsOf(cities, progress.places.cities) };
 }
 
 export function knowledgeMetro(progress: Progress): MetroView {

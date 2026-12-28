@@ -1,4 +1,4 @@
-import { cityById, cityName } from "~/data/cities";
+import { placeName } from "~/data/places";
 import { MAP_WIDTH } from "~/data/regions";
 import type { MapView } from "~/game/view";
 import type { Lang } from "~/lib/i18n";
@@ -22,14 +22,13 @@ function shiftInside(x: number, width: number, mapWidth: number) {
   return Math.max(0, left) + Math.min(0, right);
 }
 
-/** The cities' dots and the player's pin, under the names the game has told. */
+/** The cities' or stations' dots and the player's pin, under the names the game has told. */
 export function CityPoints({ view, lang, pixelsPerUnit, onSelect }: CityPointsProps) {
   const labels = view.points
     .map((point) => {
-      const city = point.labelOf ? cityById(point.labelOf) : null;
       const people = view.people[point.id] ?? null;
       const asked = view.forcedLabels.includes(point.id);
-      const name = city ? cityName(city, lang) : "";
+      const name = placeName(point.labelOf, lang);
       // The dock already says the number of a place in question.
       const count = people && !asked ? shortNumber(people, lang) : null;
       const width = labelWidth(count ? `${name} ${count}` : name);
@@ -51,8 +50,9 @@ export function CityPoints({ view, lang, pixelsPerUnit, onSelect }: CityPointsPr
     })
     .filter(({ name }) => name !== "")
     .toSorted((a, b) => b.rank - a.rank);
-  // With numbers the names get long: only those with room are written, the largest cities first.
-  const room = view.labelKind === "people" ? labelsWithRoom(labels) : null;
+  // Only those with room are written where names get long, with numbers in them (the largest
+  // cities first), or stand close, along a railway.
+  const room = view.labelKind === "people" || view.network ? labelsWithRoom(labels) : null;
 
   return (
     <>
@@ -61,7 +61,9 @@ export function CityPoints({ view, lang, pixelsPerUnit, onSelect }: CityPointsPr
           key={point.id}
           point={point}
           people={view.people[point.id] ?? null}
-          onSelect={view.pickable.includes(point.id) ? () => onSelect(point.id) : null}
+          onSelect={
+            !view.network && view.pickable.includes(point.id) ? () => onSelect(point.id) : null
+          }
         />
       ))}
       {labels

@@ -5,6 +5,7 @@
 /* The SVG country map, its pins and cities, and the two Leaflet maps (satellite and metro). */
 @import "./map.css";
 @import "./map-pins.css";
+@import "./map-network.css";
 @import "./leaflet.css";
 @import "./people-scale.css";
 
@@ -55,6 +56,9 @@
    */
   --route-start: light-dark(#0284c7, #38bdf8);
   --route-end: light-dark(#7c3aed, #a78bfa);
+  /* Road signs: motorways and European roads, and the national ones. */
+  --sign-green: #00703c;
+  --sign-blue: #0b5cad;
   /* How many people live there, from few to many: one blue, deeper on a light map and brighter
      on a dark one. */
   --people-1: light-dark(#cce3fd, #0f4a96);
@@ -104,6 +108,8 @@
   --color-shade: var(--shade);
   --color-route-start: var(--route-start);
   --color-route-end: var(--route-end);
+  --color-sign-green: var(--sign-green);
+  --color-sign-blue: var(--sign-blue);
 }
 
 /* A phone held sideways: too short for the dock below the map, so it sits on the right. */

@@ -1,0 +1,55 @@
+import { ROAD_KINDS, type RoadKind } from "./road-kinds";
+import data from "./transport.json";
+
+/*
+ * The roads and train stations as places to ask about. Their lines on the map are in
+ * transport-paths.json, which only the map loads, and only for these levels.
+ */
+
+export interface Road {
+  id: string;
+  kind: RoadKind;
+  /** What its signs say: "A1", "E79", "6". */
+  ref: string;
+  nameBg: string;
+  nameEn: string;
+  aliases: string[];
+}
+
+export interface TrainStation {
+  id: string;
+  nameBg: string;
+  nameEn: string;
+  /** Where it is on the SVG map. */
+  point: [number, number];
+  /** The stations a train reaches next. */
+  neighbors: string[];
+}
+
+const kindOf = (kind: string) => ROAD_KINDS.find((known) => known === kind) ?? "national";
+
+const roads: Road[] = data.roads.map(({ id, kind, ref, nameBg, nameEn, aliases }) => {
+  return { id, kind: kindOf(kind), ref, nameBg, nameEn, aliases };
+});
+
+export const trainStations: TrainStation[] = data.stations.map((raw) => {
+  const { id, nameBg, nameEn, neighbors } = raw;
+  const [x = 0, y = 0] = raw.point;
+  return { id, nameBg, nameEn, neighbors, point: [x, y] };
+});
+
+const roadsById = new Map(roads.map((road) => [road.id, road]));
+const stationsById = new Map(trainStations.map((station) => [station.id, station]));
+
+export function roadById(id: string): Road | null {
+  return roadsById.get(id) ?? null;
+}
+
+export function trainStationById(id: string): TrainStation | null {
+  return stationsById.get(id) ?? null;
+}
+
+/** The roads of the chosen kinds; none chosen means all of them. */
+export function roadsFor(kinds: RoadKind[]): Road[] {
+  return kinds.length === 0 ? roads : roads.filter((road) => kinds.includes(road.kind));
+}

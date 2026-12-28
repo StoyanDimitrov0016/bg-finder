@@ -6,6 +6,7 @@ import type { GameState, Point } from "./state";
 import { asksPeople } from "./modes";
 import { peopleView } from "./people-view";
 import { routeView } from "./route-view";
+import { roadsView, trainsView } from "./transport-view";
 import { NO_POINTS, contextBox, flashOf, quizState, scopeBox } from "./view-parts";
 
 export type RegionState =
@@ -21,6 +22,7 @@ export type RegionState =
   | "weak"
   // The map of people: not known yet, then the shade of how many live there.
   | "plain"
+  | "ground"
   | `people-${number}`
   // Route mode:
   | "hidden"
@@ -33,13 +35,46 @@ export type RegionState =
 
 export type Box = [number, number, number, number];
 
-/** A dot on the map: a city, or the player's pin. */
+/** The lines over the country, when the level is about them. */
+export type MapNetwork =
+  | {
+      kind: "roads";
+      /** Those in play: the others aren't drawn. */
+      roads: Array<{ id: string; state: RegionState }>;
+      /** Roads with their sign on them. */
+      labels: string[];
+      /** Where roads share a stretch, a click there means this one. */
+      asked: string | null;
+      /** A click on a road is an answer. */
+      picking: boolean;
+    }
+  | {
+      kind: "railways";
+      /** Stations whose tracks between them stand out: a route's, as far as it is known. */
+      travelled: string[];
+    };
+
+/** A dot on the map: a city, a station, or the player's pin. */
 export interface MapPoint {
   id: string;
   point: Point;
   /** "people" is as large as the number of people in it. */
-  kind: "city" | "found" | "learning" | "missed" | "answer" | "pin" | "people";
-  /** The city whose name is written beside the dot, if any. */
+  kind:
+    | "city"
+    | "found"
+    | "learning"
+    | "missed"
+    | "answer"
+    | "pin"
+    | "people"
+    // A route's stations:
+    | "start"
+    | "end"
+    | "onPath"
+    | "near"
+    | "off"
+    | "solution";
+  /** The place whose name is written beside the dot, if any. */
   labelOf: string | null;
 }
 
@@ -74,6 +109,7 @@ export interface MapView {
   plates: Record<string, Plate>;
   /** How many people live in a place, where the game has told: written under its name. */
   people: Record<string, number>;
+  network: MapNetwork | null;
 }
 
 function setupView(state: GameState): MapView {
@@ -103,6 +139,7 @@ function setupView(state: GameState): MapView {
     pinning: false,
     plates: {},
     people: {},
+    network: null,
   };
 }
 
@@ -114,6 +151,14 @@ export function mapView(state: GameState): MapView {
 
   if (settings.level === "cities") {
     return cityView(state);
+  }
+
+  if (settings.level === "roads") {
+    return roadsView(state);
+  }
+
+  if (settings.level === "trains") {
+    return trainsView(state);
   }
 
   if (state.phase === "setup") {

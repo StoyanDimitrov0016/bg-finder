@@ -18,6 +18,7 @@ import { CARD_TITLES, modeHint } from "./mode-hints";
 import { ToggleGroup, ToggleGroupItem } from "~/ui/toggle-group";
 
 const GRID_COLUMNS: Record<number, string> = {
+  2: "grid-cols-2",
   3: "grid-cols-3",
   4: "grid-cols-4",
   5: "grid-cols-5 gap-1.5 @md:gap-2",

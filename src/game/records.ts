@@ -21,6 +21,9 @@ export function recordKey(settings: Settings) {
   if (settings.level === "metro" && settings.lines.length > 0) {
     scope = settings.lines.join(".");
   }
+  if (settings.level === "roads" && settings.roads.length > 0) {
+    scope = settings.roads.join(".");
+  }
   if (settings.level === "cities") {
     const view = settings.freeView ? "free" : "locked";
     scope = String(settings.minPopulation);

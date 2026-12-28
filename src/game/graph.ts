@@ -1,11 +1,13 @@
 import { stationById } from "~/data/metro";
 import { regionById } from "~/data/regions";
+import { trainStationById } from "~/data/transport";
 import { shuffle } from "~/lib/random";
 import type { Route } from "./state";
 
-/** Regions border each other; metro stations link along the track and through passages. */
+/** Regions border each other; stations link along the track, and metro ones through passages. */
 function neighborsOf(id: string): string[] {
-  return regionById(id)?.neighbors ?? stationById(id)?.neighbors ?? [];
+  const place = regionById(id) ?? stationById(id) ?? trainStationById(id);
+  return place?.neighbors ?? [];
 }
 
 /** Hops from `start` to every region or station reachable inside `pool`. */

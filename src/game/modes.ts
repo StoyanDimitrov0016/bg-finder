@@ -8,6 +8,8 @@ const MODES: Record<Level, Mode[]> = {
   municipalities: ["find", "name", "all", "route", "compare", "estimate"],
   plates: ["find", "name", "all"],
   cities: ["find", "name", "both", "all", "compare", "estimate"],
+  roads: ["find", "name"],
+  trains: ["find", "name", "all", "route"],
   metro: ["find", "name", "all", "route"],
 };
 

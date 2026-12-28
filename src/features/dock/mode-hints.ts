@@ -12,6 +12,13 @@ const REGION_HINTS = {
   estimate: "estimateHint",
 } as const;
 
+const STATION_HINTS = {
+  find: "stationFindHint",
+  name: "stationNameHint",
+  all: "stationAllHint",
+  route: "stationRouteHint",
+} as const;
+
 /** Each mode's one-line hint, as it reads on each level. */
 const MODE_HINTS: Record<Level, Partial<Record<Mode, MessageKey>>> = {
   provinces: REGION_HINTS,
@@ -25,12 +32,9 @@ const MODE_HINTS: Record<Level, Partial<Record<Mode, MessageKey>>> = {
     compare: "compareHint",
     estimate: "estimateHint",
   },
-  metro: {
-    find: "stationFindHint",
-    name: "stationNameHint",
-    all: "stationAllHint",
-    route: "stationRouteHint",
-  },
+  roads: { find: "roadFindHint", name: "roadNameHint" },
+  trains: STATION_HINTS,
+  metro: STATION_HINTS,
 };
 
 /** Each mode's name, as a key of the interface strings. */

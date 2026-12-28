@@ -1,0 +1,121 @@
+/* The country's roads and railways. */
+
+.map-road,
+.map-road-reach,
+.map-track {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* The bigger the road, the wider: which kind it is shows before anything is answered. */
+.map-road {
+  stroke: light-dark(#8494a9, #7388ab);
+  stroke-width: 2px;
+}
+.map-road[data-kind="european"] {
+  stroke-width: 3px;
+}
+.map-road[data-kind="motorway"] {
+  stroke: light-dark(#5c6d84, #a3b4d0);
+  stroke-width: 4.5px;
+}
+
+.map-road:is([data-state="found"], [data-state="known"]) {
+  stroke: var(--good);
+}
+.map-road[data-state="learning"] {
+  stroke: var(--fair);
+}
+.map-road:is([data-state="missed"], [data-state="weak"]) {
+  stroke: var(--bad);
+}
+.map-road[data-state="target"] {
+  stroke: var(--route-start);
+  stroke-width: 6px;
+  animation: map-road-asked 1.2s ease-in-out 3;
+}
+
+.map-road-reach {
+  stroke: transparent;
+  stroke-width: 26px;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.map-road[data-flash="wrong-0"] {
+  animation: map-road-wrong-0 1.5s ease-in-out;
+}
+.map-road[data-flash="wrong-1"] {
+  animation: map-road-wrong-1 1.5s ease-in-out;
+}
+.map-road[data-flash^="reveal"] {
+  stroke-width: 6px;
+}
+
+.map-road-sign rect {
+  fill: var(--sign-green);
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+}
+.map-road-sign[data-kind="national"] rect {
+  fill: var(--sign-blue);
+}
+.map-road-sign text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Thin, so that the stations on it stand out. */
+.map-track {
+  stroke: light-dark(#a3b0c2, #566a8f);
+  stroke-width: 2px;
+}
+.map-track[data-travelled] {
+  stroke: var(--good);
+  stroke-width: 4px;
+}
+
+/* A route's stations, coloured as its regions are. */
+.map-city[data-kind="start"] .map-city-dot {
+  fill: var(--route-start);
+}
+.map-city[data-kind="end"] .map-city-dot {
+  fill: var(--route-end);
+}
+.map-city:is([data-kind="onPath"], [data-kind="solution"]) .map-city-dot {
+  fill: var(--good);
+}
+.map-city[data-kind="near"] .map-city-dot {
+  fill: var(--fair);
+}
+.map-city[data-kind="off"] .map-city-dot {
+  fill: light-dark(#94a3b8, #64748b);
+}
+
+@keyframes map-road-asked {
+  50% {
+    stroke: var(--foreground);
+  }
+}
+
+@keyframes map-road-wrong-0 {
+  0%,
+  30%,
+  60%,
+  85% {
+    stroke: #ef4444;
+  }
+}
+@keyframes map-road-wrong-1 {
+  0%,
+  30%,
+  60%,
+  85% {
+    stroke: #ef4444;
+  }
+}

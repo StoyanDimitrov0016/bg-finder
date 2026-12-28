@@ -13,11 +13,16 @@ export function placeholderKey({ level, mode }: Settings): StringKey {
     return "platePlaceholder";
   }
 
-  if (mode === "route") {
-    return level === "metro" ? "stationRoutePlaceholder" : "routePlaceholder";
+  if (level === "roads") {
+    return "roadPlaceholder";
   }
 
-  if (level === "metro" && mode !== "all") {
+  const station = level === "metro" || level === "trains";
+  if (mode === "route") {
+    return station ? "stationRoutePlaceholder" : "routePlaceholder";
+  }
+
+  if (station && mode !== "all") {
     return "stationPlaceholder";
   }
 
@@ -30,7 +35,11 @@ export function questionTitleKey({ level, mode }: Settings): StringKey {
     return mode === "find" ? "platePrompt" : "plateNamePrompt";
   }
 
-  if (level === "metro") {
+  if (level === "roads") {
+    return mode === "find" ? "roadFindPrompt" : "roadNamePrompt";
+  }
+
+  if (level === "metro" || level === "trains") {
     return mode === "find" ? "stationFindPrompt" : "stationNamePrompt";
   }
 

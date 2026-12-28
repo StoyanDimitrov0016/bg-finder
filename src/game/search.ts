@@ -6,6 +6,7 @@ import {
   MetroStyleSchema,
   ModeSchema,
   ProvinceIdSchema,
+  RoadKindSchema,
   RoundSizeSchema,
   SecondsSchema,
   TierSchema,
@@ -51,6 +52,8 @@ export const GameSearchSchema = z.object({
   province: field(listField(ProvinceIdSchema)),
   /** Metro: the lines, joined by dots. */
   lines: field(listField(MetroLineSchema)),
+  /** Roads: the kinds, joined by dots. */
+  roads: field(listField(RoadKindSchema)),
   /** "Name all": seconds on the clock. */
   time: field(SecondsSchema),
   /** "Find" and "name": how many questions; every place when left out. */
@@ -79,6 +82,7 @@ export function settingsFromSearch(base: Settings, search: GameSearch): Settings
     // A link names everything its game uses, so a missing province or time means none.
     provinces: readList(ProvinceIdSchema, search.province),
     lines: readList(MetroLineSchema, search.lines),
+    roads: readList(RoadKindSchema, search.roads),
     timeLimit: search.time ?? null,
     roundSize: search.round ?? null,
     minPopulation: search.pop ?? base.minPopulation,
@@ -110,6 +114,10 @@ export function searchFromSettings(settings: Settings): GameSearch {
     }
   }
 
+  if (settings.level === "roads" && settings.roads.length > 0) {
+    search.roads = settings.roads.join(".");
+  }
+
   if (settings.level === "metro") {
     search.map = settings.metroStyle;
     if (settings.lines.length > 0) {
@@ -133,6 +141,7 @@ const DEFAULT_SETTINGS: Settings = {
   level: "provinces",
   provinces: [],
   lines: [],
+  roads: [],
   mode: "find",
   timeLimit: null,
   roundSize: null,
@@ -182,6 +191,7 @@ export function cleanSettings(saved: unknown, fallback: Settings): Settings {
     mode: ModeSchema.catch(fallback.mode),
     provinces: z.array(ProvinceIdSchema).catch(oldScope.data ?? []),
     lines: z.array(MetroLineSchema).catch([]),
+    roads: z.array(RoadKindSchema).catch([]),
     timeLimit: SecondsSchema.nullable().catch(null),
     roundSize: RoundSizeSchema.nullable().catch(null),
     minPopulation: TierSchema.catch(fallback.minPopulation),

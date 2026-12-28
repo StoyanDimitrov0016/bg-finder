@@ -18,6 +18,7 @@ const SETTINGS: Settings = {
   level: "metro",
   provinces: [],
   lines: [],
+  roads: [],
   mode: "name",
   timeLimit: null,
   roundSize: null,

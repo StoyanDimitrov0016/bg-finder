@@ -1,6 +1,7 @@
 import type { CityTier } from "~/data/city-tiers";
 import type { MetroLine } from "~/data/metro";
 import type { Level } from "~/data/regions";
+import type { RoadKind } from "~/data/road-kinds";
 
 /*
  * The game's domain model: its settings, its state and the rules' fixed numbers. The rules that
@@ -36,6 +37,8 @@ export interface Settings {
   provinces: string[];
   /** Metro: the lines whose stations are played; empty is all four. */
   lines: MetroLine[];
+  /** Roads: the kinds that are played; empty is all of them. */
+  roads: RoadKind[];
   mode: Mode;
   /** Seconds, for "name all" mode; null plays without a clock. */
   timeLimit: number | null;

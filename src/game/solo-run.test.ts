@@ -8,6 +8,7 @@ const SETTINGS: Settings = {
   level: "municipalities",
   provinces: [],
   lines: [],
+  roads: [],
   mode: "find",
   timeLimit: null,
   roundSize: 10,

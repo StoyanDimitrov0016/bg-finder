@@ -87,5 +87,6 @@ export function cityView(state: GameState): MapView {
     pickable: [],
     plates: {},
     people: {},
+    network: null,
   };
 }

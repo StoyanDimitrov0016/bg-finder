@@ -1,12 +1,15 @@
 import { ArrowRight, MousePointerClick } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import type { ReactNode } from "react";
 import { plateFor } from "~/data/plates";
 import { placeById, placeName } from "~/data/places";
+import { roadById } from "~/data/transport";
 import { currentTarget } from "~/game/engine";
 import { useGame } from "~/game/game-context";
 import { questionTitleKey } from "~/game/prompts";
 import { useLang } from "~/lib/lang-context";
 import { LicensePlate } from "~/features/plates/license-plate";
+import { RoadSign } from "./road-sign";
 
 /**
  * What the round asks: a name, a plate, or a route's two ends. The map and the answer field show
@@ -72,21 +75,34 @@ export function QuestionPrompt() {
     return null;
   }
 
-  const question =
-    level === "plates" ? (
+  const road = roadById(target.id);
+  let question: ReactNode = null;
+  if (level === "plates") {
+    question = (
       <LicensePlate
         plate={plateFor(target.id, state.seed + state.index)}
         hideCode={mode === "name"}
         className="mx-auto h-12 w-auto drop-shadow-lg @md:h-14"
       />
-    ) : (
-      mode === "find" && (
-        <div className="text-foreground flex items-center justify-center gap-2.5 text-2xl font-semibold @md:text-3xl">
-          <MousePointerClick className="text-success size-5 shrink-0" />
-          <span className="truncate">{placeName(target.id, lang)}</span>
-        </div>
-      )
     );
+  } else if (road && mode === "name") {
+    question = (
+      <div className="text-xl font-semibold">
+        <RoadSign road={road} hideNumber />
+      </div>
+    );
+  } else if (mode === "find") {
+    question = (
+      <div className="text-foreground flex items-center justify-center gap-2.5 text-2xl font-semibold @md:text-3xl">
+        <MousePointerClick className="text-success size-5 shrink-0" />
+        {road && <RoadSign road={road} hideNumber={false} />}
+        {/* A motorway has a name beside its number; the other roads are only a number. */}
+        {(!road || road.kind === "motorway") && (
+          <span className="truncate">{placeName(target.id, lang).replace(/^A\d /u, "")}</span>
+        )}
+      </div>
+    );
+  }
   const title = t(questionTitleKey(state.settings));
 
   return (

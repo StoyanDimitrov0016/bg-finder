@@ -23,6 +23,10 @@ function areaLabel(settings: Settings, lang: Lang, t: Translate) {
     return settings.lines.join(", ");
   }
 
+  if (settings.level === "roads" && settings.roads.length > 0) {
+    return settings.roads.map((kind) => t(kind)).join(", ");
+  }
+
   return settings.level === "cities" ? `${settings.minPopulation / 1000}k+` : t("allOfThem");
 }
 

@@ -4,9 +4,17 @@ import { readLines, shapePath } from "./lines";
 
 /**
  * "plates" plays the provinces by their registration plate codes; "cities" plays towns from
- * satellite images, on the province map; "metro" plays Sofia's metro stations, on its own map.
+ * satellite images, on the province map; "roads" and "trains" play the country's big roads and
+ * train stations; "metro" plays Sofia's metro stations, on its own map.
  */
-export type Level = "provinces" | "municipalities" | "plates" | "cities" | "metro";
+export type Level =
+  | "provinces"
+  | "municipalities"
+  | "plates"
+  | "cities"
+  | "roads"
+  | "trains"
+  | "metro";
 
 export interface Region {
   id: string;

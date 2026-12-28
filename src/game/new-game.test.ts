@@ -10,6 +10,7 @@ const SETTINGS: Settings = {
   level: "provinces",
   provinces: [],
   lines: [],
+  roads: [],
   mode: "find",
   timeLimit: null,
   roundSize: null,

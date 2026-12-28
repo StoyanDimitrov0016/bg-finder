@@ -25,6 +25,7 @@ const SETTINGS: Settings = {
   level: "provinces",
   provinces: [],
   lines: [],
+  roads: [],
   mode: "all",
   timeLimit: 60,
   roundSize: null,

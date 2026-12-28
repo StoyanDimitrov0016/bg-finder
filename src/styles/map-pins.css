@@ -61,7 +61,7 @@
 }
 
 .map-city[data-kind="city"] .map-city-dot {
-  fill: #64748b;
+  fill: light-dark(#64748b, #9db0d0);
 }
 
 .map-city[data-kind="found"] .map-city-dot {

@@ -1,6 +1,8 @@
 import { citiesFor } from "~/data/cities";
 import { type MetroLine, lines, stationsFor } from "~/data/metro";
 import { provinces, regionsFor } from "~/data/regions";
+import { ROAD_KINDS, type RoadKind } from "~/data/road-kinds";
+import { roadsFor, trainStations } from "~/data/transport";
 import { asksPeople, modeOn } from "./modes";
 import { CITY_ROUND, type Mode, PEOPLE_ROUND, ROUND_SIZES, type Settings } from "./state";
 
@@ -12,11 +14,13 @@ const TIME_LIMITS: Record<Level, Array<number | null>> = {
   municipalities: [null, 300, 600, 900, 1200],
   plates: [null, 60, 120, 180],
   cities: [],
+  roads: [],
+  trains: [null, 300, 600, 900],
   metro: [null, 120, 240, 360],
 };
 
 /** Longer than this, "find" and "name" are first offered as a short round. */
-const LONG_GAME = 100;
+const LONG_GAME = 80;
 
 /** Switching level keeps the mode when the new level has it, and drops the time limit. */
 export function levelChange(settings: Settings, level: Level): Partial<Settings> {
@@ -38,6 +42,14 @@ export function placeCount(settings: Settings) {
 
   if (settings.level === "cities") {
     return cityRoundSize(settings);
+  }
+
+  if (settings.level === "roads") {
+    return roadsFor(settings.roads).length;
+  }
+
+  if (settings.level === "trains") {
+    return trainStations.length;
   }
 
   return regionsFor(settings.level, settings.provinces).length;
@@ -83,6 +95,10 @@ export function toggleProvince(settings: Settings, id: string): Partial<Settings
 
 export function toggleLine(settings: Settings, id: MetroLine): Partial<Settings> {
   return { lines: toggle(settings.lines, id, lines.length) };
+}
+
+export function toggleRoads(settings: Settings, kind: RoadKind): Partial<Settings> {
+  return { roads: toggle(settings.roads, kind, ROAD_KINDS.length) };
 }
 
 /** A route needs room: Sofia City is a single municipality. */

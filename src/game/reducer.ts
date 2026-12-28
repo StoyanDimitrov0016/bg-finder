@@ -24,6 +24,7 @@ import {
   toSetup,
   widen,
 } from "./engine";
+import { roadsFor, trainStations } from "~/data/transport";
 import type { BestRecord, GameKind, GameState, Point, Route, Settings } from "./state";
 import { compareBest, keepsBest } from "./records";
 import type { SavedRun } from "./saved-run";
@@ -103,6 +104,14 @@ function matchesFor(settings: Settings, text: string) {
 
   if (level === "metro") {
     return matchRegions(text, stations).map((s) => s.id);
+  }
+
+  if (level === "roads") {
+    return matchRegions(text, roadsFor([])).map((road) => road.id);
+  }
+
+  if (level === "trains") {
+    return matchRegions(text, trainStations).map((station) => station.id);
   }
 
   if (level === "plates") {

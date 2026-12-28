@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CITY_TIERS } from "~/data/city-tiers";
 import type { MetroLine } from "~/data/metro";
+import { ROAD_KINDS } from "~/data/road-kinds";
 import type { Level } from "~/data/regions";
 import { modesFor } from "./modes";
 import { type MetroStyle, type Mode, ROUND_SIZES, type Settings } from "./state";
@@ -15,6 +16,8 @@ const LEVELS = [
   "municipalities",
   "plates",
   "cities",
+  "roads",
+  "trains",
   "metro",
 ] as const satisfies Level[];
 const MODES = [
@@ -34,6 +37,7 @@ export const ModeSchema = z.enum(MODES);
 /** The 28 provinces' ISO codes, BG-01 to BG-28. */
 export const ProvinceIdSchema = z.string().regex(/^BG-(0[1-9]|1\d|2[0-8])$/);
 export const MetroLineSchema = z.enum(LINES);
+export const RoadKindSchema = z.enum(ROAD_KINDS);
 export const SecondsSchema = z.number().int().positive().max(3600);
 export const RoundSizeSchema = z.literal(ROUND_SIZES);
 export const TierSchema = z.literal(CITY_TIERS);
@@ -43,6 +47,8 @@ const FieldsSchema = z.object({
   level: LevelSchema,
   provinces: z.array(ProvinceIdSchema).max(28),
   lines: z.array(MetroLineSchema).max(LINES.length),
+  // Games and rooms begun before there were roads don't have it.
+  roads: z.array(RoadKindSchema).max(ROAD_KINDS.length).default([]),
   mode: ModeSchema,
   timeLimit: SecondsSchema.nullable(),
   roundSize: RoundSizeSchema.nullable(),

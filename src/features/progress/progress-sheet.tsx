@@ -13,7 +13,15 @@ import { BadgeRow } from "./badge-row";
 import { Button } from "~/ui/button";
 import { Progress } from "~/ui/progress";
 
-const LEVELS: Level[] = ["provinces", "municipalities", "plates", "cities", "metro"];
+const LEVELS: Level[] = [
+  "provinces",
+  "municipalities",
+  "plates",
+  "cities",
+  "roads",
+  "trains",
+  "metro",
+];
 
 interface ProgressSheetProps {
   open: boolean;
@@ -101,6 +109,7 @@ function Known({ progress, level }: KnownProps) {
     mode: "all",
     provinces: [],
     lines: [],
+    roads: [],
     minPopulation: 10_000,
   });
   const counts = gradeCounts(progress, level);

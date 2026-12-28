@@ -1,4 +1,5 @@
-import { type MouseEvent, useRef, useState } from "react";
+import { lazyRouteComponent } from "@tanstack/react-router";
+import { type MouseEvent, Suspense, useRef, useState } from "react";
 import { bordersFor } from "~/data/borders";
 import { hoverPlates } from "~/data/plates";
 import {
@@ -21,6 +22,12 @@ import { MapLabel } from "./map-label";
 import { MAP_PLATE_CLEARANCE, MapPlateHover } from "./map-plate";
 import { RegionLabels } from "./region-labels";
 import { useMapZoom } from "./use-map-zoom";
+
+// The roads' and railways' lines only load with the levels about them.
+const MapNetworkLines = lazyRouteComponent(() => import("./map-network"), "MapNetworkLines");
+
+/** How near a station a click has to be, in screen pixels. */
+const STATION_REACH = 32;
 
 /**
  * Municipalities take their province's colour, so a found one always shows which side of a
@@ -75,14 +82,29 @@ export function BulgariaMap({
   const drawnPlate = hoveredRegion !== null && view.plates[hoveredRegion.id] !== undefined;
   const hoverPlate = hoveredRegion !== null && view.labelKind === "plate" && !drawnPlate;
 
-  function pinAt(event: MouseEvent<SVGGElement>) {
+  const picksStation = view.network?.kind === "railways" && view.pickable.length > 0;
+
+  function clickAt(event: MouseEvent<SVGGElement>) {
     const matrix = layerRef.current?.getScreenCTM();
-    if (!view.pinning || !matrix) {
+    if ((!view.pinning && !picksStation) || !matrix) {
       return;
     }
 
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    onPin([point.x, point.y]);
+    const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    if (view.pinning) {
+      onPin([x, y]);
+      return;
+    }
+
+    // Stations stand close together: the nearest one is meant.
+    const pickable = new Set(view.pickable);
+    const [nearest] = view.points
+      .filter(({ id }) => pickable.has(id))
+      .map(({ id, point }) => ({ id, distance: Math.hypot(point[0] - x, point[1] - y) }))
+      .toSorted((a, b) => a.distance - b.distance);
+    if (nearest && nearest.distance * pixelsPerUnit <= STATION_REACH) {
+      onSelect(nearest.id);
+    }
   }
 
   return (
@@ -93,7 +115,7 @@ export function BulgariaMap({
         viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
         role="img"
         aria-label="Bulgaria"
-        data-pinning={view.pinning ? "" : null}
+        data-pinning={view.pinning || picksStation ? "" : null}
         data-imagery={view.imagery ? "" : null}
         onPointerLeave={() => setHovered(null)}
       >
@@ -111,7 +133,7 @@ export function BulgariaMap({
           </pattern>
         </defs>
 
-        <g ref={layerRef} onClick={pinAt}>
+        <g ref={layerRef} onClick={clickAt}>
           {/* Catches pins dropped just past the coast or the border; they land on it. */}
           <rect
             className="map-catch"
@@ -163,6 +185,17 @@ export function BulgariaMap({
             </>
           )}
           <path className="map-outline" d={borders.country} />
+
+          {view.network && (
+            <Suspense fallback={null}>
+              <MapNetworkLines
+                network={view.network}
+                flash={view.flash}
+                pixelsPerUnit={pixelsPerUnit}
+                onSelect={onSelect}
+              />
+            </Suspense>
+          )}
 
           <g className="map-labels">
             <RegionLabels view={view} lang={lang} pixelsPerUnit={pixelsPerUnit} />

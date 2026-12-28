@@ -12,17 +12,25 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { CITY_TIERS } from "~/data/city-tiers";
-import { type MetroLine, lines } from "~/data/metro";
+import { lines } from "~/data/metro";
+import { ROAD_KINDS } from "~/data/road-kinds";
 import { useChangeSettings, useGame } from "~/game/game-context";
 import type { Settings } from "~/game/state";
 import { asksPeople, seesCity } from "~/game/modes";
-import { placeCount, roundOf, roundSizesFor, timeLimitsFor, toggleLine } from "~/game/setup";
+import {
+  placeCount,
+  roundOf,
+  roundSizesFor,
+  timeLimitsFor,
+  toggleLine,
+  toggleRoads,
+} from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
 import { Segmented } from "~/ui/segmented";
 import { MODE_TITLES, modeHint } from "./mode-hints";
 import { provincesLabel } from "./settings-summary";
+import { SwitchTray } from "./switch-tray";
 import { SMALL_SEGMENT, SMALL_TRAY } from "~/ui/segment-styles";
-import { Toggle } from "~/ui/toggle-group";
 
 /**
  * The menu's two lines under the modes, the same two on every level: which places are played,
@@ -87,7 +95,7 @@ function OptionRow({ icon, label, children }: OptionRowProps) {
   );
 }
 
-/** Which places: provinces picked on the map, metro lines, the size of the cities, or all. */
+/** Which places: provinces picked on the map, metro lines, kinds of road, the size of the cities, or all. */
 function AreaOption() {
   const { settings } = useGame();
   const change = useChangeSettings();
@@ -97,8 +105,8 @@ function AreaOption() {
     return <PickedProvinces />;
   }
 
-  if (settings.level === "metro") {
-    return <LinePicker />;
+  if (settings.level === "metro" || settings.level === "roads") {
+    return <Switches />;
   }
 
   if (settings.level === "cities") {
@@ -167,34 +175,29 @@ function PickedProvinces() {
   );
 }
 
-/** The four lines as switches: the first pressed is played alone, more add to it. */
-function LinePicker() {
+/** The metro's lines, or the kinds of road. */
+function Switches() {
   const { settings } = useGame();
   const change = useChangeSettings();
   const { t } = useLang();
-  const isPlayed = (id: MetroLine) => settings.lines.length === 0 || settings.lines.includes(id);
 
   return (
     <>
-      <fieldset aria-label={t("metroLines")} className={cn("flex min-w-0 gap-0.5", SMALL_TRAY)}>
-        {lines.map((line) => (
-          <Toggle
-            key={line.id}
-            pressed={isPlayed(line.id)}
-            onPressedChange={() => change(toggleLine(settings, line.id))}
-            className={cn(
-              "group flex items-center gap-1.5 text-muted-foreground hover:text-foreground aria-pressed:bg-selected aria-pressed:text-foreground aria-pressed:shadow-sm",
-              SMALL_SEGMENT,
-            )}
-          >
-            <span
-              className="h-1 w-2 rounded-full opacity-50 group-aria-pressed:opacity-100 @md:w-3"
-              style={{ backgroundColor: line.color }}
-            />
-            {line.id}
-          </Toggle>
-        ))}
-      </fieldset>
+      {settings.level === "metro" ? (
+        <SwitchTray
+          label={t("metroLines")}
+          options={lines.map(({ id, color }) => ({ value: id, label: id, color }))}
+          chosen={settings.lines}
+          onToggle={(line) => change(toggleLine(settings, line))}
+        />
+      ) : (
+        <SwitchTray
+          label={t("roads")}
+          options={ROAD_KINDS.map((kind) => ({ value: kind, label: t(kind) }))}
+          chosen={settings.roads}
+          onToggle={(kind) => change(toggleRoads(settings, kind))}
+        />
+      )}
       <span className="text-muted-foreground ml-2.5 tabular-nums">{placeCount(settings)}</span>
     </>
   );

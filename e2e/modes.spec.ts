@@ -18,6 +18,8 @@ const NAMES: Record<Level, [string, string, string]> = {
   municipalities: ["Varna", "Burgas", "Ruse"],
   plates: ["B", "A", "P"],
   cities: ["Varna", "Burgas", "Ruse"],
+  roads: ["A1", "E79", "6"],
+  trains: ["Mezdra", "Plovdiv", "Karlovo"],
   metro: ["Serdika", "Vardar", "Orlov Most"],
 };
 
@@ -33,9 +35,34 @@ async function dropPin(page: Page) {
   await expect(page.locator(".map-pin")).toHaveCount(1);
 }
 
+/** A road is a line: the middle of its box may lie far from it. */
+async function clickRoads(page: Page) {
+  const roads = page.locator(".map-road-reach");
+  for (const nth of [0, 5, 9]) {
+    const road = await roads.nth(nth).elementHandle();
+    await road?.waitForElementState("stable");
+    const point = await road?.evaluate((path) => {
+      const line = path as SVGPathElement;
+      const middle = line.getPointAtLength(line.getTotalLength() / 2);
+      const { x, y } = middle.matrixTransform(line.getScreenCTM() ?? undefined);
+      return { x, y };
+    });
+    if (!point) {
+      throw new Error("A road isn't on the screen");
+    }
+
+    await page.mouse.click(point.x, point.y);
+  }
+}
+
+const PLACES: Partial<Record<Level, string>> = {
+  metro: '.map-metro path[d*="a"]',
+  trains: ".map-city-dot",
+};
+
 /** Three different places: right or wrong, the question is over after them. */
 async function clickPlaces(page: Page, level: Level) {
-  const places = page.locator(level === "metro" ? '.map-metro path[d*="a"]' : "path.map-region");
+  const places = page.locator(PLACES[level] ?? "path.map-region");
   for (const nth of [10, 14, 18]) {
     const place = await places.nth(nth).elementHandle();
     // The map glides to its new size when a game starts.
@@ -57,7 +84,7 @@ const ANSWER: Record<Mode, (page: Page, level: Level) => Promise<void>> = {
       return;
     }
 
-    await clickPlaces(page, level);
+    await (level === "roads" ? clickRoads(page) : clickPlaces(page, level));
   },
   async both(page) {
     await dropPin(page);
@@ -81,7 +108,15 @@ const ANSWER: Record<Mode, (page: Page, level: Level) => Promise<void>> = {
   },
 };
 
-const LEVELS: Level[] = ["provinces", "municipalities", "plates", "cities", "metro"];
+const LEVELS: Level[] = [
+  "provinces",
+  "municipalities",
+  "plates",
+  "cities",
+  "roads",
+  "trains",
+  "metro",
+];
 
 /** One grey pixel: the satellite's pictures, without asking their server for them. */
 const PIXEL = Buffer.from("R0lGODlhAQABAIAAAICAgAAAACwAAAAAAQABAAACAkQBADs=", "base64");

@@ -47,6 +47,7 @@ export function dailySettings(day: string, metroStyle: MetroStyle): Settings {
     ...game,
     provinces: [],
     lines: [],
+    roads: [],
     timeLimit: null,
     roundSize: DAILY_LENGTH,
     minPopulation: 50_000,

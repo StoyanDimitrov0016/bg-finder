@@ -130,6 +130,14 @@
   stroke: var(--missed-edge);
 }
 
+/* Under roads and railways: there to find one's way by, but nothing to answer with. */
+.map-region[data-state="ground"] {
+  fill: var(--region);
+  stroke: light-dark(#dde3ea, #2b3a55);
+  stroke-width: 1px;
+  pointer-events: none;
+}
+
 /* Games about people: plain until a place's number is told. */
 .map-region[data-state="plain"] {
   fill: var(--region);

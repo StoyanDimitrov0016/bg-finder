@@ -1,6 +1,7 @@
 import { citiesFor } from "~/data/cities";
 import { stationsFor } from "~/data/metro";
 import { regionsFor } from "~/data/regions";
+import { roadsFor, trainStations } from "~/data/transport";
 import { type Progress, weakSpots } from "~/progress/progress";
 import { newSeed, seededRandom, shuffle } from "~/lib/random";
 import { routeAllowance } from "./engine";
@@ -13,10 +14,14 @@ import type { GameAction, NewGame } from "./reducer";
 import { loadBest, recordKey } from "./records";
 
 /** How far apart a route's two ends are, in hops between neighbors. */
-const ROUTE_HOPS: Record<"provinces" | "scope" | "municipalities" | "metro", [number, number]> = {
+const ROUTE_HOPS: Record<
+  "provinces" | "scope" | "municipalities" | "trains" | "metro",
+  [number, number]
+> = {
   provinces: [3, 6],
   scope: [3, 6],
   municipalities: [5, 10],
+  trains: [4, 9],
   // Stations sit closer than regions: a route worth playing crosses at least a few of them.
   metro: [5, 12],
 };
@@ -30,8 +35,8 @@ function newRoute(settings: Settings, pool: string[], random: () => number): Rou
   if (settings.level === "municipalities") {
     hops = settings.provinces.length > 0 ? ROUTE_HOPS.scope : ROUTE_HOPS.municipalities;
   }
-  if (settings.level === "metro") {
-    hops = ROUTE_HOPS.metro;
+  if (settings.level === "metro" || settings.level === "trains") {
+    hops = ROUTE_HOPS[settings.level];
   }
 
   const picked = pickRoute({ pool, hops, random });
@@ -58,6 +63,14 @@ function placesOf(settings: Settings) {
 
   if (settings.level === "cities") {
     return citiesFor(settings.minPopulation).map((c) => c.id);
+  }
+
+  if (settings.level === "roads") {
+    return roadsFor(settings.roads).map((road) => road.id);
+  }
+
+  if (settings.level === "trains") {
+    return trainStations.map((station) => station.id);
   }
 
   return regionsFor(settings.level, settings.provinces).map((r) => r.id);
@@ -163,6 +176,7 @@ export function weakSpotsAction(state: GameState, level: Settings["level"], prog
     mode,
     provinces: [],
     lines: [],
+    roads: [],
     minPopulation: 10_000,
   };
   // Shuffled first: places nobody asked about yet are all equally unknown.
