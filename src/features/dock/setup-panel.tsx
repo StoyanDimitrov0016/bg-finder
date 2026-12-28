@@ -2,7 +2,7 @@ import { Play, Users } from "lucide-react";
 import { useChangeSettings, useGame, useStartGame } from "~/game/game-context";
 import { canStart, levelChange } from "~/game/setup";
 import { useLang } from "~/lib/lang-context";
-import { Segmented } from "~/ui/segmented";
+import { LevelTabs } from "~/features/levels/level-tabs";
 import { ModeCards } from "./mode-cards";
 import { SetupOptions } from "./setup-options";
 import { Button } from "~/ui/button";
@@ -57,20 +57,10 @@ function LevelPicker() {
   const { t } = useLang();
 
   return (
-    <Segmented
+    <LevelTabs
       label={t("levels")}
       value={settings.level}
       onChange={(level) => change(levelChange(settings, level))}
-      options={[
-        { value: "provinces", label: t("provinces") },
-        {
-          value: "municipalities",
-          label: t("municipalities"),
-        },
-        { value: "plates", label: t("plates") },
-        { value: "cities", label: t("cities") },
-        { value: "metro", label: t("metro") },
-      ]}
     />
   );
 }

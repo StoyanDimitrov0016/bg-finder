@@ -7,21 +7,11 @@ import { weakSpotsAction } from "~/game/new-game";
 import { useLang } from "~/lib/lang-context";
 import { type Progress as PlayerProgress, gradeCounts, levelOf } from "~/progress/progress";
 import { useProgress } from "~/progress/progress-store";
-import { Segmented } from "~/ui/segmented";
+import { LevelTabs } from "~/features/levels/level-tabs";
 import { Sheet } from "~/ui/sheet";
 import { BadgeRow } from "./badge-row";
 import { Button } from "~/ui/button";
 import { Progress } from "~/ui/progress";
-
-const LEVELS: Level[] = [
-  "provinces",
-  "municipalities",
-  "plates",
-  "cities",
-  "roads",
-  "trains",
-  "metro",
-];
 
 interface ProgressSheetProps {
   open: boolean;
@@ -62,12 +52,7 @@ export function ProgressSheet({ open, level, onLevelChange, onClose }: ProgressS
       <div className="short:gap-1.5 flex flex-col gap-3">
         <LevelBar xp={progress.xp} />
 
-        <Segmented
-          label={t("progress")}
-          value={level}
-          onChange={onLevelChange}
-          options={LEVELS.map((value) => ({ value, label: t(value) }))}
-        />
+        <LevelTabs label={t("progress")} value={level} onChange={onLevelChange} />
         <Known progress={progress} level={level} />
 
         <Button onClick={practise} size="lg">

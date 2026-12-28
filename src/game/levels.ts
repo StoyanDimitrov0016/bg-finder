@@ -1,0 +1,14 @@
+import type { Level } from "~/data/regions";
+
+/** The levels by what they are about, in the menu's order. */
+export const LEVEL_GROUPS = {
+  territory: ["provinces", "municipalities", "cities", "plates"],
+  transport: ["roads", "trains", "metro"],
+} as const satisfies Record<string, Level[]>;
+
+export type LevelGroup = keyof typeof LEVEL_GROUPS;
+
+export function groupOf(level: Level): LevelGroup {
+  const { transport } = LEVEL_GROUPS;
+  return transport.some((each) => each === level) ? "transport" : "territory";
+}
