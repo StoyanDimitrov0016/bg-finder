@@ -44,7 +44,7 @@ export function RouteResult({ route, title }: RouteResultProps) {
         {names.map((name, i) => (
           <Fragment key={route.path[i]}>
             {i > 0 && <ArrowRight className="text-muted-foreground size-3.5" />}
-            <span className="bg-foreground/6 rounded-full px-2 py-0.5">{name}</span>
+            <span>{name}</span>
           </Fragment>
         ))}
       </div>
