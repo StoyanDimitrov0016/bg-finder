@@ -37,7 +37,7 @@ async function dropPin(page: Page) {
 
 /** A road is a line: the middle of its box may lie far from it. */
 async function clickRoads(page: Page) {
-  const roads = page.locator(".map-road-reach");
+  const roads = page.locator(".map-road");
   for (const nth of [0, 5, 9]) {
     const road = await roads.nth(nth).elementHandle();
     await road?.waitForElementState("stable");

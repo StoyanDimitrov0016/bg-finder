@@ -1,7 +1,6 @@
 /* The country's roads and railways. */
 
 .map-road,
-.map-road-reach,
 .map-track {
   fill: none;
   stroke-linejoin: round;
@@ -37,13 +36,6 @@
   animation: map-road-asked 1.2s ease-in-out 3;
 }
 
-.map-road-reach {
-  stroke: transparent;
-  stroke-width: 26px;
-  pointer-events: stroke;
-  cursor: pointer;
-}
-
 .map-road[data-flash="wrong-0"] {
   animation: map-road-wrong-0 1.5s ease-in-out;
 }
@@ -54,6 +46,10 @@
   stroke-width: 6px;
 }
 
+/* A click on a sign is meant for the road under it. */
+.map-road-sign {
+  pointer-events: none;
+}
 .map-road-sign rect {
   fill: var(--sign-green);
   stroke: #ffffff;

@@ -97,8 +97,11 @@ from Overpass.
 - A motorway is drawn only where it is open; its relation also follows the old road elsewhere.
 - Which stations count is a list in the script. Their neighbours are walked along the track, and
   two stations aren't neighbours when a third lies about on the way.
-- Roads share stretches, so the one asked for takes the click there, and "name" shows the kind of
+- Roads share stretches, so the one asked for takes the click there (`nearest.ts`), and "name" shows the kind of
   its sign: E79 and road 1 are nearly the same line.
+
+Dots and lines are too thin to hit: `features/map/snap-picker.tsx` rings the one a click would
+choose, as the metro's map does. New things to pick on the country's map use it too.
 
 ## Plate series
 

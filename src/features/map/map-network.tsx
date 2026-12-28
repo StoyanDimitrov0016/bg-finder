@@ -2,6 +2,8 @@ import { roadById } from "~/data/transport";
 import { roadLine, tracks } from "~/data/transport-paths";
 import type { MapNetwork, MapView } from "~/game/view";
 import { labelsWithRoom } from "./label-room";
+import { nearestRoad } from "./nearest";
+import { SnapPicker } from "./snap-picker";
 
 interface MapNetworkLinesProps {
   network: MapNetwork;
@@ -53,8 +55,7 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
       return road && line ? [{ road, line, state }] : [];
     })
     .toSorted((a, b) => DRAWN_LAST.indexOf(a.state) - DRAWN_LAST.indexOf(b.state));
-  const isAsked = (id: string) => Number(id === network.asked);
-  const reach = roads.toSorted((a, b) => isAsked(a.road.id) - isAsked(b.road.id));
+  const lines = roads.map(({ road, line }) => ({ id: road.id, line }));
 
   const signs = roads
     .filter(({ road }) => network.labels.includes(road.id))
@@ -78,6 +79,7 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
           <path
             key={road.id}
             className="map-road"
+            data-id={road.id}
             d={line.path}
             data-kind={road.kind}
             data-state={state}
@@ -86,17 +88,11 @@ function Roads({ network, flash, pixelsPerUnit, onSelect }: RoadsProps) {
         ))}
       </g>
       {network.picking && (
-        <g>
-          {reach.map(({ road, line }) => (
-            <path
-              key={road.id}
-              className="map-road-reach"
-              d={line.path}
-              data-id={road.id}
-              onClick={() => onSelect(road.id)}
-            />
-          ))}
-        </g>
+        <SnapPicker
+          nearest={(at, reach) => nearestRoad(lines, network.asked, at, reach)}
+          pixelsPerUnit={pixelsPerUnit}
+          onPick={onSelect}
+        />
       )}
       {signs
         .filter(({ id }) => room.has(id))

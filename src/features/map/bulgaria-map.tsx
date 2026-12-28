@@ -20,14 +20,13 @@ import { MapControls } from "./map-controls";
 import { MapImagery } from "./map-imagery";
 import { MapLabel } from "./map-label";
 import { MAP_PLATE_CLEARANCE, MapPlateHover } from "./map-plate";
+import { nearestDot } from "./nearest";
+import { SnapPicker } from "./snap-picker";
 import { RegionLabels } from "./region-labels";
 import { useMapZoom } from "./use-map-zoom";
 
 // The roads' and railways' lines only load with the levels about them.
 const MapNetworkLines = lazyRouteComponent(() => import("./map-network"), "MapNetworkLines");
-
-/** How near a station a click has to be, in screen pixels. */
-const STATION_REACH = 32;
 
 /**
  * Municipalities take their province's colour, so a found one always shows which side of a
@@ -64,6 +63,7 @@ export function BulgariaMap({
   const zoom = useMapZoom({ svgRef, layerRef, focus: view.focus });
   const borders = bordersFor(showMunicipalities);
   const interactive = view.interactive === "provinces" ? provinces : municipalities;
+  const pickable = view.points.filter(({ id }) => view.pickable.includes(id));
   const pixelsPerUnit = zoom.scale * zoom.pixelRatio;
 
   function flashOf(region: Region) {
@@ -82,29 +82,14 @@ export function BulgariaMap({
   const drawnPlate = hoveredRegion !== null && view.plates[hoveredRegion.id] !== undefined;
   const hoverPlate = hoveredRegion !== null && view.labelKind === "plate" && !drawnPlate;
 
-  const picksStation = view.network?.kind === "railways" && view.pickable.length > 0;
-
-  function clickAt(event: MouseEvent<SVGGElement>) {
+  function pinAt(event: MouseEvent<SVGGElement>) {
     const matrix = layerRef.current?.getScreenCTM();
-    if ((!view.pinning && !picksStation) || !matrix) {
+    if (!view.pinning || !matrix) {
       return;
     }
 
-    const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    if (view.pinning) {
-      onPin([x, y]);
-      return;
-    }
-
-    // Stations stand close together: the nearest one is meant.
-    const pickable = new Set(view.pickable);
-    const [nearest] = view.points
-      .filter(({ id }) => pickable.has(id))
-      .map(({ id, point }) => ({ id, distance: Math.hypot(point[0] - x, point[1] - y) }))
-      .toSorted((a, b) => a.distance - b.distance);
-    if (nearest && nearest.distance * pixelsPerUnit <= STATION_REACH) {
-      onSelect(nearest.id);
-    }
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    onPin([point.x, point.y]);
   }
 
   return (
@@ -115,7 +100,7 @@ export function BulgariaMap({
         viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
         role="img"
         aria-label="Bulgaria"
-        data-pinning={view.pinning || picksStation ? "" : null}
+        data-pinning={view.pinning ? "" : null}
         data-imagery={view.imagery ? "" : null}
         onPointerLeave={() => setHovered(null)}
       >
@@ -133,7 +118,7 @@ export function BulgariaMap({
           </pattern>
         </defs>
 
-        <g ref={layerRef} onClick={clickAt}>
+        <g ref={layerRef} onClick={pinAt}>
           {/* Catches pins dropped just past the coast or the border; they land on it. */}
           <rect
             className="map-catch"
@@ -216,7 +201,7 @@ export function BulgariaMap({
                 y2={view.line[1][1]}
               />
             )}
-            <CityPoints view={view} lang={lang} pixelsPerUnit={pixelsPerUnit} onSelect={onSelect} />
+            <CityPoints view={view} lang={lang} pixelsPerUnit={pixelsPerUnit} />
             {hoveredRegion && hoverPlate && (
               <MapPlateHover
                 x={hoveredRegion.label[0]}
@@ -236,6 +221,14 @@ export function BulgariaMap({
               />
             )}
           </g>
+
+          {pickable.length > 0 && (
+            <SnapPicker
+              nearest={(at, reach) => nearestDot(pickable, at, reach)}
+              pixelsPerUnit={pixelsPerUnit}
+              onPick={onSelect}
+            />
+          )}
         </g>
       </svg>
       <MapControls

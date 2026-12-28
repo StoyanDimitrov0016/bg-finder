@@ -11,12 +11,19 @@ export interface Track {
 
 const toPath = (corners: string[]) => `M${corners.join("L")}`;
 
+function toPoint(corner: string): [number, number] {
+  const [x = 0, y = 0] = corner.split(" ").map(Number);
+  return [x, y];
+}
+
 export const tracks: Track[] = Object.entries(data.tracks).map(([key, packed]) => {
   const [from = "", to = ""] = key.split("|");
   return { ends: [from, to], path: readLines(packed).map(toPath).join("") };
 });
 
 export interface RoadLine {
+  /** The corners of each of its stretches. */
+  stretches: Array<Array<[number, number]>>;
   path: string;
   /** The middle of its longest stretch, where its sign stands. */
   middle: [number, number];
@@ -24,10 +31,11 @@ export interface RoadLine {
 
 const roadLines = new Map(
   Object.entries(data.roads).map(([id, packed]): [string, RoadLine] => {
-    const stretches = readLines(packed);
+    const lines = readLines(packed);
+    const stretches = lines.map((line) => line.map(toPoint));
     const longest = stretches.reduce((a, b) => (b.length > a.length ? b : a));
-    const [x = 0, y = 0] = (longest[Math.floor(longest.length / 2)] ?? "").split(" ").map(Number);
-    return [id, { path: stretches.map(toPath).join(""), middle: [x, y] }];
+    const middle = longest[Math.floor(longest.length / 2)] ?? [0, 0];
+    return [id, { stretches, path: lines.map(toPath).join(""), middle }];
   }),
 );
 

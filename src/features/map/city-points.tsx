@@ -12,7 +12,6 @@ interface CityPointsProps {
   lang: Lang;
   /** Screen pixels for each map unit. */
   pixelsPerUnit: number;
-  onSelect: (id: string) => void;
 }
 
 /** How far a label moves to stay inside the map, which on a phone is as wide as the screen. */
@@ -23,7 +22,7 @@ function shiftInside(x: number, width: number, mapWidth: number) {
 }
 
 /** The cities' or stations' dots and the player's pin, under the names the game has told. */
-export function CityPoints({ view, lang, pixelsPerUnit, onSelect }: CityPointsProps) {
+export function CityPoints({ view, lang, pixelsPerUnit }: CityPointsProps) {
   const labels = view.points
     .map((point) => {
       const people = view.people[point.id] ?? null;
@@ -57,14 +56,7 @@ export function CityPoints({ view, lang, pixelsPerUnit, onSelect }: CityPointsPr
   return (
     <>
       {view.points.map((point) => (
-        <MapMarker
-          key={point.id}
-          point={point}
-          people={view.people[point.id] ?? null}
-          onSelect={
-            !view.network && view.pickable.includes(point.id) ? () => onSelect(point.id) : null
-          }
-        />
+        <MapMarker key={point.id} point={point} people={view.people[point.id] ?? null} />
       ))}
       {labels
         .filter(({ id }) => !room || room.has(id))

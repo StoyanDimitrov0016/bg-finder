@@ -4,16 +4,11 @@ interface MapMarkerProps {
   point: MapPoint;
   /** How many people live there, when the game has told. */
   people: number | null;
-  /** Set when the place is one of the answers. */
-  onSelect: (() => void) | null;
 }
 
 /** On-screen radius of the largest city's circle; the others' areas go by their people. */
 const LARGEST_RADIUS = 30;
 const LARGEST = 1_250_000;
-
-/** A finger's room around a dot that can be picked. */
-const REACH = 22;
 
 function radiusOf({ kind }: MapPoint, people: number | null) {
   if (kind === "people" && people) {
@@ -29,7 +24,7 @@ export function labelLift(point: MapPoint, people: number | null) {
 }
 
 /** A city dot or the player's pin, the same size on screen at every zoom (see MapLabel). */
-export function MapMarker({ point, people, onSelect }: MapMarkerProps) {
+export function MapMarker({ point, people }: MapMarkerProps) {
   const [x, y] = point.point;
   const transform = `translate(${x}px, ${y}px) scale(calc(1 / (var(--k, 1) * var(--s, 1))))`;
 
@@ -50,9 +45,6 @@ export function MapMarker({ point, people, onSelect }: MapMarkerProps) {
     <g className="map-city" data-kind={point.kind} style={{ transform }}>
       {point.kind === "answer" && <circle className="map-city-ring" r={14} />}
       <circle className="map-city-dot" r={radius} />
-      {onSelect && (
-        <circle className="map-city-reach" r={Math.max(REACH, radius)} onClick={onSelect} />
-      )}
     </g>
   );
 }

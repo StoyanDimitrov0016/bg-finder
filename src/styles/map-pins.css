@@ -85,10 +85,18 @@
   transition: r 0.5s ease-out;
 }
 
-.map-city-reach {
+/* What a click would choose, where the thing itself is too small to hit. */
+.map-snap-reach {
   fill: transparent;
-  pointer-events: all;
+}
+.map-snap-reach[data-snapped] {
   cursor: pointer;
+}
+
+.map-snap-ring {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2.5px;
 }
 
 .map-city-ring {
